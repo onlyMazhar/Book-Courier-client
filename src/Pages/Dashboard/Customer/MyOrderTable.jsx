@@ -14,44 +14,53 @@ const MyOrderTable = ({ order, setSelectedOrder }) => {
         queryClient.invalidateQueries(['my-orders']);
     };
 
+    const statusPillClass =
+        status === 'delivered' ? '' :
+        status === 'cancelled' ? 'pink' :
+        'lavender';
+
     return (
         <tr>
             <td>
                 <div className="flex items-center gap-3">
-                    <img src={bookImg} className="w-12 h-12 rounded-sm" />
+                    <img src={bookImg} alt={bookName} className="w-11 h-14 object-cover rounded-xl border-2 border-[var(--text)] shrink-0" />
                     <div>
-                        <div className="font-bold">{bookName}</div>
-                        <small className="text-gray-400">By {writtenBy}</small>
+                        <div className="font-bold text-sm">{bookName}</div>
+                        <small className="text-[var(--muted)]">By {writtenBy}</small>
                     </div>
                 </div>
             </td>
 
-            <td>{new Date(createdAt).toLocaleDateString()}</td>
-            <td>{price}</td>
-            <td className={order.paymentStatus === 'paid' ? 'text-green-600' : ''}>
-                {order.paymentStatus}
+            <td className="text-sm font-semibold">{new Date(createdAt).toLocaleDateString()}</td>
+            <td className="font-title font-bold">৳{price}</td>
+            <td>
+                <span className={`pill text-xs ${order.paymentStatus === 'paid' ? '' : 'lavender'}`}>
+                    {order.paymentStatus || 'unpaid'}
+                </span>
             </td>
-            <td className={status === 'pending' ? 'text-red-600' : ''}>
-                {status}
+            <td>
+                <span className={`pill text-xs capitalize ${statusPillClass}`}>
+                    {status}
+                </span>
             </td>
 
-            <td className="flex gap-2">
+            <td>
                 {order.status === 'pending' && (
-                    <>
+                    <div className="flex flex-wrap gap-2">
                         <button
-                            className="btn btn-primary btn-xs"
+                            className="clay-btn sm"
                             onClick={() => setSelectedOrder(order)}
                         >
                             Pay Now
                         </button>
 
                         <button
-                            className="btn btn-error btn-xs"
+                            className="clay-btn pink sm"
                             onClick={() => handleCancel(order._id)}
                         >
                             Cancel
                         </button>
-                    </>
+                    </div>
                 )}
             </td>
         </tr>

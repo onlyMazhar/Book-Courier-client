@@ -93,98 +93,49 @@ const OrderTable = ({ order, refetchOrders }) => {
     const statusOptions = ["pending", "shipped", "delivered"];
 
     return (
-        <>
-            {/* Desktop / Tablet Row */}
-            <tr className="hidden md:table-row">
-                <td>
-                    <p className="font-bold">{customerName}</p>
-                    <p className="text-sm text-gray-400">{address}</p>
-                    <small className="text-gray-400">{customerEmail}</small>
-                </td>
+        <tr>
+            <td>
+                <p className="font-bold text-sm">{customerName}</p>
+                <p className="text-xs text-[var(--muted)]">{address}</p>
+                <small className="text-[var(--muted)]">{customerEmail}</small>
+            </td>
 
-                <td>
-                    <p className="font-bold">{bookName}</p>
-                    <small className="text-gray-400">By {writtenBy}</small>
-                </td>
+            <td>
+                <p className="font-bold text-sm">{bookName}</p>
+                <small className="text-[var(--muted)]">By {writtenBy}</small>
+            </td>
 
-                <td>{new Date(createdAt).toLocaleDateString()}</td>
+            <td className="text-sm font-semibold whitespace-nowrap">
+                {new Date(createdAt).toLocaleDateString()}
+            </td>
 
-                <td>
-                    {orderStatus !== "cancelled" ? (
-                        <select
-                            value={orderStatus}
-                            onChange={(e) => handleStatusChange(e.target.value)}
-                            className="select select-sm rounded-full w-24"
-                            disabled={loading}
-                        >
-                            {statusOptions.map((opt) => (
-                                <option key={opt} value={opt}>{opt}</option>
-                            ))}
-                        </select>
-                    ) : (
-                        <span className="text-red-600 font-semibold">Cancelled</span>
-                    )}
-                </td>
-
-                <td>
-                    <button
-                        onClick={handleCancel}
-                        className="btn btn-sm bg-red-600 text-white rounded-full"
-                        disabled={orderStatus === "cancelled" || loading}
+            <td>
+                {orderStatus !== "cancelled" ? (
+                    <select
+                        value={orderStatus}
+                        onChange={(e) => handleStatusChange(e.target.value)}
+                        className="clay-input !min-h-[36px] !py-1 !px-3 text-xs w-32"
+                        disabled={loading}
                     >
-                        Cancel
-                    </button>
-                </td>
-            </tr>
+                        {statusOptions.map((opt) => (
+                            <option key={opt} value={opt}>{opt}</option>
+                        ))}
+                    </select>
+                ) : (
+                    <span className="pill pink text-xs">Cancelled</span>
+                )}
+            </td>
 
-            {/* Mobile Card */}
-            <tr className="md:hidden">
-                <td colSpan="5">
-                    <div className="bg-white rounded-xl shadow p-4 space-y-3">
-                        <div>
-                            <p className="font-bold text-lg">{customerName}</p>
-                            <p className="text-sm text-gray-400">{address}</p>
-                            <p className="text-sm text-gray-400">{customerEmail}</p>
-                        </div>
-
-                        <div>
-                            <p className="font-semibold">{bookName}</p>
-                            <p className="text-sm text-gray-400">By {writtenBy}</p>
-                        </div>
-
-                        <div className="flex justify-between text-sm">
-                            <span>Date</span>
-                            <span>{new Date(createdAt).toLocaleDateString()}</span>
-                        </div>
-
-                        <div className="flex justify-between items-center gap-2">
-                            {orderStatus !== "cancelled" ? (
-                                <select
-                                    value={orderStatus}
-                                    onChange={(e) => handleStatusChange(e.target.value)}
-                                    className="select select-sm rounded-full w-22"
-                                >
-                                    <option value="pending">pending</option>
-                                    <option value="shipped">shipped</option>
-                                    <option value="delivered">delivered</option>
-                                </select>
-
-                            ) : (
-                                <span className="text-red-600 font-semibold">Cancelled</span>
-                            )}
-
-                            <button
-                                className="btn btn-sm bg-red-600 text-white rounded-full"
-                                onClick={handleCancel}
-                                disabled={orderStatus === "cancelled" || loading}
-                            >
-                                Cancel
-                            </button>
-                        </div>
-                    </div>
-                </td>
-            </tr>
-        </>
+            <td>
+                <button
+                    onClick={handleCancel}
+                    className="clay-btn pink sm"
+                    disabled={orderStatus === "cancelled" || loading}
+                >
+                    Cancel
+                </button>
+            </td>
+        </tr>
     );
 };
 

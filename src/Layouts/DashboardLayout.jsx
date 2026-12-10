@@ -2,12 +2,12 @@ import {
     Home, ListPlus, Package, CircleDollarSign, Menu,
     User, LogOut, ChevronLeft, Settings, Bell,
     CircleUserRound, ShoppingBag,
-    Heart
+    Heart, X
 } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router';
 import { useAuth } from '../Hooks/useAuth';
 import useRole from '../Hooks/useRole';
-import ThemeToggle from '../Components/ThemeToggle';
+import Logo from '../Components/Logo';
 import React, { useState } from 'react';
 
 const roleBasedMenu = {
@@ -37,91 +37,87 @@ const roleBasedMenu = {
 
 
 const DashboardLayout = () => {
-    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [sidebarOpen, setSidebarOpen] = useState(typeof window !== 'undefined' ? window.innerWidth >= 768 : true);
     const [userMenuOpen, setUserMenuOpen] = useState(false);
 
     const { user, userLogout } = useAuth();
-    // const location = useLocation();
     const [role, isRoleLoading] = useRole();
-
 
     if (isRoleLoading) {
         return (
-            <div className="h-screen flex items-center justify-center">
+            <div className="h-screen flex items-center justify-center bg-[var(--page)]">
                 <span className="loading loading-spinner loading-lg"></span>
             </div>
         );
     }
 
-
     const sidebarMenu = roleBasedMenu[role] || [];
-
     const toggleSidebar = () => setSidebarOpen(prev => !prev);
-
     const handleUserLogout = () => {
         userLogout();
     };
 
     return (
-        <div className="min-h-screen bg-base-200">
-            {/* Navbar */}
-            <header className="fixed top-0 left-0 right-0 h-16 bg-base-100 border-b border-base-300 px-4 flex items-center justify-between z-50">
-                <div className="flex items-center gap-4">
-                    <button onClick={toggleSidebar} className="p-2 hover:bg-base-200 rounded-lg text-base-content transition-all duration-300">
-                        {sidebarOpen ? <ChevronLeft size={20} /> : <Menu size={20} />}
+        <div className="min-h-screen bg-[var(--page)] text-[var(--text)]">
+            {/* Top Bar */}
+            <header className="fixed top-0 left-0 right-0 h-16 bg-white border-b-[3px] border-[var(--text)] px-4 flex items-center justify-between z-50">
+                <div className="flex items-center gap-3">
+                    <button
+                        onClick={toggleSidebar}
+                        className="clay-btn plain sm !p-0 w-10 h-10"
+                        aria-label="Toggle sidebar"
+                    >
+                        {sidebarOpen ? <ChevronLeft size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
                     </button>
-                    <h1 className="text-xl font-bold text-primary">Dashboard</h1>
+                    <Logo />
                 </div>
 
-                <div className="flex items-center gap-4">
-                    <ThemeToggle variant="dashboard" />
-                    
-                    <button className="p-2 hover:bg-base-200 rounded-lg relative text-base-content transition-all duration-300">
-                        <Bell size={20} />
-                        <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-                    </button>
+                <div className="flex items-center gap-3">
+                    <Link to="/" className="clay-btn plain sm hidden sm:inline-flex">
+                        Site Home
+                    </Link>
 
                     {/* User Menu */}
                     <div className="relative">
                         <button
                             onClick={() => setUserMenuOpen(!userMenuOpen)}
-                            className="flex items-center gap-2 p-1 hover:bg-base-200 rounded-lg text-base-content transition-all duration-300"
+                            className="clay-btn plain sm !py-1.5 !pl-1.5 !pr-3"
                         >
                             {user?.photoURL
-                                ? <img className="w-9 h-9 rounded-full border border-base-300" src={user.photoURL} alt="User" />
-                                : <CircleUserRound size={32} />
+                                ? <img className="w-7 h-7 rounded-full border-2 border-[var(--text)] object-cover" src={user.photoURL} alt="User" />
+                                : <CircleUserRound size={24} strokeWidth={2} />
                             }
-                            <p className="font-semibold hidden sm:block">
+                            <span className="font-bold text-sm hidden sm:block">
                                 {user?.displayName}
-                            </p>
+                            </span>
                         </button>
 
                         {userMenuOpen && (
-                            <div className="absolute top-12 right-0 w-64 bg-base-100 border border-base-300 rounded-lg shadow-lg z-80">
-                                <div className="p-4 border-b border-base-300">
-                                    <p className="font-semibold text-base-content">{user?.displayName}</p>
-                                    <p className="text-sm text-base-content/60">{user?.email}</p>
-                                    <p className="text-xs mt-1 capitalize text-primary">
-                                        Role: {role}
-                                    </p>
+                            <div className="clay-card is-static absolute top-13 right-0 w-64 overflow-hidden z-50">
+                                <div className="p-4 border-b-2 border-[var(--text)]" style={{ background: 'var(--lavender)' }}>
+                                    <p className="font-bold truncate">{user?.displayName}</p>
+                                    <p className="text-xs text-[var(--muted)] truncate">{user?.email}</p>
+                                    <span className="pill mt-2 capitalize text-xs">
+                                        {role}
+                                    </span>
                                 </div>
-                                <div className="p-2">
+                                <div className="p-2 bg-white space-y-1">
                                     <NavLink
                                         to="/dashboard/my-profile"
-                                        className="flex items-center gap-3 p-2 rounded hover:bg-base-200 text-base-content transition-all duration-300"
+                                        onClick={() => setUserMenuOpen(false)}
+                                        className="clay-nav-item text-sm"
                                     >
-                                        <User size={18} />
+                                        <User size={16} strokeWidth={2} />
                                         Profile
                                     </NavLink>
-
-                                    <hr className="my-2 border-base-300" />
-                                    <Link
+                                    <hr className="my-1 border-[#e2e8f0]" />
+                                    <button
                                         onClick={handleUserLogout}
-                                        className="flex items-center gap-3 p-2 rounded hover:bg-red-50 text-red-600 transition-all duration-300"
+                                        className="clay-btn pink sm w-full justify-start"
                                     >
-                                        <LogOut size={18} />
+                                        <LogOut size={16} strokeWidth={2} />
                                         Sign Out
-                                    </Link>
+                                    </button>
                                 </div>
                             </div>
                         )}
@@ -129,28 +125,51 @@ const DashboardLayout = () => {
                 </div>
             </header>
 
-            {/* Sidebar */}
-            <aside className={`fixed z-100 top-16 left-0 bottom-0 bg-neutral text-neutral-content w-64 transition-transform duration-300 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-                <div className="p-4 space-y-2">
+            {/* Mobile Drawer Backdrop */}
+            {sidebarOpen && (
+                <div
+                    className="fixed inset-0 bg-[#2d3748]/40 z-30 md:hidden"
+                    onClick={() => setSidebarOpen(false)}
+                />
+            )}
+
+            {/* White Sidebar with 3px right border */}
+            <aside className={`fixed z-40 top-16 left-0 bottom-0 bg-white border-r-[3px] border-[var(--text)] w-64 sidebar-transition flex flex-col justify-between ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+                <nav className="p-4 space-y-1.5 overflow-y-auto">
+                    <div className="flex items-center justify-between md:hidden pb-2 mb-2 border-b border-[#e2e8f0]">
+                        <span className="text-xs font-bold uppercase text-[var(--muted)]">Menu</span>
+                        <button onClick={() => setSidebarOpen(false)} className="p-1" aria-label="Close menu">
+                            <X size={18} strokeWidth={2} />
+                        </button>
+                    </div>
                     {sidebarMenu.map(({ label, path, icon }) => (
                         <NavLink
                             key={path}
                             to={path}
                             end
+                            onClick={() => {
+                                if (window.innerWidth < 768) setSidebarOpen(false);
+                            }}
                             className={({ isActive }) =>
-                                `flex items-center gap-4 p-3 rounded-lg transition-all duration-300
-                                ${isActive ? 'bg-primary text-primary-content' : 'hover:bg-neutral-focus'}`
+                                `clay-nav-item text-sm ${isActive ? 'is-active' : ''}`
                             }
                         >
-                            {React.createElement(icon, { size: 20 })}
-                            <span className="text-sm font-medium">{label}</span>
+                            {React.createElement(icon, { size: 18, strokeWidth: 2 })}
+                            <span>{label}</span>
                         </NavLink>
                     ))}
+                </nav>
+
+                <div className="p-4 border-t-2 border-[#e2e8f0]">
+                    <button onClick={handleUserLogout} className="clay-btn pink sm w-full">
+                        <LogOut size={16} strokeWidth={2} />
+                        Sign Out
+                    </button>
                 </div>
             </aside>
 
             {/* Main */}
-            <main className={`pt-16 p-6 transition-all bg-base-200 min-h-screen ${sidebarOpen ? 'md:ml-64' : ''}`}>
+            <main className={`pt-20 p-4 sm:p-6 lg:p-8 transition-all min-h-screen bg-[var(--page)] ${sidebarOpen ? 'md:ml-64' : ''}`}>
                 <Outlet />
             </main>
         </div>

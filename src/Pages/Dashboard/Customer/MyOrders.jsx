@@ -25,31 +25,39 @@ const MyOrders = () => {
     // console.log(books)
 
     return (
-        <div className="overflow-x-auto">
-            <table className="table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Order Date</th>
-                        <th>Amount</th>
-                        <th>Payment</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+        <div className="space-y-6">
+            <div>
+                <h1 className="text-2xl sm:text-3xl font-bold">My Orders</h1>
+                <p className="text-sm text-[var(--muted)]">Track your rentals, complete payments, or cancel pending orders</p>
+            </div>
 
-                <tbody>
-                    {books.map(order => (
-                        <MyOrderTable
-                            key={order._id}
-                            order={order}
-                            setSelectedOrder={setSelectedOrder}
-                        />
-                    ))}
-                </tbody>
-            </table>
+            <div className="clay-card is-static overflow-hidden">
+                <div className="clay-table-wrap">
+                    <table className="clay-table">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Order Date</th>
+                                <th>Amount</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
 
-            {/* ✅ SINGLE MODAL */}
+                        <tbody>
+                            {books.map(order => (
+                                <MyOrderTable
+                                    key={order._id}
+                                    order={order}
+                                    setSelectedOrder={setSelectedOrder}
+                                />
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             {selectedOrder && (
                 <PayModal
                     order={selectedOrder}

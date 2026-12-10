@@ -99,26 +99,27 @@ const LibrarianStatistics = () => {
     const currentStats = Object.keys(stats).length > 0 ? stats : mockStats;
     const currentActivityData = Object.keys(activityData).length > 0 ? activityData : mockActivityData;
 
-    const StatCard = ({ title, value, icon: Icon, trend, trendValue, color = "primary" }) => (
-        <div className="bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 p-6 shadow-sm hover:shadow-md transition-all duration-300">
-            <div className="flex items-center justify-between mb-4">
-                <div className={`w-12 h-12 bg-${color}/10 rounded-xl flex items-center justify-center`}>
-                    <Icon size={24} className={`text-${color}`} />
+    const pastelPalette = ['#fdbcb4', '#add8e6', '#e6e6fa', '#98ff98', '#facc15'];
+    const statusPalette = ['#98ff98', '#e6e6fa', '#fdbcb4'];
+
+    const StatCard = ({ title, value, icon: Icon, trend, trendValue, tile = "pink" }) => (
+        <div className="clay-card is-static p-5 space-y-3">
+            <div className="flex items-center justify-between">
+                <div className={`icon-tile ${tile}`}>
+                    <Icon size={22} strokeWidth={2} />
                 </div>
                 {trend && (
-                    <div className={`flex items-center gap-1 text-sm font-medium ${
-                        trend === 'up' ? 'text-green-600' : 'text-red-600'
-                    }`}>
-                        {trend === 'up' ? <TrendingUp size={16} /> : <TrendingDown size={16} />}
+                    <span className={`pill text-xs ${trend === 'up' ? '' : 'pink'}`}>
+                        {trend === 'up' ? <TrendingUp size={13} strokeWidth={2} /> : <TrendingDown size={13} strokeWidth={2} />}
                         {trendValue}%
-                    </div>
+                    </span>
                 )}
             </div>
             <div>
-                <h3 className="text-2xl font-black text-slate-900 mb-1">
+                <h3 className="font-title text-3xl font-bold">
                     {typeof value === 'number' ? value.toLocaleString() : value}
                 </h3>
-                <p className="text-slate-600 text-sm font-medium">{title}</p>
+                <p className="text-sm font-semibold text-[var(--muted)]">{title}</p>
             </div>
         </div>
     );
@@ -126,14 +127,9 @@ const LibrarianStatistics = () => {
     if (statsLoading || activityLoading) {
         return (
             <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {[...Array(4)].map((_, i) => (
-                        <div key={i} className="bg-slate-200 rounded-2xl h-32 animate-pulse"></div>
-                    ))}
-                </div>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {[...Array(4)].map((_, i) => (
-                        <div key={i} className="bg-slate-200 rounded-2xl h-80 animate-pulse"></div>
+                        <div key={i} className="clay-card is-static h-32 animate-pulse bg-[#e2e8f0]" />
                     ))}
                 </div>
             </div>
@@ -142,329 +138,107 @@ const LibrarianStatistics = () => {
 
     return (
         <div className="space-y-8">
-            {/* Header */}
             <div>
-                <h1 className="text-3xl font-black text-slate-900 mb-2">Librarian Dashboard</h1>
-                <p className="text-slate-600">Manage your book inventory and track your performance</p>
+                <span className="pill blue mb-2">Librarian Overview</span>
+                <h1 className="text-2xl sm:text-3xl font-bold">Librarian Dashboard</h1>
+                <p className="text-sm text-[var(--muted)] mt-1">Manage your book inventory and track performance</p>
             </div>
 
-            {/* Overview Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <StatCard
-                    title="Total Books"
-                    value={currentStats.totalBooks}
-                    icon={BookOpen}
-                    trend={currentStats.booksGrowth > 0 ? 'up' : 'down'}
-                    trendValue={Math.abs(currentStats.booksGrowth)}
-                    color="blue"
-                />
-                <StatCard
-                    title="Total Orders"
-                    value={currentStats.totalOrders}
-                    icon={ShoppingCart}
-                    trend={currentStats.ordersGrowth > 0 ? 'up' : 'down'}
-                    trendValue={Math.abs(currentStats.ordersGrowth)}
-                    color="green"
-                />
-                <StatCard
-                    title="Total Earnings"
-                    value={`৳${currentStats.totalEarnings?.toLocaleString()}`}
-                    icon={DollarSign}
-                    trend={currentStats.earningsGrowth > 0 ? 'up' : 'down'}
-                    trendValue={Math.abs(currentStats.earningsGrowth)}
-                    color="orange"
-                />
-                <StatCard
-                    title="Average Rating"
-                    value={`${currentStats.averageRating}/5`}
-                    icon={Star}
-                    color="yellow"
-                />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <StatCard title="Total Books" value={currentStats.totalBooks} icon={BookOpen} trend={currentStats.booksGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.booksGrowth)} tile="pink" />
+                <StatCard title="Total Orders" value={currentStats.totalOrders} icon={ShoppingCart} trend={currentStats.ordersGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.ordersGrowth)} tile="blue" />
+                <StatCard title="Total Earnings" value={`৳${currentStats.totalEarnings?.toLocaleString()}`} icon={DollarSign} trend={currentStats.earningsGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.earningsGrowth)} tile="lavender" />
+                <StatCard title="Average Rating" value={`${currentStats.averageRating}/5`} icon={Star} tile="mint" />
             </div>
 
-            {/* Secondary Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <StatCard
-                    title="Published Books"
-                    value={currentStats.publishedBooks}
-                    icon={Package}
-                    color="green"
-                />
-                <StatCard
-                    title="Pending Orders"
-                    value={currentStats.pendingOrders}
-                    icon={Clock}
-                    color="yellow"
-                />
-                <StatCard
-                    title="Monthly Earnings"
-                    value={`৳${currentStats.monthlyEarnings?.toLocaleString()}`}
-                    icon={DollarSign}
-                    color="purple"
-                />
-                <StatCard
-                    title="Total Views"
-                    value={currentStats.totalViews}
-                    icon={Eye}
-                    color="indigo"
-                />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <StatCard title="Published Books" value={currentStats.publishedBooks} icon={Package} tile="pink" />
+                <StatCard title="Pending Orders" value={currentStats.pendingOrders} icon={Clock} tile="blue" />
+                <StatCard title="Monthly Earnings" value={`৳${currentStats.monthlyEarnings?.toLocaleString()}`} icon={DollarSign} tile="lavender" />
+                <StatCard title="Total Views" value={currentStats.totalViews} icon={Eye} tile="mint" />
             </div>
 
-            {/* Charts Section */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Monthly Earnings */}
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                    <div className="flex items-center justify-between mb-6">
-                        <h3 className="text-xl font-bold text-slate-900">Monthly Earnings</h3>
-                        <div className="flex items-center gap-2 text-sm text-slate-600">
-                            <div className="w-3 h-3 bg-primary rounded-full"></div>
-                            Earnings (৳)
-                        </div>
+                <div className="clay-card is-static p-6">
+                    <div className="flex items-center justify-between mb-5">
+                        <h3 className="text-xl font-bold">Monthly Earnings</h3>
+                        <span className="pill text-xs">Earnings (৳)</span>
                     </div>
-                    <ResponsiveContainer width="100%" height={300}>
+                    <ResponsiveContainer width="100%" height={260}>
                         <AreaChart data={currentActivityData.monthlyEarnings}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-                            <XAxis 
-                                dataKey="month" 
-                                stroke="#64748b"
-                                fontSize={12}
-                                tickLine={false}
-                            />
-                            <YAxis 
-                                stroke="#64748b"
-                                fontSize={12}
-                                tickLine={false}
-                                axisLine={false}
-                            />
-                            <Tooltip 
-                                contentStyle={{
-                                    backgroundColor: 'white',
-                                    border: '1px solid #e2e8f0',
-                                    borderRadius: '12px',
-                                    boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
-                                }}
-                            />
-                            <Area 
-                                type="monotone" 
-                                dataKey="earnings" 
-                                stroke="#00453E" 
-                                fill="#00453E"
-                                fillOpacity={0.1}
-                                strokeWidth={3}
-                            />
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                            <XAxis dataKey="month" stroke="#2d3748" fontSize={12} tickLine={false} />
+                            <YAxis stroke="#2d3748" fontSize={12} tickLine={false} axisLine={false} />
+                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
+                            <Area type="monotone" dataKey="earnings" stroke="#2d3748" fill="#98ff98" fillOpacity={0.65} strokeWidth={2.5} />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
 
-                {/* Monthly Orders */}
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                    <div className="flex items-center justify-between mb-6">
-                        <h3 className="text-xl font-bold text-slate-900">Monthly Orders</h3>
-                        <div className="flex items-center gap-2 text-sm text-slate-600">
-                            <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                            Orders
-                        </div>
+                <div className="clay-card is-static p-6">
+                    <div className="flex items-center justify-between mb-5">
+                        <h3 className="text-xl font-bold">Monthly Orders</h3>
+                        <span className="pill blue text-xs">Orders</span>
                     </div>
-                    <ResponsiveContainer width="100%" height={300}>
+                    <ResponsiveContainer width="100%" height={260}>
                         <BarChart data={currentActivityData.monthlyEarnings}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-                            <XAxis 
-                                dataKey="month" 
-                                stroke="#64748b"
-                                fontSize={12}
-                                tickLine={false}
-                            />
-                            <YAxis 
-                                stroke="#64748b"
-                                fontSize={12}
-                                tickLine={false}
-                                axisLine={false}
-                            />
-                            <Tooltip 
-                                contentStyle={{
-                                    backgroundColor: 'white',
-                                    border: '1px solid #e2e8f0',
-                                    borderRadius: '12px',
-                                    boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
-                                }}
-                            />
-                            <Bar 
-                                dataKey="orders" 
-                                fill="#3b82f6"
-                                radius={[4, 4, 0, 0]}
-                            />
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                            <XAxis dataKey="month" stroke="#2d3748" fontSize={12} tickLine={false} />
+                            <YAxis stroke="#2d3748" fontSize={12} tickLine={false} axisLine={false} />
+                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
+                            <Bar dataKey="orders" fill="#add8e6" stroke="#2d3748" strokeWidth={2} radius={[8, 8, 0, 0]} />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
 
-                {/* Book Categories */}
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                    <h3 className="text-xl font-bold text-slate-900 mb-6">Book Categories</h3>
-                    <ResponsiveContainer width="100%" height={300}>
+                <div className="clay-card is-static p-6">
+                    <h3 className="text-xl font-bold mb-4">Book Categories</h3>
+                    <ResponsiveContainer width="100%" height={240}>
                         <PieChart>
-                            <Pie
-                                data={currentActivityData.bookCategories}
-                                cx="50%"
-                                cy="50%"
-                                innerRadius={60}
-                                outerRadius={120}
-                                paddingAngle={5}
-                                dataKey="value"
-                            >
+                            <Pie data={currentActivityData.bookCategories} cx="50%" cy="50%" innerRadius={50} outerRadius={95} paddingAngle={4} dataKey="value" stroke="#2d3748" strokeWidth={2}>
                                 {currentActivityData.bookCategories.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={entry.color} />
+                                    <Cell key={`cell-${index}`} fill={pastelPalette[index % pastelPalette.length]} />
                                 ))}
                             </Pie>
-                            <Tooltip 
-                                contentStyle={{
-                                    backgroundColor: 'white',
-                                    border: '1px solid #e2e8f0',
-                                    borderRadius: '12px',
-                                    boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
-                                }}
-                            />
+                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
                         </PieChart>
                     </ResponsiveContainer>
-                    <div className="flex flex-wrap gap-4 mt-4">
+                    <div className="flex flex-wrap gap-2 mt-3">
                         {currentActivityData.bookCategories.map((entry, index) => (
-                            <div key={index} className="flex items-center gap-2">
-                                <div 
-                                    className="w-3 h-3 rounded-full" 
-                                    style={{ backgroundColor: entry.color }}
-                                ></div>
-                                <span className="text-sm text-slate-600">
-                                    {entry.name} ({entry.value}%)
-                                </span>
-                            </div>
+                            <span key={index} className="pill plain text-xs">
+                                <span className="w-2.5 h-2.5 rounded-full border border-[var(--text)]" style={{ background: pastelPalette[index % pastelPalette.length] }} />
+                                {entry.name} ({entry.value}%)
+                            </span>
                         ))}
                     </div>
                 </div>
 
-                {/* Order Status */}
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                    <h3 className="text-xl font-bold text-slate-900 mb-6">Order Status</h3>
-                    <ResponsiveContainer width="100%" height={300}>
+                <div className="clay-card is-static p-6 space-y-5">
+                    <h3 className="text-xl font-bold">Order Status & Goals</h3>
+                    <ResponsiveContainer width="100%" height={160}>
                         <PieChart>
-                            <Pie
-                                data={currentActivityData.orderStatus}
-                                cx="50%"
-                                cy="50%"
-                                innerRadius={60}
-                                outerRadius={120}
-                                paddingAngle={5}
-                                dataKey="count"
-                            >
+                            <Pie data={currentActivityData.orderStatus} cx="50%" cy="50%" innerRadius={35} outerRadius={65} paddingAngle={4} dataKey="count" stroke="#2d3748" strokeWidth={2}>
                                 {currentActivityData.orderStatus.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={entry.color} />
+                                    <Cell key={`cell-${index}`} fill={statusPalette[index % statusPalette.length]} />
                                 ))}
                             </Pie>
-                            <Tooltip 
-                                contentStyle={{
-                                    backgroundColor: 'white',
-                                    border: '1px solid #e2e8f0',
-                                    borderRadius: '12px',
-                                    boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
-                                }}
-                            />
+                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
                         </PieChart>
                     </ResponsiveContainer>
-                    <div className="flex flex-wrap gap-4 mt-4">
-                        {currentActivityData.orderStatus.map((entry, index) => (
-                            <div key={index} className="flex items-center gap-2">
-                                <div 
-                                    className="w-3 h-3 rounded-full" 
-                                    style={{ backgroundColor: entry.color }}
-                                ></div>
-                                <span className="text-sm text-slate-600">
-                                    {entry.status} ({entry.count})
-                                </span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </div>
-
-            {/* Quick Actions */}
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                <h3 className="text-xl font-bold text-slate-900 mb-4">Quick Actions</h3>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <button className="flex items-center gap-3 p-4 bg-blue-50 hover:bg-blue-100 rounded-xl transition-colors">
-                        <BookOpen size={20} className="text-blue-600" />
-                        <span className="font-medium text-blue-900">Add New Book</span>
-                    </button>
-                    <button className="flex items-center gap-3 p-4 bg-green-50 hover:bg-green-100 rounded-xl transition-colors">
-                        <Package size={20} className="text-green-600" />
-                        <span className="font-medium text-green-900">My Books</span>
-                    </button>
-                    <button className="flex items-center gap-3 p-4 bg-purple-50 hover:bg-purple-100 rounded-xl transition-colors">
-                        <ShoppingCart size={20} className="text-purple-600" />
-                        <span className="font-medium text-purple-900">Manage Orders</span>
-                    </button>
-                    <button className="flex items-center gap-3 p-4 bg-orange-50 hover:bg-orange-100 rounded-xl transition-colors">
-                        <Eye size={20} className="text-orange-600" />
-                        <span className="font-medium text-orange-900">View Analytics</span>
-                    </button>
-                </div>
-            </div>
-
-            {/* Performance Summary */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                    <h3 className="text-xl font-bold text-slate-900 mb-4">Top Performing Books</h3>
                     <div className="space-y-3">
-                        <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
-                            <span className="font-medium">The Great Gatsby</span>
-                            <span className="text-sm text-slate-600">23 orders</span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
-                            <span className="font-medium">To Kill a Mockingbird</span>
-                            <span className="text-sm text-slate-600">19 orders</span>
-                        </div>
-                        <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
-                            <span className="font-medium">1984</span>
-                            <span className="text-sm text-slate-600">17 orders</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                    <h3 className="text-xl font-bold text-slate-900 mb-4">Recent Activity</h3>
-                    <div className="space-y-3">
-                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <span className="text-sm">New order for "Dune"</span>
-                        </div>
-                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
-                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                            <span className="text-sm">Book "Sapiens" published</span>
-                        </div>
-                        <div className="flex items-center gap-3 p-3 bg-yellow-50 rounded-lg">
-                            <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
-                            <span className="text-sm">Order completed for "Atomic Habits"</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                    <h3 className="text-xl font-bold text-slate-900 mb-4">Goals Progress</h3>
-                    <div className="space-y-4">
-                        <div>
-                            <div className="flex justify-between text-sm mb-2">
-                                <span className="text-slate-600">Monthly Orders</span>
-                                <span className="font-medium">26/30</span>
+                        <div className="space-y-1.5">
+                            <div className="flex justify-between text-sm font-bold">
+                                <span>Monthly Orders</span>
+                                <span>26/30</span>
                             </div>
-                            <div className="w-full bg-slate-200 rounded-full h-2">
-                                <div className="bg-primary h-2 rounded-full" style={{ width: '86.7%' }}></div>
-                            </div>
+                            <div className="progress"><span style={{ width: '86.7%' }} /></div>
                         </div>
-                        <div>
-                            <div className="flex justify-between text-sm mb-2">
-                                <span className="text-slate-600">Monthly Earnings</span>
-                                <span className="font-medium">৳3,200/৳4,000</span>
+                        <div className="space-y-1.5">
+                            <div className="flex justify-between text-sm font-bold">
+                                <span>Monthly Earnings</span>
+                                <span>৳3,200/৳4,000</span>
                             </div>
-                            <div className="w-full bg-slate-200 rounded-full h-2">
-                                <div className="bg-green-500 h-2 rounded-full" style={{ width: '80%' }}></div>
-                            </div>
+                            <div className="progress"><span style={{ width: '80%' }} /></div>
                         </div>
                     </div>
                 </div>

@@ -68,142 +68,119 @@ const AddBook = () => {
 
 
     return (
-        <div className="min-w-full  min-h-[86vh] content-center">
-            <div className="max-w-5xl  mx-auto   rounded-lg  ">
-                <h2 className="text-xl font-semibold mb-6">Upload Book</h2>
+        <div className="max-w-4xl mx-auto py-4">
+            <div className="mb-6">
+                <h1 className="text-2xl sm:text-3xl font-bold">Add New Book</h1>
+                <p className="text-sm text-[var(--muted)]">List a book in your library catalog</p>
+            </div>
 
+            <div className="clay-card is-static p-6 sm:p-8">
                 <form onSubmit={handleSubmit(handleAddBook)} className="grid md:grid-cols-3 gap-6">
-
                     {/* LEFT: Image Upload */}
-                    <div className="border-2 border-dashed rounded-lg flex flex-col items-center justify-center p-6">
-                        <p className="text-sm text-gray-500 mb-2">Book Cover Image</p>
+                    <div className="border-2 border-dashed border-[var(--text)] rounded-2xl bg-[var(--page)] flex flex-col items-center justify-center p-5 text-center space-y-3">
+                        <p className="text-sm font-bold">Book Cover Image</p>
 
                         <input
                             type="file"
                             {...register("image", { required: "Book image is required" })}
-                            className="file-input file-input-bordered w-full"
+                            className="clay-input text-xs"
                         />
 
-                        {errors.image && (<p className="text-sm text-red-500 mt-2">{errors.image.message}</p>)}
+                        {errors.image && (<p className="text-xs font-bold text-red-600">{errors.image.message}</p>)}
                     </div>
 
                     {/* RIGHT: Book Info */}
                     <div className="md:col-span-2 space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Book Name</label>
+                                <input
+                                    type="text"
+                                    placeholder="Enter book name"
+                                    {...register("name", { required: "Book name is required" })}
+                                    className="clay-input"
+                                />
+                                {errors.name && (<p className="text-xs font-bold text-red-600 mt-1">{errors.name.message}</p>)}
+                            </div>
 
-                        {/* Book Name */}
-                        <div>
-                            <label className="label">Book Name</label>
-                            <input
-                                type="text"
-                                placeholder="Enter book name"
-                                {...register("name", { required: "Book name is required" })}
-                                className="input input-bordered w-full"
-                            />
-
-                            {errors.name && (<p className="text-sm text-red-500">{errors.name.message}</p>)}
-
-                        </div>
-                        {/* author */}
-                        <div>
-                            <label className="label">Author Name</label>
-                            <input
-                                type="text"
-                                placeholder="Enter book author name"
-                                {...register("author", { required: "Book author name is required" })}
-                                className="input input-bordered w-full"
-                            />
-
-                            {errors.author && (<p className="text-sm text-red-500">{errors.author.message}</p>)}
-
-                        </div>
-                        {/* Book category */}
-                        <div>
-                            <label className="label">
-                                <span className="label-text">Book Category</span>
-                            </label>
-
-                            <select
-                                defaultValue=""
-                                {...register("category", { required: "Book category is required" })}
-                                className="select select-bordered w-full"
-                            >
-                                <option value="" disabled>
-                                    Select book category
-                                </option>
-                                <option value="romantic">Romantic</option>
-                                <option value="horror">Horror</option>
-                                <option value="fiction">Fiction</option>
-                                <option value="drama">Drama</option>
-                                <option value="history">History</option>
-                            </select>
-
-                            {errors.category && (
-                                <p className="text-sm text-red-500 mt-1">
-                                    {errors.category.message}
-                                </p>
-                            )}
-                        </div>
-                        {/* Status */}
-                        <div>
-                            <label className="label">
-                                <span className="label-text">Status</span>
-                            </label>
-
-                            <select
-                                defaultValue="published"
-                                {...register("status", { required: "Status is required" })}
-                                className="select select-bordered w-full"
-                            >
-                                <option value="published">Published</option>
-                                <option value="unpublished">Unpublished</option>
-                            </select>
-
-                            {errors.status && (
-                                <p className="text-sm text-red-500 mt-1">
-                                    {errors.status.message}
-                                </p>
-                            )}
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Author Name</label>
+                                <input
+                                    type="text"
+                                    placeholder="Enter book author name"
+                                    {...register("author", { required: "Book author name is required" })}
+                                    className="clay-input"
+                                />
+                                {errors.author && (<p className="text-xs font-bold text-red-600 mt-1">{errors.author.message}</p>)}
+                            </div>
                         </div>
 
-                        {/* Price */}
-                        <div>
-                            <label className="label">Price</label>
-                            <input
-                                type="number"
-                                min={1}
-                                placeholder="Book Price"
-                                {...register("price", {
-                                    required: "Price is required",
-                                    min: { value: 1, message: "Minimum quantity is 1" }
-                                })}
-                                className="input input-bordered w-full"
-                            />
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Book Category</label>
+                                <select
+                                    defaultValue=""
+                                    {...register("category", { required: "Book category is required" })}
+                                    className="clay-input"
+                                >
+                                    <option value="" disabled>Select book category</option>
+                                    <option value="romantic">Romantic</option>
+                                    <option value="horror">Horror</option>
+                                    <option value="fiction">Fiction</option>
+                                    <option value="drama">Drama</option>
+                                    <option value="history">History</option>
+                                </select>
+                                {errors.category && (<p className="text-xs font-bold text-red-600 mt-1">{errors.category.message}</p>)}
+                            </div>
 
-                            {errors.price && (<p className="text-sm text-red-500">{errors.price.message}</p>)}
-
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Status</label>
+                                <select
+                                    defaultValue="published"
+                                    {...register("status", { required: "Status is required" })}
+                                    className="clay-input"
+                                >
+                                    <option value="published">Published</option>
+                                    <option value="unpublished">Unpublished</option>
+                                </select>
+                                {errors.status && (<p className="text-xs font-bold text-red-600 mt-1">{errors.status.message}</p>)}
+                            </div>
                         </div>
 
-                        {/* Quantity */}
-                        <div>
-                            <label className="label">Quantity</label>
-                            <input
-                                type="number"
-                                min={1}
-                                placeholder="Available quantity"
-                                {...register("quantity", {
-                                    required: "Quantity is required",
-                                    min: { value: 1, message: "Minimum quantity is 1" }
-                                })}
-                                className="input input-bordered w-full"
-                            />
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Price (৳)</label>
+                                <input
+                                    type="number"
+                                    min={1}
+                                    placeholder="Book Price"
+                                    {...register("price", {
+                                        required: "Price is required",
+                                        min: { value: 1, message: "Minimum price is 1" }
+                                    })}
+                                    className="clay-input"
+                                />
+                                {errors.price && (<p className="text-xs font-bold text-red-600 mt-1">{errors.price.message}</p>)}
+                            </div>
 
-                            {errors.quantity && (<p className="text-sm text-red-500">{errors.quantity.message}</p>)}
-
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Quantity</label>
+                                <input
+                                    type="number"
+                                    min={1}
+                                    placeholder="Available quantity"
+                                    {...register("quantity", {
+                                        required: "Quantity is required",
+                                        min: { value: 1, message: "Minimum quantity is 1" }
+                                    })}
+                                    className="clay-input"
+                                />
+                                {errors.quantity && (<p className="text-xs font-bold text-red-600 mt-1">{errors.quantity.message}</p>)}
+                            </div>
                         </div>
 
-                        {/* Description */}
                         <div>
-                            <label className="label">Description</label>
+                            <label className="block text-sm font-bold mb-1.5">Description</label>
                             <textarea
                                 rows={4}
                                 placeholder="Book description"
@@ -214,20 +191,16 @@ const AddBook = () => {
                                         message: "Description should be at least 20 characters"
                                     }
                                 })}
-                                className="textarea textarea-bordered w-full"
+                                className="clay-input min-h-[110px]"
                             ></textarea>
-
-                            {errors.description && (<p className="text-sm text-red-500">{errors.description.message}</p>)}
-
+                            {errors.description && (<p className="text-xs font-bold text-red-600 mt-1">{errors.description.message}</p>)}
                         </div>
 
-                        {/* Actions */}
-                        <div className="flex justify-end gap-3 pt-4">
-                            <button type="submit" className="btn btn-primary">
+                        <div className="flex justify-end pt-2">
+                            <button type="submit" className="clay-btn">
                                 Upload Book
                             </button>
                         </div>
-
                     </div>
                 </form>
             </div>

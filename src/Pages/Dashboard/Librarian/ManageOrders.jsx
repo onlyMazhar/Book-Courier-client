@@ -18,39 +18,36 @@ const ManageOrders = () => {
     });
 
     return (
-        <div className="w-full">
-            <div className="hidden md:block overflow-x-auto">
-                <table className="table w-full">
-                    <thead>
-                        <tr>
-                            <th>user</th>
-                            <th>Book</th>
-                            <th>Order Date</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        {manageOrders.map(order => (
-                            <OrderTable
-                                key={order._id}
-                                order={order}
-                                refetchOrders={refetch} // ✅ pass refetch here
-                            />
-                        ))}
-                    </tbody>
-                </table>
+        <div className="space-y-6">
+            <div>
+                <h1 className="text-2xl sm:text-3xl font-bold">Manage Orders</h1>
+                <p className="text-sm text-[var(--muted)]">Update shipping status or cancel customer orders</p>
             </div>
 
-            <div className="md:hidden space-y-4">
-                {manageOrders.map(order => (
-                    <table key={order._id} className="table w-full">
+            <div className="clay-card is-static overflow-hidden">
+                <div className="clay-table-wrap">
+                    <table className="clay-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Book</th>
+                                <th>Order Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
                         <tbody>
-                            <OrderTable order={order} refetchOrders={refetch} />
+                            {manageOrders.map(order => (
+                                <OrderTable
+                                    key={order._id}
+                                    order={order}
+                                    refetchOrders={refetch}
+                                />
+                            ))}
                         </tbody>
                     </table>
-                ))}
+                </div>
             </div>
         </div>
     );

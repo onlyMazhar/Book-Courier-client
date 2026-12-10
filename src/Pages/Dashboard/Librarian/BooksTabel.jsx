@@ -19,38 +19,33 @@ const BooksTabel = ({ Book, refetch }) => {
         <tr>
             <td>
                 <div className="flex items-center gap-3">
-                    <img src={image} className="w-12 h-12 rounded-sm" />
+                    <img src={image} alt={name} className="w-11 h-14 object-cover rounded-xl border-2 border-[var(--text)] shrink-0" />
                     <div>
-                        <div className="font-bold">{name}</div>
-                        <small className="text-gray-400">By {author}</small>
-                        <div className={`text-xs mt-1 ${
-                            status === 'published'
-                                ? 'text-green-600'
-                                : 'text-red-600'
-                        }`}>
-                            {status}
-                        </div>
+                        <div className="font-bold text-sm">{name}</div>
+                        <small className="text-[var(--muted)]">By {author}</small>
                     </div>
                 </div>
             </td>
 
-            <td className="flex gap-2">
-                <button
-                    onClick={toggleStatus}
-                    className={`btn btn-xs ${
-                        status === 'published'
-                            ? 'btn-warning'
-                            : 'btn-success'
-                    }`}
-                >
-                    {status === 'published' ? 'Unpublish' : 'Publish'}
-                </button>
+            <td>
+                <span className={`pill text-xs capitalize ${status === 'published' ? '' : 'lavender'}`}>
+                    {status}
+                </span>
+            </td>
 
-                <Link to={`/dashboard/edit-book/${_id}`}>
-                    <button className="btn btn-xs btn-primary">
-                        Edit
+            <td>
+                <div className="flex flex-wrap gap-2">
+                    <button
+                        onClick={toggleStatus}
+                        className={`clay-btn sm ${status === 'published' ? 'plain' : 'mint'}`}
+                    >
+                        {status === 'published' ? 'Unpublish' : 'Publish'}
                     </button>
-                </Link>
+
+                    <Link to={`/dashboard/edit-book/${_id}`} className="clay-btn secondary sm">
+                        Edit
+                    </Link>
+                </div>
             </td>
         </tr>
     );

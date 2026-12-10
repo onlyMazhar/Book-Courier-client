@@ -20,20 +20,21 @@ const Wishlist = () => {
     if (isLoading) return <Loader />;
 
     return (
-        <Container>
-            <div className='px-4 py-10'>
-                <h2 className="text-3xl font-black mb-10">My Wishlist</h2>
-                {wishlist.length > 0 ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
-                        {wishlist.map(book => <Card key={book._id} book={book} />)}
-                    </div>
-                ) : (
-                    <div className="text-center py-20 opacity-30">
-                        <p className="text-2xl font-bold">Your wishlist is empty</p>
-                    </div>
-                )}
+        <div className="space-y-6">
+            <div>
+                <h1 className="text-2xl sm:text-3xl font-bold">My Wishlist</h1>
+                <p className="text-sm text-[var(--muted)]">Books you saved to read later</p>
             </div>
-        </Container>
+            {wishlist.length > 0 ? (
+                <div className="book-grid">
+                    {wishlist.map(book => <Card key={book._id} book={book} />)}
+                </div>
+            ) : (
+                <div className="clay-card is-static text-center py-14 px-6">
+                    <p className="text-xl font-bold text-[var(--muted)]">Your wishlist is empty</p>
+                </div>
+            )}
+        </div>
     );
 };
 

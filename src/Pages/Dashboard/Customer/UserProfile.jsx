@@ -42,70 +42,69 @@ const Profile = () => {
         }
     };
 
-    if (loading || isRoleLoading) return <div className="skeleton h-96 w-full max-w-lg mx-auto mt-10"></div>;
+    if (loading || isRoleLoading) return <div className="clay-card is-static h-80 max-w-lg mx-auto mt-10 animate-pulse bg-[#e2e8f0]" />;
 
     return (
-        <div className="min-h-[87vh] content-center p-4">
-            <div className="max-w-lg mx-auto card bg-base-100 shadow-xl border border-base-300">
-
+        <div className="py-8 max-w-lg mx-auto">
+            <div className="clay-card is-static overflow-hidden">
                 {!isEditing ? (
-                    /* VIEW CARD */
-                    <div className="card-body items-center text-center pt-8">
-                        <div className="avatar mb-4">
-                            <div className="w-32 h-32 rounded-lg ring ring-primary ring-offset-2">
-                                {user?.photoURL ? (
-                                    <img src={user.photoURL} alt="profile" className="rounded-lg object-cover" />
-                                ) : (
-                                    <div className="flex items-center justify-center h-full bg-base-200"><CircleUserRound size={64} /></div>
-                                )}
-                            </div>
+                    <div className="p-8 flex flex-col items-center text-center space-y-4">
+                        <div className="w-28 h-28 rounded-2xl border-[3px] border-[var(--text)] overflow-hidden bg-[var(--page)] flex items-center justify-center">
+                            {user?.photoURL ? (
+                                <img src={user.photoURL} alt="profile" className="w-full h-full object-cover" />
+                            ) : (
+                                <CircleUserRound size={56} strokeWidth={2} />
+                            )}
                         </div>
-                        
-                        <h2 className="text-2xl font-bold">{user?.displayName}</h2>
-                        <p className="text-neutral/60">{user?.email}</p>
-                        <button onClick={() => setIsEditing(true)} className="btn btn-primary btn-sm mt-6">
-                            <UserRoundPen size={16} /> Edit Profile
+
+                        <div>
+                            <h2 className="text-2xl font-bold">{user?.displayName}</h2>
+                            <p className="text-sm text-[var(--muted)]">{user?.email}</p>
+                        </div>
+
+                        <button onClick={() => setIsEditing(true)} className="clay-btn sm">
+                            <UserRoundPen size={16} strokeWidth={2} /> Edit Profile
                         </button>
                     </div>
                 ) : (
-                    /* EDIT FORM CARD */
-                    <form onSubmit={handleSubmit(onSubmit)} className="card-body space-y-4 pt-8">
-                        <h2 className="text-xl font-bold text-center">Update Profile</h2>
+                    <form onSubmit={handleSubmit(onSubmit)} className="p-8 space-y-4">
+                        <h2 className="text-2xl font-bold text-center">Update Profile</h2>
 
-                        <div className="form-control">
-                            <label className="label-text font-semibold mb-1">Display Name</label>
+                        <div>
+                            <label className="block text-sm font-bold mb-1.5">Display Name</label>
                             <input
                                 {...register("name", { required: "Name is required" })}
                                 type="text"
-                                className={`input input-bordered w-full ${errors.name ? 'input-error' : ''}`}
+                                className="clay-input"
                             />
+                            {errors.name && <p className="text-red-600 text-xs font-bold mt-1">{errors.name.message}</p>}
                         </div>
 
-                        <div className="form-control">
-                            <label className="label-text font-semibold mb-1">New Profile Picture</label>
+                        <div>
+                            <label className="block text-sm font-bold mb-1.5">New Profile Picture</label>
                             <input
                                 {...register("image")}
                                 type="file"
                                 accept="image/*"
-                                className="file-input file-input-bordered file-input-primary w-full"
+                                className="clay-input"
                             />
-                            <p className="text-[10px] mt-1 text-neutral/50">Current photo remains if no file is chosen.</p>
+                            <p className="text-xs mt-1 text-[var(--muted)]">Current photo remains if no file is chosen.</p>
                         </div>
 
-                        <div className="flex gap-3 pt-4">
-                            <button type="submit" disabled={isSubmitting} className="btn btn-primary flex-1">
-                                {isSubmitting ? <Loader2 className="animate-spin" size={18} /> : <Save size={18} />}
+                        <div className="flex gap-3 pt-2">
+                            <button type="submit" disabled={isSubmitting} className="clay-btn flex-1">
+                                {isSubmitting ? <Loader2 className="animate-spin" size={18} /> : <Save size={18} strokeWidth={2} />}
                                 Save Changes
                             </button>
-                            <button type="button" onClick={() => setIsEditing(false)} className="btn btn-ghost border-base-300">
-                                <X size={18} /> Cancel
+                            <button type="button" onClick={() => setIsEditing(false)} className="clay-btn plain">
+                                <X size={18} strokeWidth={2} /> Cancel
                             </button>
                         </div>
                     </form>
                 )}
-                <div className="p-4 bg-base-200 border-t border-base-300 text-center rounded-b-xl">
-                    <span className="font-medium text-sm">Status:</span>{" "}
-                    <span className="text-primary text-xs animate-pulse font-bold uppercase  tracking-widest">{role}</span>
+                <div className="p-4 border-t-2 border-[var(--text)] text-center flex items-center justify-center gap-2" style={{ background: 'var(--lavender)' }}>
+                    <span className="font-bold text-sm">Role:</span>
+                    <span className="pill plain text-xs uppercase">{role}</span>
                 </div>
             </div>
         </div>

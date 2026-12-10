@@ -69,57 +69,67 @@ const ManageBooks = () => {
 
     if (isLoading)
         return (
-            <div className="flex justify-center items-center min-h-screen">
-                <p>Loading...</p>
+            <div className="flex justify-center items-center min-h-[50vh]">
+                <p className="font-bold text-[var(--muted)]">Loading books...</p>
             </div>
         );
 
     return (
-        <div className="overflow-x-auto">
-            <table className="table w-full">
-                <thead>
-                    <tr>
-                        <th>Book</th>
-                        <th>Librarian</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {books.map((book) => (
-                        <tr key={book._id}>
-                            <td className="flex items-center gap-3">
-                                <img src={book.image} alt={book.name} className="w-12 h-12 rounded-sm" />
-                                <div>
-                                    <p className="font-bold">{book.name}</p>
-                                    <small className="text-gray-400">By {book.author}</small>
-                                </div>
-                            </td>
-                            <td>
-                                <p>{book.librarian?.name}</p>
-                                <small className="text-gray-400">{book.librarian?.email}</small>
-                            </td>
-                            <td>
-                                <button
-                                    className={`btn btn-sm ${book.status === 'published' ? 'btn-success' : 'btn-warning'
-                                        }`}
-                                    onClick={() => handleToggleStatus(book)}
-                                >
-                                    {book.status}
-                                </button>
-                            </td>
-                            <td>
-                                <button
-                                    className="btn btn-sm bg-red-600 text-white"
-                                    onClick={() => handleDelete(book)}
-                                >
-                                    Delete
-                                </button>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+        <div className="space-y-6">
+            <div>
+                <h1 className="text-2xl sm:text-3xl font-bold">Manage Books</h1>
+                <p className="text-sm text-[var(--muted)]">Publish, unpublish, or remove books from the catalog</p>
+            </div>
+
+            <div className="clay-card is-static overflow-hidden">
+                <div className="clay-table-wrap">
+                    <table className="clay-table">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Librarian</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {books.map((book) => (
+                                <tr key={book._id}>
+                                    <td>
+                                        <div className="flex items-center gap-3">
+                                            <img src={book.image} alt={book.name} className="w-12 h-16 object-cover rounded-xl border-2 border-[var(--text)] shrink-0" />
+                                            <div>
+                                                <p className="font-bold text-sm">{book.name}</p>
+                                                <small className="text-[var(--muted)]">By {book.author}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <p className="font-semibold text-sm">{book.librarian?.name}</p>
+                                        <small className="text-[var(--muted)]">{book.librarian?.email}</small>
+                                    </td>
+                                    <td>
+                                        <button
+                                            className={`pill text-xs cursor-pointer ${book.status === 'published' ? '' : 'lavender'}`}
+                                            onClick={() => handleToggleStatus(book)}
+                                        >
+                                            {book.status}
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button
+                                            className="clay-btn pink sm"
+                                            onClick={() => handleDelete(book)}
+                                        >
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     );
 };

@@ -23,30 +23,35 @@ const MyBooks = () => {
 
 
     return (
-        <div className="overflow-x-auto">
-            <table className="table">
-                <thead>
-                    <tr>
-                        <th >Name</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+        <div className="space-y-6">
+            <div>
+                <h1 className="text-2xl sm:text-3xl font-bold">My Books</h1>
+                <p className="text-sm text-[var(--muted)]">Manage availability and details of your listed books</p>
+            </div>
 
-                <tbody>
-                    {myBooks.map(Book => (
-                        <BooksTabel
-                            key={Book._id}
-                            Book={Book}
-                            refetch={refetch}
-                        />
-                    ))}
+            <div className="clay-card is-static overflow-hidden">
+                <div className="clay-table-wrap">
+                    <table className="clay-table">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
 
-
-                </tbody>
-            </table>
-
-
-
+                        <tbody>
+                            {myBooks.map(Book => (
+                                <BooksTabel
+                                    key={Book._id}
+                                    Book={Book}
+                                    refetch={refetch}
+                                />
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     );
 };

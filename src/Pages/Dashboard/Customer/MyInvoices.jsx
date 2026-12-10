@@ -22,82 +22,64 @@ const MyInvoices = () => {
     // console.log(data)
 
     if (loading) {
-        return <p className="text-center mt-10">Loading invoices...</p>;
+        return <p className="text-center mt-10 font-bold text-[var(--muted)]">Loading invoices...</p>;
     }
 
     if (!invoices.length) {
-        return <p className="text-center mt-10">No payments found</p>;
+        return (
+            <div className="clay-card is-static max-w-md mx-auto mt-10 p-8 text-center">
+                <p className="font-bold text-lg">No payments found</p>
+            </div>
+        );
     }
 
     return (
-        <div className=" py-3  min-h-screen">
-            <div className="  mx-auto">
-                <div className="mb-8">
-                    <h2 className="text-3xl font-bold text-gray-900 tracking-tight">Invoices</h2>
-                    <p className="text-gray-500 mt-1">Manage and track your recent transactions.</p>
-                </div>
+        <div className="space-y-6">
+            <div>
+                <h1 className="text-2xl sm:text-3xl font-bold">Invoices</h1>
+                <p className="text-sm text-[var(--muted)] mt-1">Manage and track your recent transactions.</p>
+            </div>
 
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                    {invoices.map((invoice) => (
-                        <div
-                            key={invoice._id}
-                            className="group relative bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 p-6 shadow-sm hover:shadow-md transition-all duration-300"
-                        >
-                            {/* Header Section */}
-                            <div className="flex justify-between items-start mb-4">
-                                {invoice.name && (
-                                    <div>
-                                        <h3 className="text-lg font-semibold text-gray-800 line-clamp-1">
-                                            {invoice.name}
-                                        </h3>
-                                        <p className="text-sm text-gray-400">{invoice.writtenBy}</p>
-                                    </div>
-                                )}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {invoices.map((invoice) => (
+                    <div key={invoice._id} className="clay-card is-static p-6 flex flex-col gap-4">
+                        <div className="flex justify-between items-start gap-2">
+                            {invoice.name && (
+                                <div className="min-w-0">
+                                    <h3 className="text-lg font-bold truncate">{invoice.name}</h3>
+                                    <p className="text-xs text-[var(--muted)] truncate">{invoice.writtenBy}</p>
+                                </div>
+                            )}
+                            <span className={`pill text-xs ${invoice.status === 'Paid' ? '' : 'lavender'}`}>
+                                {invoice.status}
+                            </span>
+                        </div>
 
+                        <div>
+                            <span className="text-[11px] uppercase font-bold text-[var(--muted)]">Transaction ID</span>
+                            <code className="flex gap-2 items-center text-xs font-mono mt-1 break-all">
+                                #{invoice.transactionId} <Copy className="shrink-0 cursor-pointer" size={13} strokeWidth={2} />
+                            </code>
+                        </div>
 
-                                {/* Status Badge */}
-                                <span className={`px-2.5 py-1 rounded-full text-xs font-medium border ${invoice.status === 'Paid'
-                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-100'
-                                    : 'bg-amber-50 text-amber-700 border-amber-100'
-                                    }`}>
-                                    {invoice.status}
-                                </span>
+                        <div className="pt-3 border-t border-[#e2e8f0] flex justify-between items-end mt-auto">
+                            <div>
+                                <p className="text-[11px] text-[var(--muted)] uppercase font-bold">Total Amount</p>
+                                <p className="font-title text-2xl font-bold">৳{invoice.price.toLocaleString()}</p>
                             </div>
-
-                            {/* Body Section */}
-                            <div className="space-y-3">
-                                <div className="flex flex-col">
-                                    <span className="text-[10px] uppercase tracking-wider font-bold text-gray-400">
-                                        Transaction ID
-                                    </span>
-                                    <code className=" flex gap-2 items-center text-xs font-mono text-primary/60  px-1.5 py-0.5 rounded mt-1">
-                                        #{invoice.transactionId} <Copy className='cursor-pointer text-black' size={12} />
-                                    </code>
-
-                                </div>
-
-                                <div className="pt-4 border-t border-gray-100 flex justify-between items-end">
-                                    <div>
-                                        <p className="text-xs text-gray-400 uppercase font-semibold mb-1">Total Amount</p>
-                                        <p className="text-2xl font-bold text-gray-900">
-                                            ${invoice.price.toLocaleString()}
-                                        </p>
-                                    </div>
-                                    <div className="text-right">
-                                        <p className="text-xs text-gray-400 mb-1">Issued Date</p>
-                                        <p className="text-sm font-medium text-gray-700">
-                                            {new Date(invoice.createdAt || invoice._id).toLocaleDateString('en-US', {
-                                                month: 'short',
-                                                day: 'numeric',
-                                                year: 'numeric'
-                                            })}
-                                        </p>
-                                    </div>
-                                </div>
+                            <div className="text-right">
+                                <p className="text-[11px] text-[var(--muted)] font-bold">Issued</p>
+                                <p className="text-xs font-bold">
+                                    {new Date(invoice.createdAt || invoice._id).toLocaleDateString('en-US', {
+                                        month: 'short',
+                                        day: 'numeric',
+                                        year: 'numeric'
+                                    })}
+                                </p>
                             </div>
                         </div>
-                    ))}
-                </div>
+                    </div>
+                ))}
             </div>
         </div>
     );
