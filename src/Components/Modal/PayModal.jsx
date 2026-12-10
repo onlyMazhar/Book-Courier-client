@@ -33,29 +33,35 @@ const PayModal = ({ order, onClose }) => {
     };
 
     return (
-        <dialog open className="modal">
-            <div className="modal-box">
-                <h3 className="font-bold text-xl mb-4">Confirm Payment</h3>
-                <div className=' w-full py-2'>
-                    <img src={bookImg} className='mx-auto w-full h-96 object-cover object-top-right rounded-lg' />
+        <div className="clay-modal-backdrop" role="dialog" aria-modal="true">
+            <div className="clay-card is-static w-full max-w-md p-6 space-y-4">
+                <h3 className="font-bold text-xl">Confirm Payment</h3>
+                <div className="w-full">
+                    <img
+                        src={bookImg}
+                        alt={bookName}
+                        className="mx-auto w-full h-64 object-cover rounded-2xl border-2 border-[var(--text)]"
+                    />
                 </div>
-                <p><strong>Book:</strong> {bookName}</p>
-                <p><strong>Quantity:</strong> {1}</p>
-                <p><strong>Price:</strong> {price}</p>
+                <div className="space-y-1 text-sm">
+                    <p><strong>Book:</strong> {bookName}</p>
+                    <p><strong>Quantity:</strong> {1}</p>
+                    <p><strong>Price:</strong> ৳{price}</p>
+                </div>
 
-                <div className="modal-action">
-                    <button className="btn btn-outline" onClick={onClose}>
+                <div className="flex justify-end gap-3 pt-2">
+                    <button className="clay-btn plain sm" onClick={onClose}>
                         Cancel
                     </button>
                     <button
-                        className="btn btn-success text-white"
+                        className="clay-btn sm"
                         onClick={handlePayment}
                     >
                         Pay Now
                     </button>
                 </div>
             </div>
-        </dialog>
+        </div>
     );
 };
 
