@@ -12,7 +12,7 @@ const Wishlist = () => {
         queryKey: ['wishlist', user?.email],
         queryFn: async () => {
             const res = await axios(`${import.meta.env.VITE_API_URL}/wishlist/${user?.email}`);
-            return res.data;
+            return Array.isArray(res.data) ? res.data : [];
         },
         enabled: !!user?.email
     });

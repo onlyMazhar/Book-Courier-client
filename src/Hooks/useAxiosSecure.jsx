@@ -10,7 +10,7 @@ const axiosInstance = axios.create({
 })
 
 const useAxiosSecure = () => {
-    const { user, logOut, loading } = useAuth()
+    const { user, userLogout, loading } = useAuth()
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -19,7 +19,7 @@ const useAxiosSecure = () => {
             const requestInterceptor = axiosInstance.interceptors.request.use(
                 config => {
                     config.headers.Authorization = `Bearer ${user.accessToken}`
-                    config.headers.email = user.email  // from chatgpt 
+                    config.headers.email = user.email
                     return config
                 }
             )
@@ -29,7 +29,7 @@ const useAxiosSecure = () => {
                 res => res,
                 err => {
                     if (err?.response?.status === 401 || err?.response?.status === 403) {
-                        logOut()
+                        userLogout()
                             .then(() => {
                                 console.log('Logged out successfully.')
                             })
@@ -46,7 +46,7 @@ const useAxiosSecure = () => {
                 axiosInstance.interceptors.response.eject(responseInterceptor)
             }
         }
-    }, [user, loading, logOut, navigate])
+    }, [user, loading, userLogout, navigate])
 
     return axiosInstance
 }

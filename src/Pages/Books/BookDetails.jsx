@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import axios from 'axios';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { useAuth } from '../../Hooks/useAuth';
-import { useParams, Link } from 'react-router';
+import { useParams, Link, useNavigate, useLocation } from 'react-router';
 import Container from '../../Components/Container';
 import Card from '../../Components/Card';
 import { CardSkeletonGrid } from '../../Components/CardSkeleton';
@@ -33,27 +33,38 @@ const BookDetails = () => {
     const { register, handleSubmit, reset } = useForm();
     const { user } = useAuth();
     const { id } = useParams();
+    const navigate = useNavigate();
+    const location = useLocation();
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [activeTab, setActiveTab] = useState('description');
 
+    useEffect(() => {
+        setCurrentImageIndex(0);
+        window.scrollTo(0, 0);
+    }, [id]);
+
     // Fetch book details
-    const { data: book = {}, isLoading } = useQuery({
+    const { data: bookData, isLoading } = useQuery({
         queryKey: ['book', id],
+        enabled: Boolean(id && id !== 'undefined'),
+        retry: false,
         queryFn: async () => {
             const res = await axios(`${import.meta.env.VITE_API_URL}/books/${id}`);
-            return res.data.result;
+            return res.data?.result ?? (res.data?._id ? res.data : null);
         }
     });
 
+    const book = bookData || {};
+
     // Fetch related books
     const { data: relatedBooks = [], isLoading: relatedLoading } = useQuery({
-        queryKey: ['related-books', book.category],
+        queryKey: ['related-books', book?.category, id],
         queryFn: async () => {
-            if (!book.category) return [];
-            const res = await axios(`${import.meta.env.VITE_API_URL}/books?category=${book.category}&limit=8`);
-            return res.data.filter(b => b._id !== id);
+            if (!book?.category) return [];
+            const res = await axios(`${import.meta.env.VITE_API_URL}/books?category=${encodeURIComponent(book.category)}&limit=8`);
+            return (Array.isArray(res.data) ? res.data : []).filter(b => b._id !== (book._id || id));
         },
-        enabled: !!book.category
+        enabled: !!book?.category
     });
 
     // Wishlist mutation
@@ -88,7 +99,30 @@ const BookDetails = () => {
         await addToWishlist(wishlistItem);
     };
 
+    const handleRentClick = () => {
+        if (!user) {
+            toast.warning("Please login to rent this book");
+            navigate("/login", { state: { from: location } });
+            return;
+        }
+        document.getElementById("pay_modal").showModal();
+    };
+
+    const handleShare = async () => {
+        try {
+            await navigator.clipboard.writeText(window.location.href);
+            toast.success("Book link copied to clipboard!");
+        } catch {
+            toast.info("Copy the URL from your browser address bar to share.");
+        }
+    };
+
     const handleOrder = async (data) => {
+        if (!user) {
+            toast.warning("Please login to place an order");
+            navigate("/login", { state: { from: location } });
+            return;
+        }
         const orderData = {
             customerName: user?.displayName,
             customerEmail: user?.email,
@@ -282,7 +316,7 @@ const BookDetails = () => {
                         {/* Action Buttons */}
                         <div className="flex gap-3">
                             <button
-                                onClick={() => document.getElementById("pay_modal").showModal()}
+                                onClick={handleRentClick}
                                 className="btn btn-primary flex-1 btn-lg rounded-2xl"
                             >
                                 Rent Now
@@ -290,10 +324,15 @@ const BookDetails = () => {
                             <button 
                                 onClick={handleWishlist}
                                 className="btn btn-outline btn-primary btn-lg rounded-2xl px-6"
+                                title="Add to Wishlist"
                             >
                                 <Heart size={20} />
                             </button>
-                            <button className="btn btn-outline btn-primary btn-lg rounded-2xl px-6">
+                            <button 
+                                onClick={handleShare}
+                                className="btn btn-outline btn-primary btn-lg rounded-2xl px-6"
+                                title="Share Book"
+                            >
                                 <Share2 size={20} />
                             </button>
                         </div>
@@ -538,7 +577,7 @@ const BookDetails = () => {
                                 </label>
                                 <input 
                                     readOnly 
-                                    defaultValue={user?.displayName} 
+                                    value={user?.displayName || ''} 
                                     className="w-full input input-bordered bg-slate-100 font-medium" 
                                 />
                             </div>

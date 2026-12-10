@@ -3,7 +3,11 @@ import { Link } from 'react-router';
 import { Star, MapPin, Calendar, Eye } from 'lucide-react';
 
 const Card = ({ book }) => {
-    const { _id, image, name, price, category, author, rating = 4.5, location = "Dhaka", createdAt } = book;
+    if (!book) return null;
+
+    const { _id, bookId, image, name, price, category, author, rating = 4.5, location = "Dhaka", createdAt } = book;
+    const targetBookId = bookId || _id;
+    const bookLink = targetBookId ? `/books/${targetBookId}` : '/books';
 
     // Format date
     const formatDate = (dateString) => {
@@ -29,7 +33,7 @@ const Card = ({ book }) => {
             <div className="group p-6 rounded-3xl border border-base-300 bg-base-200 backdrop-blur-sm hover:bg-base-300 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 h-full flex flex-col focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2">
                 
                 {/* Image Container - Fixed aspect ratio */}
-                <div className="relative aspect-[3/4] overflow-hidden bg-base-200 rounded-2xl mb-6">
+                <Link to={bookLink} className="block relative aspect-[3/4] overflow-hidden bg-base-200 rounded-2xl mb-6">
                     <img
                         src={image || 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=400'}
                         alt={name}
@@ -46,12 +50,12 @@ const Card = ({ book }) => {
 
                     {/* Hover Overlay */}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-2xl">
-                        <div className="bg-white text-base-content px-4 py-2 rounded-full text-sm font-bold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2">
+                        <div className="bg-white text-slate-900 px-4 py-2 rounded-full text-sm font-bold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2">
                             <Eye size={16} />
                             Quick View
                         </div>
                     </div>
-                </div>
+                </Link>
 
                 {/* Content - Flexible height */}
                 <div className="flex flex-col flex-1">
@@ -70,9 +74,11 @@ const Card = ({ book }) => {
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-lg font-black text-base-content line-clamp-2 mb-3 group-hover:text-primary transition-colors leading-tight">
-                        {name}
-                    </h3>
+                    <Link to={bookLink}>
+                        <h3 className="text-lg font-black text-base-content line-clamp-2 mb-3 group-hover:text-primary transition-colors leading-tight">
+                            {name}
+                        </h3>
+                    </Link>
 
                     {/* Short Description */}
                     <p className="text-sm text-base-content/70 line-clamp-2 mb-4 leading-relaxed">
@@ -105,7 +111,7 @@ const Card = ({ book }) => {
 
                         {/* View Details Button */}
                         <Link 
-                            to={`/books/${_id}`}
+                            to={bookLink}
                             className="btn btn-primary w-full rounded-2xl font-bold hover:scale-105 transition-all duration-300 focus:ring-2 focus:ring-primary focus:ring-offset-2"
                         >
                             View Details

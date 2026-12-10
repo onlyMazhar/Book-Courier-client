@@ -1,12 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import Card from '../../Components/Card';
 import { CardSkeletonGrid } from '../../Components/CardSkeleton';
 import Container from '../../Components/Container';
 import { Search, ArrowUpDown, Filter } from 'lucide-react';
 
 const Books = () => {
+    const [searchParams] = useSearchParams();
     const [searchQuery, setSearchQuery] = useState('');
     const [sortOrder, setSortOrder] = useState('default');
     const [categoryFilter, setCategoryFilter] = useState('all');
@@ -15,25 +17,42 @@ const Books = () => {
         queryKey: ['books'],
         queryFn: async () => {
             const result = await axios(`${import.meta.env.VITE_API_URL}/books`)
-            return result.data;
+            return Array.isArray(result.data) ? result.data : [];
         },
     })
 
     // Get unique categories for filter
-    const categories = ['all', ...new Set(books.map(book => book.category))];
+    const categories = ['all', ...new Set(books.map(book => book.category).filter(Boolean))];
+
+    // Sync ?category= query parameter if it matches an available category
+    useEffect(() => {
+        const paramCategory = searchParams.get('category');
+        if (!paramCategory || books.length === 0) return;
+        const normalized = paramCategory.toLowerCase();
+        const matched = categories.find(
+            cat => cat !== 'all' && (cat.toLowerCase() === normalized || normalized.includes(cat.toLowerCase()))
+        );
+        if (matched) {
+            setCategoryFilter(matched);
+        }
+    }, [searchParams, books]);
 
     // Filter and sort logic
     const filteredAndSortedBooks = books
         .filter(book => {
-            const matchesSearch = book.name.toLowerCase().includes(searchQuery.toLowerCase());
+            const q = searchQuery.toLowerCase();
+            const matchesSearch =
+                (book.name || '').toLowerCase().includes(q) ||
+                (book.author || '').toLowerCase().includes(q) ||
+                (book.category || '').toLowerCase().includes(q);
             const matchesCategory = categoryFilter === 'all' || book.category === categoryFilter;
             return matchesSearch && matchesCategory;
         })
         .sort((a, b) => {
-            if (sortOrder === 'lowToHigh') return a.price - b.price;
-            if (sortOrder === 'highToLow') return b.price - a.price;
-            if (sortOrder === 'nameAZ') return a.name.localeCompare(b.name);
-            if (sortOrder === 'nameZA') return b.name.localeCompare(a.name);
+            if (sortOrder === 'lowToHigh') return Number(a.price) - Number(b.price);
+            if (sortOrder === 'highToLow') return Number(b.price) - Number(a.price);
+            if (sortOrder === 'nameAZ') return (a.name || '').localeCompare(b.name || '');
+            if (sortOrder === 'nameZA') return (b.name || '').localeCompare(a.name || '');
             return 0; // Default (no sorting)
         });
 

@@ -47,7 +47,8 @@ const Login = () => {
             });
 
             toast.success('Welcome back! Login successful');
-            navigate(location.state?.from || '/');
+            const redirectTo = location.state?.from?.pathname || (typeof location.state === 'string' ? location.state : '/');
+            navigate(redirectTo);
 
         } catch (err) {
             console.error(err);

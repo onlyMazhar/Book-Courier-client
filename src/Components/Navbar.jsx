@@ -103,7 +103,7 @@ const Navbar = () => {
             return [
                 ...baseLinks,
                 { divider: true },
-                { to: '/dashboard/my-books', label: 'My Books', icon: <BookOpen size={18} /> },
+                { to: '/dashboard/my-inventories', label: 'My Books', icon: <BookOpen size={18} /> },
                 { to: '/dashboard/add-book', label: 'Add Book', icon: <Package size={18} /> },
                 { to: '/dashboard/manage-orders', label: 'Manage Orders', icon: <FileText size={18} /> }
             ];
@@ -159,13 +159,13 @@ const Navbar = () => {
                             {user && role === 'user' && (
                                 <>
                                     <Link
-                                        to="/wishlist"
+                                        to="/dashboard/wishlist"
                                         className="btn btn-ghost btn-circle text-white hover:bg-white/10 hidden sm:flex transition-all duration-300"
                                     >
                                         <Heart size={20} />
                                     </Link>
                                     <Link
-                                        to="/cart"
+                                        to="/dashboard/my-orders"
                                         className="btn btn-ghost btn-circle text-white hover:bg-white/10 hidden sm:flex relative transition-all duration-300"
                                     >
                                         <ShoppingCart size={20} />
@@ -304,16 +304,16 @@ const Navbar = () => {
                                     <>
                                         <div className="divider opacity-30"></div>
                                         <Link
-                                            to="/wishlist"
+                                            to="/dashboard/wishlist"
                                             className="block py-3 px-4 rounded-lg font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                                         >
                                             Wishlist
                                         </Link>
                                         <Link
-                                            to="/cart"
+                                            to="/dashboard/my-orders"
                                             className="block py-3 px-4 rounded-lg font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                                         >
-                                            Cart
+                                            My Orders
                                         </Link>
                                     </>
                                 )}
