@@ -96,66 +96,62 @@ const CoverageMap = () => {
     const dhakaCenter = [23.8103, 90.4125];
 
     return (
-        <div  >
-            <div className=" mx-auto px-4 py-15">
+        <div>
+            {/* Section Header */}
+            <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                <span className="pill mint">
+                    <Truck size={14} strokeWidth={2} />
+                    Fast Delivery Across Dhaka
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold">Our Service Coverage</h2>
+                <p className="text-[var(--muted)]">
+                    We deliver your favorite books to over 75+ key points across Dhaka city.
+                </p>
+            </div>
 
-                {/* Section Header */}
-                <div className="text-center mb-12 py-5">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-bold text-sm mb-4">
-                        <Truck size={18} />
-                        <span>Fast Delivery Across Dhaka</span>
-                    </div>
-                    <h2 className="text-3xl md:text-5xl font-black mb-4">Our Service Coverage</h2>
-                    <p className="text-neutral/60 max-w-2xl mx-auto italic">
-                        We deliver your favorite books to over 50+ key points in the city.
-                        Find the nearest delivery hub near you!
-                    </p>
-                </div>
+            {/* Map Container */}
+            <div className="clay-card is-static overflow-hidden h-[460px] relative z-0">
+                <MapContainer
+                    center={dhakaCenter}
+                    zoom={12}
+                    scrollWheelZoom={false}
+                    className="h-full w-full"
+                >
+                    <TileLayer
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    />
 
-                {/* Map Container */}
-                <div className="rounded-3xl  overflow-hidden shadow-xl border-8 border-base-100 h-[500px] relative z-0">
-                    <MapContainer
-                        center={dhakaCenter}
-                        zoom={12}
-                        scrollWheelZoom={false}
-                        className="h-full w-full"
-                    >
-                        <TileLayer
-                            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                        />
-
-                        {dhakaLocations.map((loc) => (
-                            <Marker
-                                key={loc.id}
-                                position={[loc.lat, loc.lng]}
-                                icon={customIcon}
-                            >
-                                <Popup>
-                                    <div className="text-center p-1">
-                                        <h4 className="font-bold text-primary">{loc.name}</h4>
-                                        <p className="text-[10px] m-0">Delivery within 24 Hours</p>
-                                    </div>
-                                </Popup>
-                            </Marker>
-                        ))}
-                    </MapContainer>
-                </div>
-
-                {/* Map Stats */}
-                <div className="grid  grid-cols-2 md:grid-cols-4 gap-6 my-10 py-10  ">
-                    {[
-                        { label: "Active Hubs", val: "50+" },
-                        { label: "Delivery Time", val: "24h" },
-                        { label: "Riders", val: "100+" },
-                        { label: "Satisfaction", val: "99%" },
-                    ].map((stat, i) => (
-                        <div key={i} className="bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 p-6 text-center shadow-lg transition-all duration-300">
-                            <p className="text-3xl font-black text-primary">{stat.val}</p>
-                            <p className="text-xs uppercase font-bold opacity-50 tracking-tighter">{stat.label}</p>
-                        </div>
+                    {dhakaLocations.map((loc) => (
+                        <Marker
+                            key={loc.id}
+                            position={[loc.lat, loc.lng]}
+                            icon={customIcon}
+                        >
+                            <Popup>
+                                <div className="text-center p-1">
+                                    <h4 className="font-bold">{loc.name}</h4>
+                                    <p className="text-xs m-0">Delivery within 24 Hours</p>
+                                </div>
+                            </Popup>
+                        </Marker>
                     ))}
-                </div>
+                </MapContainer>
+            </div>
+
+            {/* Map Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+                {[
+                    { label: "Active Hubs", val: "75+", bg: "var(--pink)" },
+                    { label: "Delivery Time", val: "24h", bg: "var(--blue)" },
+                    { label: "Riders", val: "100+", bg: "var(--lavender)" },
+                    { label: "Satisfaction", val: "99%", bg: "var(--mint)" },
+                ].map((stat, i) => (
+                    <div key={i} className="soft-card text-center !p-5">
+                        <p className="font-title text-3xl font-bold">{stat.val}</p>
+                        <p className="text-xs uppercase font-bold text-[var(--muted)] mt-1">{stat.label}</p>
+                    </div>
+                ))}
             </div>
         </div>
     );

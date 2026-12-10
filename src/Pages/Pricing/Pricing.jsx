@@ -82,97 +82,82 @@ const PricingPage = () => {
     ];
 
     return (
-        <div className="min-h-screen pt-24">
+        <div className="py-12">
             <Container>
-                {/* Hero Section */}
-                <div className="text-center py-16">
-                    <h1 className="text-4xl md:text-6xl font-black text-base-content mb-6">
-                        Simple, Transparent Pricing
-                    </h1>
-                    <p className="text-xl text-neutral/70 max-w-3xl mx-auto leading-relaxed">
-                        Choose the plan that works best for you. No hidden fees, 
-                        no long-term contracts. Cancel anytime.
+                <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
+                    <span className="pill star">Plans & Rates</span>
+                    <h1 className="text-4xl md:text-5xl font-bold">Simple, Transparent Pricing</h1>
+                    <p className="text-lg text-[var(--muted)]">
+                        Choose the plan that works best for you. No hidden fees, cancel anytime.
                     </p>
                 </div>
 
-                {/* Pricing Plans */}
-                <div className="py-16">
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                        {pricingPlans.map((plan, index) => (
-                            <div key={index} className={`relative bg-base-200 backdrop-blur-sm rounded-3xl border-2 border-base-300 hover:bg-base-300 shadow-xl transition-all duration-300 p-8 ${
-                                plan.popular ? 'border-primary scale-105' : ''
-                            }`}>
-                                {plan.popular && (
-                                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                                        <span className="bg-primary text-white px-6 py-2 rounded-full text-sm font-bold flex items-center gap-2">
-                                            <Crown size={16} />
-                                            Most Popular
-                                        </span>
-                                    </div>
-                                )}
-
-                                <div className="text-center mb-8">
-                                    <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
-                                    <div className="mb-4">
-                                        <span className="text-4xl font-black text-primary">{plan.price}</span>
-                                        {plan.period !== "Forever" && (
-                                            <span className="text-neutral/60 ml-2">/{plan.period}</span>
-                                        )}
-                                    </div>
-                                    <p className="text-neutral/60 text-sm">{plan.description}</p>
+                <div className="py-10 grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+                    {pricingPlans.map((plan, index) => (
+                        <div key={index} className="clay-card is-static p-7 flex flex-col relative" style={plan.popular ? { background: 'var(--lavender)' } : undefined}>
+                            {plan.popular && (
+                                <span className="pill star self-center mb-3">
+                                    <Crown size={14} strokeWidth={2} />
+                                    Most Popular
+                                </span>
+                            )}
+                            <div className="text-center mb-6 space-y-2">
+                                <h3 className="text-2xl font-bold">{plan.name}</h3>
+                                <div>
+                                    <span className="font-title text-4xl font-bold">{plan.price}</span>
+                                    {plan.period !== "Forever" && (
+                                        <span className="text-sm text-[var(--muted)] ml-1.5">/{plan.period}</span>
+                                    )}
                                 </div>
-
-                                <div className="space-y-4 mb-8">
-                                    {plan.features.map((feature, idx) => (
-                                        <div key={idx} className="flex items-center gap-3">
-                                            <Check size={20} className="text-green-500 flex-shrink-0" />
-                                            <span className="text-sm">{feature}</span>
-                                        </div>
-                                    ))}
-                                    
-                                    {plan.limitations.map((limitation, idx) => (
-                                        <div key={idx} className="flex items-center gap-3 opacity-60">
-                                            <div className="w-5 h-5 flex-shrink-0 flex items-center justify-center">
-                                                <div className="w-1 h-4 bg-neutral/40 rounded"></div>
-                                            </div>
-                                            <span className="text-sm">{limitation}</span>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <button className={`btn w-full rounded-2xl ${plan.buttonClass}`}>
-                                    {plan.buttonText}
-                                </button>
+                                <p className="text-sm text-[var(--muted)]">{plan.description}</p>
                             </div>
-                        ))}
-                    </div>
+
+                            <div className="space-y-2.5 mb-6 flex-1">
+                                {plan.features.map((feature, idx) => (
+                                    <div key={idx} className="flex items-center gap-2.5 text-sm font-semibold">
+                                        <Check size={16} strokeWidth={2.5} className="text-[var(--primary)] shrink-0" />
+                                        <span>{feature}</span>
+                                    </div>
+                                ))}
+                                {plan.limitations.map((limitation, idx) => (
+                                    <div key={idx} className="flex items-center gap-2.5 text-sm text-[var(--muted)]">
+                                        <span className="w-4 text-center font-bold">–</span>
+                                        <span>{limitation}</span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <button className={`clay-btn w-full ${plan.popular ? '' : index === 0 ? 'plain' : 'secondary'}`}>
+                                {plan.buttonText}
+                            </button>
+                        </div>
+                    ))}
                 </div>
 
-                {/* Delivery Pricing */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Delivery Pricing</h2>
-                        <p className="text-neutral/70">Transparent delivery fees based on your location</p>
+                <div className="py-10">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-bold mb-2">Delivery Pricing</h2>
+                        <p className="text-[var(--muted)]">Transparent delivery fees based on your location</p>
                     </div>
 
-                    <div className="bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300 overflow-hidden">
-                        <div className="overflow-x-auto">
-                            <table className="table w-full">
-                                <thead className="bg-slate-50">
+                    <div className="clay-card is-static overflow-hidden">
+                        <div className="clay-table-wrap">
+                            <table className="clay-table">
+                                <thead>
                                     <tr>
-                                        <th className="text-left font-bold">Delivery Zone</th>
-                                        <th className="text-center font-bold">Basic Plan</th>
-                                        <th className="text-center font-bold">Book Lover Plan</th>
-                                        <th className="text-center font-bold">Express Delivery</th>
+                                        <th>Delivery Zone</th>
+                                        <th>Basic Plan</th>
+                                        <th>Book Lover Plan</th>
+                                        <th>Express Delivery</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {deliveryPricing.map((zone, index) => (
-                                        <tr key={index} className="border-b border-slate-100">
-                                            <td className="font-medium">{zone.zone}</td>
-                                            <td className="text-center">{zone.free}</td>
-                                            <td className="text-center text-green-600 font-medium">{zone.paid}</td>
-                                            <td className="text-center">{zone.express}</td>
+                                        <tr key={index}>
+                                            <td className="font-bold">{zone.zone}</td>
+                                            <td>{zone.free}</td>
+                                            <td><span className="pill text-xs">{zone.paid}</span></td>
+                                            <td className="font-bold">{zone.express}</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -181,111 +166,31 @@ const PricingPage = () => {
                     </div>
                 </div>
 
-                {/* Rental Pricing */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Book Rental Pricing</h2>
-                        <p className="text-neutral/70">Affordable rates for different book categories</p>
+                <div className="py-10">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-bold mb-2">Book Rental Pricing</h2>
+                        <p className="text-[var(--muted)]">Affordable rates for different book categories</p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {rentalPricing.map((category, index) => (
-                            <div key={index} className="bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300 p-6">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <BookOpen size={24} className="text-primary" />
+                            <div key={index} className="soft-card space-y-3">
+                                <div className="flex items-center gap-3">
+                                    <span className="icon-tile sm blue"><BookOpen size={18} strokeWidth={2} /></span>
                                     <h3 className="font-bold">{category.category}</h3>
                                 </div>
-                                <div className="space-y-2">
-                                    <div className="flex justify-between">
-                                        <span className="text-neutral/60">Rental Price:</span>
-                                        <span className="font-bold text-primary">{category.price}</span>
-                                    </div>
-                                    <div className="flex justify-between">
-                                        <span className="text-neutral/60">Rental Period:</span>
-                                        <span className="font-medium">{category.period}</span>
-                                    </div>
+                                <div className="flex justify-between text-sm">
+                                    <span className="text-[var(--muted)]">Rental Price</span>
+                                    <span className="font-bold">{category.price}</span>
+                                </div>
+                                <div className="flex justify-between text-sm">
+                                    <span className="text-[var(--muted)]">Rental Period</span>
+                                    <span className="font-semibold">{category.period}</span>
                                 </div>
                             </div>
                         ))}
                     </div>
                 </div>
-
-                {/* Librarian Earnings */}
-                {/* <div className="py-16 bg-gradient-to-br from-secondary/10 to-primary/10 rounded-3xl">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Librarian Earnings Potential</h2>
-                        <p className="text-neutral/70">Turn your book collection into a steady income stream</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div className="text-center p-6">
-                            <div className="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
-                                <Users size={32} />
-                            </div>
-                            <h3 className="text-2xl font-bold mb-2">৳5,000 - ৳8,000</h3>
-                            <p className="text-neutral/60 font-medium mb-2">Beginner Librarian</p>
-                            <p className="text-sm text-neutral/50">50-100 books, 20-30 rentals/month</p>
-                        </div>
-
-                        <div className="text-center p-6">
-                            <div className="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
-                                <BookOpen size={32} />
-                            </div>
-                            <h3 className="text-2xl font-bold mb-2">৳8,000 - ৳12,000</h3>
-                            <p className="text-neutral/60 font-medium mb-2">Active Librarian</p>
-                            <p className="text-sm text-neutral/50">100-200 books, 40-60 rentals/month</p>
-                        </div>
-
-                        <div className="text-center p-6">
-                            <div className="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
-                                <Crown size={32} />
-                            </div>
-                            <h3 className="text-2xl font-bold mb-2">৳12,000 - ৳20,000</h3>
-                            <p className="text-neutral/60 font-medium mb-2">Top Librarian</p>
-                            <p className="text-sm text-neutral/50">200+ books, 80+ rentals/month</p>
-                        </div>
-                    </div>
-                </div> */}
-
-                {/* FAQ */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Pricing FAQ</h2>
-                    </div>
-
-                    <div className="max-w-3xl mx-auto space-y-6">
-                        <div className="bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300 p-6">
-                            <h3 className="text-lg font-bold mb-3 text-base-content">Can I change my plan anytime?</h3>
-                            <p className="text-base-content/70">Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately, and you'll be charged or credited accordingly.</p>
-                        </div>
-
-                        <div className="bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300 p-6">
-                            <h3 className="text-lg font-bold mb-3 text-base-content">What happens if I return a book late?</h3>
-                            <p className="text-base-content/70">Late returns incur a fee of ৳10 per day for most books. Academic and rare books may have higher late fees. You'll receive reminders before the due date.</p>
-                        </div>
-
-                        <div className="bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300 p-6">
-                            <h3 className="text-lg font-bold mb-3 text-base-content">Are there any hidden fees?</h3>
-                            <p className="text-base-content/70">No hidden fees! All costs are clearly displayed during checkout. The only additional charges are for late returns or damaged books.</p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* CTA Section */}
-                {/* <div className="py-16 text-center">
-                    <h2 className="text-3xl font-black mb-6">Ready to Start Reading?</h2>
-                    <p className="text-neutral/70 mb-8 max-w-2xl mx-auto">
-                        Choose your plan and join thousands of book lovers in Dhaka.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <button className="btn btn-primary btn-lg px-8 rounded-full">
-                            Start Free Trial
-                        </button>
-                        <button className="btn btn-outline btn-primary btn-lg px-8 rounded-full">
-                            Compare Plans
-                        </button>
-                    </div>
-                </div> */}
             </Container>
         </div>
     );

@@ -111,187 +111,91 @@ const BecomeLibrarianPage = () => {
         }
     ];
 
+    const tileColors = ['mint', 'blue', 'pink', 'lavender'];
+
     return (
-        <div className="min-h-screen pt-24">
+        <div className="py-12">
             <Container>
-                {/* Hero Section */}
-                <div className="text-center py-16">
-                    <h1 className="text-4xl md:text-6xl font-black text-base-content mb-6">
-                        Become a Librarian
-                    </h1>
-                    <p className="text-xl text-neutral/70 max-w-3xl mx-auto leading-relaxed mb-8">
-                        Turn your book collection into a source of income. Join 500+ librarians 
-                        who are earning money while helping their community access great books.
+                <div className="text-center max-w-3xl mx-auto py-8 space-y-4">
+                    <span className="pill mint">Join the Network</span>
+                    <h1 className="text-4xl md:text-5xl font-bold">Become a Librarian</h1>
+                    <p className="text-lg text-[var(--muted)] leading-relaxed">
+                        Turn your book collection into a source of income while helping your community access great books.
                     </p>
-                    <button className="btn btn-primary btn-lg px-12 rounded-full shadow-lg hover:scale-105 transition-all duration-300">
-                        Apply Now
-                    </button>
+                    <div className="pt-2">
+                        <button className="clay-btn">Apply Now</button>
+                    </div>
                 </div>
 
-                {/* Benefits Section */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Why Become a Librarian?</h2>
-                        <p className="text-neutral/70">Join a community that values knowledge sharing and earns while doing it</p>
+                <div className="py-10">
+                    <div className="text-center mb-10">
+                        <h2 className="text-3xl font-bold mb-2">Why Become a Librarian?</h2>
+                        <p className="text-[var(--muted)]">Join a community that values knowledge sharing</p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {benefits.map((benefit, index) => (
-                            <div key={index} className="text-center p-6 bg-white rounded-2xl shadow-lg border border-slate-200 hover:shadow-xl transition-all duration-300">
-                                <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
-                                    {benefit.icon}
+                            <div key={index} className="soft-card text-center flex flex-col items-center gap-3">
+                                <div className={`icon-tile ${tileColors[index % tileColors.length]}`}>
+                                    {React.cloneElement(benefit.icon, { size: 22, strokeWidth: 2 })}
                                 </div>
-                                <h3 className="text-xl font-bold mb-2">{benefit.title}</h3>
-                                <p className="text-neutral/70 mb-2">{benefit.description}</p>
-                                <p className="text-sm text-neutral/50">{benefit.details}</p>
+                                <h3 className="text-lg font-bold">{benefit.title}</h3>
+                                <p className="text-[var(--muted)] text-sm">{benefit.description}</p>
+                                <p className="text-xs text-[var(--muted)]">{benefit.details}</p>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                {/* Earnings Potential */}
-                {/* <div className="py-16 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-3xl">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Earnings Potential</h2>
-                        <p className="text-neutral/70">See how much you could earn based on your collection size</p>
+                <div className="py-10">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-bold mb-2">Requirements</h2>
+                        <p className="text-[var(--muted)]">Simple requirements to get started as a librarian</p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div className="text-center p-8 bg-white rounded-2xl shadow-lg">
-                            <div className="text-4xl font-black text-green-600 mb-2">৳5K - ৳8K</div>
-                            <h3 className="text-xl font-bold mb-2">Starter</h3>
-                            <p className="text-neutral/60 mb-4">50-100 books</p>
-                            <ul className="text-sm text-neutral/70 space-y-1">
-                                <li>20-30 rentals/month</li>
-                                <li>Perfect for beginners</li>
-                                <li>Flexible commitment</li>
-                            </ul>
-                        </div>
-
-                        <div className="text-center p-8 bg-white rounded-2xl shadow-xl border-2 border-primary">
-                            <div className="text-4xl font-black text-blue-600 mb-2">৳8K - ৳12K</div>
-                            <h3 className="text-xl font-bold mb-2">Active</h3>
-                            <p className="text-neutral/60 mb-4">100-200 books</p>
-                            <ul className="text-sm text-neutral/70 space-y-1">
-                                <li>40-60 rentals/month</li>
-                                <li>Steady income stream</li>
-                                <li>Growing community</li>
-                            </ul>
-                        </div>
-
-                        <div className="text-center p-8 bg-white rounded-2xl shadow-lg">
-                            <div className="text-4xl font-black text-purple-600 mb-2">৳12K - ৳20K</div>
-                            <h3 className="text-xl font-bold mb-2">Expert</h3>
-                            <p className="text-neutral/60 mb-4">200+ books</p>
-                            <ul className="text-sm text-neutral/70 space-y-1">
-                                <li>80+ rentals/month</li>
-                                <li>Premium earnings</li>
-                                <li>Top-tier librarian</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div> */}
-
-                {/* Requirements */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Requirements</h2>
-                        <p className="text-neutral/70">Simple requirements to get started as a librarian</p>
-                    </div>
-
-                    <div className="max-w-2xl mx-auto">
-                        <div className="space-y-4">
-                            {requirements.map((requirement, index) => (
-                                <div key={index} className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border border-slate-200">
-                                    <CheckCircle size={24} className="text-green-500 flex-shrink-0" />
-                                    <span>{requirement}</span>
-                                </div>
-                            ))}
-                        </div>
+                    <div className="max-w-2xl mx-auto clay-card is-static p-6 space-y-3">
+                        {requirements.map((requirement, index) => (
+                            <div key={index} className="flex items-center gap-3 py-2 border-b border-[#e2e8f0] last:border-b-0">
+                                <CheckCircle size={20} strokeWidth={2} className="text-[var(--primary)] shrink-0" />
+                                <span className="font-semibold text-sm">{requirement}</span>
+                            </div>
+                        ))}
                     </div>
                 </div>
 
-                {/* How It Works */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">How to Get Started</h2>
-                        <p className="text-neutral/70">Simple 4-step process to become a librarian</p>
+                <div className="py-10">
+                    <div className="text-center mb-10">
+                        <h2 className="text-3xl font-bold mb-2">How to Get Started</h2>
+                        <p className="text-[var(--muted)]">Simple 4-step process to become a librarian</p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {steps.map((step, index) => (
-                            <div key={index} className="text-center">
-                                <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
-                                    <span className="text-2xl font-bold">{step.step}</span>
+                            <div key={index} className="clay-card is-static p-6 text-center space-y-3">
+                                <div className={`icon-tile mx-auto font-title font-bold text-xl ${tileColors[index % tileColors.length]}`}>
+                                    {step.step}
                                 </div>
-                                <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                                <p className="text-neutral/60 text-sm">{step.description}</p>
+                                <h3 className="text-lg font-bold">{step.title}</h3>
+                                <p className="text-[var(--muted)] text-sm">{step.description}</p>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                {/* Testimonials */}
-                {/* <div className="py-16 bg-slate-50 rounded-3xl">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Success Stories</h2>
-                        <p className="text-neutral/70">Hear from our successful librarians</p>
+                <div className="py-10">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-bold">Frequently Asked Questions</h2>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {testimonials.map((testimonial, index) => (
-                            <div key={index} className="bg-white p-6 rounded-2xl shadow-lg">
-                                <div className="flex items-center gap-1 mb-4">
-                                    {[...Array(testimonial.rating)].map((_, i) => (
-                                        <Star key={i} size={16} className="text-yellow-400 fill-current" />
-                                    ))}
-                                </div>
-                                <p className="text-neutral/70 italic mb-4">"{testimonial.quote}"</p>
-                                <div className="border-t pt-4">
-                                    <h4 className="font-bold">{testimonial.name}</h4>
-                                    <p className="text-sm text-neutral/60">{testimonial.location}</p>
-                                    <div className="flex justify-between mt-2 text-sm">
-                                        <span className="text-green-600 font-bold">{testimonial.earnings}</span>
-                                        <span className="text-neutral/60">{testimonial.books}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div> */}
-
-                {/* FAQ */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Frequently Asked Questions</h2>
-                    </div>
-
-                    <div className="max-w-3xl mx-auto space-y-6">
+                    <div className="max-w-3xl mx-auto space-y-4">
                         {faqs.map((faq, index) => (
-                            <div key={index} className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
-                                <h3 className="text-lg font-bold mb-3 text-primary">{faq.question}</h3>
-                                <p className="text-neutral/70 leading-relaxed">{faq.answer}</p>
+                            <div key={index} className="clay-card is-static p-6">
+                                <h3 className="text-lg font-bold mb-2">{faq.question}</h3>
+                                <p className="text-[var(--muted)] text-sm leading-relaxed">{faq.answer}</p>
                             </div>
                         ))}
                     </div>
                 </div>
-
-                {/* CTA Section */}
-                {/* <div className="py-16 text-center bg-gradient-to-br from-primary to-primary-focus text-white rounded-3xl">
-                    <h2 className="text-3xl font-black mb-6">Ready to Start Earning?</h2>
-                    <p className="text-white/80 mb-8 max-w-2xl mx-auto">
-                        Join hundreds of librarians who are already earning money while helping their community. 
-                        Apply today and start your journey!
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <button className="btn btn-secondary btn-lg px-12 rounded-full shadow-lg hover:scale-105 transition-all duration-300">
-                            Apply Now
-                        </button>
-                        <button className="btn btn-outline btn-white btn-lg px-8 rounded-full">
-                            Learn More
-                        </button>
-                    </div>
-                </div> */}
             </Container>
         </div>
     );

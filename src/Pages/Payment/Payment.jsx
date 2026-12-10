@@ -24,34 +24,26 @@ const Payment = () => {
     }, [sessionId]);
 
     return (
-        <div className="min-h-[95vh] content-center  px-4">
-            <div className="card   max-w-md  border border-base-300 shadow-xl bg-base-100 text-center p-8 mx-auto">
-
-                {/* Icon */}
-                <div className="flex justify-center mb-4">
-                    <CheckCircle className="w-16 h-16 text-green-500" />
+        <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
+            <div className="clay-card is-static max-w-md w-full text-center p-8 space-y-5">
+                <div className="icon-tile mint mx-auto" style={{ width: 64, height: 64 }}>
+                    <CheckCircle size={32} strokeWidth={2} />
                 </div>
 
-                {/* Title */}
-                <h2 className="text-2xl font-bold text-green-600">
+                <h2 className="text-2xl font-bold">
                     Payment Successful
                 </h2>
 
-                {/* Message */}
-                <p className="text-gray-600 mt-2">
+                <p className="text-[var(--muted)] text-sm">
                     Thank you for your purchase. Your order has been placed successfully.
                 </p>
 
-                {/* Divider */}
-                <div className="divider my-6"></div>
-
-                {/* Actions */}
-                <div className="flex flex-col gap-3">
-                    <Link to="/dashboard/my-orders" className="btn btn-primary">
+                <div className="flex flex-col gap-3 pt-2">
+                    <Link to="/dashboard/my-orders" className="clay-btn w-full">
                         View My Orders
                     </Link>
 
-                    <Link to="/books" className="btn btn-outline">
+                    <Link to="/books" className="clay-btn plain w-full">
                         Continue Browsing
                     </Link>
                 </div>

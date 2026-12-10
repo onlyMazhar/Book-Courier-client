@@ -53,82 +53,43 @@ const FeaturedServices = () => {
         }
     ];
 
+    const tileColors = ['blue', 'mint', 'lavender', 'pink', 'star', 'blue'];
+
     return (
-        <div className="py-20">
-            <div className="mx-auto px-4">
-                {/* Header */}
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-bold text-sm mb-4">
-                        <Shield size={18} />
-                        <span>Premium Services</span>
-                    </div>
-                    <h2 className="text-3xl md:text-5xl font-black text-base-content mb-6">
-                        Services That Make Us Different
-                    </h2>
-                    <p className="text-base-content/60 max-w-2xl mx-auto text-lg">
-                        We go beyond just delivering books. Experience our comprehensive 
-                        services designed to make your reading journey seamless.
-                    </p>
-                </div>
+        <div>
+            <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span className="pill mint">
+                    <Shield size={14} strokeWidth={2} />
+                    Services
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold">
+                    Services That Make Us Different
+                </h2>
+                <p className="text-[var(--muted)]">
+                    Comprehensive delivery and library services designed for readers.
+                </p>
+            </div>
 
-                {/* Services Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {services.map((service) => (
-                        <div
-                            key={service.id}
-                            className="group relative p-8 bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 transition-all duration-300 hover:shadow-xl hover:-translate-y-2"
-                        >
-                            {/* Gradient Background */}
-                            <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-5 rounded-3xl transition-opacity duration-500`}></div>
-                            
-                            {/* Icon */}
-                            <div className={`w-20 h-20 bg-gradient-to-br ${service.color} rounded-2xl flex items-center justify-center text-white mb-6 `}>
-                                {service.icon}
-                            </div>
-
-                            {/* Content */}
-                            <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">
-                                {service.title}
-                            </h3>
-                            <p className="text-base-content/60 mb-6 leading-relaxed">
-                                {service.description}
-                            </p>
-
-                            {/* Features List */}
-                            <ul className="space-y-2">
-                                {service.features.map((feature, index) => (
-                                    <li key={index} className="flex items-center gap-3 text-sm">
-                                        <div className="w-2 h-2 bg-primary rounded-full"></div>
-                                        <span className="text-neutral/70">{feature}</span>
-                                    </li>
-                                ))}
-                            </ul>
-
-                            {/* Hover Effect Border */}
-                            <div className="absolute inset-0 rounded-3xl border-2 border-transparent group-hover:border-primary/20 transition-colors duration-300"></div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {services.map((service, idx) => (
+                    <div key={service.id} className="soft-card flex flex-col gap-4">
+                        <div className={`icon-tile ${tileColors[idx % tileColors.length]}`}>
+                            {React.cloneElement(service.icon, { size: 22, strokeWidth: 2 })}
                         </div>
-                    ))}
-                </div>
-
-                {/* Bottom Stats */}
-                <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 p-8 bg-slate-900 rounded-3xl text-white">
-                    <div className="text-center">
-                        <h4 className="text-3xl font-black text-primary mb-2">99.8%</h4>
-                        <p className="text-sm opacity-70">Delivery Success Rate</p>
+                        <h3 className="text-xl font-bold">{service.title}</h3>
+                        <p className="text-sm text-[var(--muted)] leading-relaxed">
+                            {service.description}
+                        </p>
+                        <ul className="space-y-1.5 mt-auto pt-2">
+                            {service.features.map((feature, index) => (
+                                <li key={index} className="flex items-center gap-2 text-xs font-bold">
+                                    <span className="w-2 h-2 rounded-full bg-[var(--primary)] border border-[var(--text)]" />
+                                    <span>{feature}</span>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-                    <div className="text-center">
-                        <h4 className="text-3xl font-black text-primary mb-2">18hrs</h4>
-                        <p className="text-sm opacity-70">Average Delivery Time</p>
-                    </div>
-                    <div className="text-center">
-                        <h4 className="text-3xl font-black text-primary mb-2">24/7</h4>
-                        <p className="text-sm opacity-70">Customer Support</p>
-                    </div>
-                    <div className="text-center">
-                        <h4 className="text-3xl font-black text-primary mb-2">15min</h4>
-                        <p className="text-sm opacity-70">Average Response Time</p>
-                    </div>
-                </div>
+                ))}
             </div>
         </div>
     );

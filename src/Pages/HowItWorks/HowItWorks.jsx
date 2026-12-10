@@ -77,90 +77,59 @@ const HowItWorksPage = () => {
         }
     ];
 
+    const tileColors = ['pink', 'blue', 'lavender', 'mint'];
+
     return (
-        <div className="min-h-screen pt-24">
+        <div className="py-12">
             <Container>
-                {/* Hero Section */}
-                <div className="text-center py-16">
-                    <h1 className="text-4xl md:text-6xl font-black text-base-content mb-6">
-                        How Book Courier Works
-                    </h1>
-                    <p className="text-xl text-neutral/70 max-w-3xl mx-auto leading-relaxed">
-                        Getting your favorite books delivered has never been easier. 
-                        Follow these simple steps to start your reading journey.
+                <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
+                    <span className="pill blue">Step by Step</span>
+                    <h1 className="text-4xl md:text-5xl font-bold">How Book Courier Works</h1>
+                    <p className="text-lg text-[var(--muted)]">
+                        Getting your favorite books delivered has never been easier. Follow these four steps.
                     </p>
                 </div>
 
-                {/* Steps Section */}
-                <div className="py-16">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                        {steps.map((step, index) => (
-                            <div key={step.id} className="flex gap-6">
-                                {/* Step Number & Icon */}
-                                <div className="flex-shrink-0">
-                                    <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center text-white mb-4">
-                                        {step.icon}
-                                    </div>
-                                    <div className="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white text-sm font-bold mx-auto">
-                                        {step.id}
-                                    </div>
-                                </div>
-
-                                {/* Content */}
-                                <div className="flex-1">
-                                    <h3 className="text-2xl font-bold mb-3">{step.title}</h3>
-                                    <p className="text-neutral/70 mb-4 leading-relaxed">
-                                        {step.description}
-                                    </p>
-                                    <ul className="space-y-2">
-                                        {step.details.map((detail, idx) => (
-                                            <li key={idx} className="flex items-center gap-2 text-sm">
-                                                <div className="w-2 h-2 bg-primary rounded-full"></div>
-                                                <span>{detail}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
+                <div className="py-10 grid grid-cols-1 lg:grid-cols-2 gap-7">
+                    {steps.map((step, index) => (
+                        <div key={step.id} className="clay-card is-static p-6 sm:p-8 flex gap-5 items-start">
+                            <div className={`icon-tile ${tileColors[index % tileColors.length]}`}>
+                                {React.cloneElement(step.icon, { size: 22, strokeWidth: 2 })}
                             </div>
-                        ))}
-                    </div>
+                            <div className="flex-1 space-y-3">
+                                <span className="pill plain text-xs">Step {step.id}</span>
+                                <h3 className="text-xl font-bold">{step.title}</h3>
+                                <p className="text-sm text-[var(--muted)]">{step.description}</p>
+                                <ul className="space-y-1.5 pt-1">
+                                    {step.details.map((detail, idx) => (
+                                        <li key={idx} className="flex items-center gap-2 text-xs font-bold">
+                                            <span className="w-2 h-2 rounded-full bg-[var(--primary)] border border-[var(--text)]" />
+                                            <span>{detail}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    ))}
                 </div>
 
-                {/* Features Section */}
-                <div className="py-16 bg-slate-50 rounded-3xl">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Why Choose Book Courier?</h2>
-                        <p className="text-neutral/70">Experience the best book delivery service in Dhaka</p>
+                <div className="py-10">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-bold mb-2">Why Choose Book Courier?</h2>
+                        <p className="text-[var(--muted)]">Experience the best book delivery service in Dhaka</p>
                     </div>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {features.map((feature, index) => (
-                            <div key={index} className="text-center p-6">
-                                <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
-                                    {feature.icon}
+                            <div key={index} className="soft-card text-center flex flex-col items-center gap-3">
+                                <div className={`icon-tile ${tileColors[index % tileColors.length]}`}>
+                                    {React.cloneElement(feature.icon, { size: 22, strokeWidth: 2 })}
                                 </div>
-                                <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
-                                <p className="text-neutral/60 text-sm">{feature.description}</p>
+                                <h3 className="text-lg font-bold">{feature.title}</h3>
+                                <p className="text-[var(--muted)] text-sm">{feature.description}</p>
                             </div>
                         ))}
                     </div>
                 </div>
-
-                {/* CTA Section */}
-                {/* <div className="py-16 text-center">
-                    <h2 className="text-3xl font-black mb-6">Ready to Get Started?</h2>
-                    <p className="text-neutral/70 mb-8 max-w-2xl mx-auto">
-                        Join thousands of book lovers who trust Book Courier for their reading needs.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <button className="btn btn-primary btn-lg px-8 rounded-full">
-                            Browse Books
-                        </button>
-                        <button className="btn btn-outline btn-primary btn-lg px-8 rounded-full">
-                            Become a Librarian
-                        </button>
-                    </div>
-                </div> */}
             </Container>
         </div>
     );

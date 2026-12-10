@@ -78,95 +78,56 @@ const BookHighlights = () => {
         }
     ];
 
+    const tileColors = ['pink', 'star', 'mint'];
+
     return (
-        <div className="py-20 bg-base-10">
-            <div className="mx-auto px-4">
-                {/* Header */}
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-bold text-sm mb-4">
-                        <Star size={18} />
-                        <span>Featured Collections</span>
-                    </div>
-                    <h2 className="text-3xl md:text-5xl font-black mb-6 text-base-content">
-                        Handpicked Book Highlights
-                    </h2>
-                    <p className="text-neutral/70 max-w-2xl mx-auto text-lg">
-                        Discover the most popular, award-winning, and recently added books 
-                        that our community can't stop talking about.
-                    </p>
-                </div>
+        <div>
+            <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span className="pill star">
+                    <Star size={14} strokeWidth={2} />
+                    Featured Collections
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold">
+                    Handpicked Book Highlights
+                </h2>
+                <p className="text-[var(--muted)]">
+                    Popular, award-winning, and recently spotlighted picks from our community.
+                </p>
+            </div>
 
-                {/* Highlights Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {highlights.map((highlight) => (
-                        <div key={highlight.id} className="space-y-6">
-                            {/* Category Header */}
-                            <div className="flex items-center gap-3">
-                                <div className={`w-10 h-10 ${highlight.color} rounded-xl flex items-center justify-center text-white`}>
-                                    {highlight.icon}
-                                </div>
-                                <h3 className="text-2xl font-bold text-base-content">{highlight.category}</h3>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                {highlights.map((highlight, hIdx) => (
+                    <div key={highlight.id} className="space-y-4">
+                        <div className="flex items-center gap-3">
+                            <div className={`icon-tile sm ${tileColors[hIdx % tileColors.length]}`}>
+                                {highlight.icon}
                             </div>
-
-                            {/* Books */}
-                            <div className="space-y-4">
-                                {highlight.books.map((book, index) => (
-                                    <div key={index} className="group p-6 rounded-3xl border border-base-200 bg-base-100 hover:bg-base-200 transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
-                                        <div className="flex gap-4">
-                                            {/* Book Image */}
-                                            <div className="relative">
-                                                <img 
-                                                    src={book.image} 
-                                                    alt={book.title}
-                                                    className="w-16 h-20 object-cover rounded-lg shadow-lg"
-                                                />
-                                                <div className="absolute -top-2 -right-2 bg-primary text-white text-xs px-2 py-1 rounded-full font-bold">
-                                                    {book.badge}
-                                                </div>
-                                            </div>
-
-                                            {/* Book Info */}
-                                            <div className="flex-1 min-w-0">
-                                                <h4 className="font-black text-base-content group-hover:text-primary transition-colors line-clamp-2 mb-1">
-                                                    {book.title}
-                                                </h4>
-                                                <p className="text-neutral/60 text-sm mb-2">
-                                                    by {book.author}
-                                                </p>
-                                                
-                                                <div className="flex items-center justify-between">
-                                                    <div className="flex items-center gap-1">
-                                                        <Star size={14} className="text-warning fill-current" />
-                                                        <span className="text-sm font-medium text-base-content">{book.rating}</span>
-                                                    </div>
-                                                    <span className="text-primary font-bold">{book.price}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
-                            {/* View More Link */}
-                            <Link 
-                                to="/books" 
-                                className="block text-center py-3 border border-base-200 rounded-xl text-neutral/70 hover:text-base-content hover:bg-base-200 transition-all duration-300"
-                            >
-                                View All in {highlight.category} →
-                            </Link>
+                            <h3 className="text-xl font-bold">{highlight.category}</h3>
                         </div>
-                    ))}
-                </div>
 
-                {/* Bottom CTA */}
-                <div className="mt-16 text-center">
-                    <Link 
-                        to="/books" 
-                        className="btn btn-primary btn-lg px-12 rounded-full shadow-lg hover:scale-105 transition-all duration-300"
-                    >
-                        Explore All Books
-                    </Link>
-                </div>
+                        <div className="space-y-4">
+                            {highlight.books.map((book, index) => (
+                                <div key={index} className="clay-card is-static p-4 flex gap-4 items-center">
+                                    <img 
+                                        src={book.image} 
+                                        alt={book.title}
+                                        className="w-16 h-24 object-cover rounded-xl border-2 border-[var(--text)] shrink-0"
+                                    />
+                                    <div className="flex-1 min-w-0 space-y-1">
+                                        <span className="pill plain text-[11px] !py-0.5 !px-2">{book.badge}</span>
+                                        <h4 className="font-bold text-base truncate">{book.title}</h4>
+                                        <p className="text-[var(--muted)] text-xs truncate">by {book.author}</p>
+                                        <p className="font-title font-bold text-base pt-1">{book.price}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <Link to="/books" className="clay-btn plain sm w-full">
+                            View All in {highlight.category} →
+                        </Link>
+                    </div>
+                ))}
             </div>
         </div>
     );

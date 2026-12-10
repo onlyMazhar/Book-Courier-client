@@ -6,97 +6,59 @@ const CookiePolicyPage = () => {
     const lastUpdated = "January 15, 2025";
 
     return (
-        <div className="min-h-screen pt-24">
+        <div className="py-12">
             <Container>
-                {/* Hero Section */}
-                <div className="text-center py-16">
-                    <h1 className="text-4xl md:text-6xl font-black text-base-content mb-6">
-                        Cookie Policy
-                    </h1>
-                    <p className="text-xl text-neutral/70 max-w-3xl mx-auto leading-relaxed mb-4">
-                        Learn about how we use cookies and similar technologies to improve 
-                        your experience on Book Courier.
+                <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
+                    <span className="pill lavender">Legal</span>
+                    <h1 className="text-4xl md:text-5xl font-bold">Cookie Policy</h1>
+                    <p className="text-lg text-[var(--muted)]">
+                        Learn how we use cookies and similar technologies on Book Courier.
                     </p>
-                    <p className="text-sm text-neutral/50">
-                        Last updated: {lastUpdated}
-                    </p>
+                    <p className="text-xs font-bold text-[var(--muted)]">Last updated: {lastUpdated}</p>
                 </div>
 
-                {/* Coming Soon Notice */}
-                <div className="py-16">
-                    <div className="max-w-4xl mx-auto text-center">
-                        <div className="bg-slate-50 rounded-3xl p-16">
-                            <Cookie size={64} className="text-primary mx-auto mb-6" />
-                            <h2 className="text-3xl font-black mb-4">Cookie Policy</h2>
-                            <p className="text-neutral/70 mb-8 max-w-2xl mx-auto">
-                                We're preparing a detailed Cookie Policy that will explain how we use cookies, 
-                                web beacons, and similar technologies to enhance your browsing experience.
-                            </p>
-                            
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                                <div className="p-6 bg-white rounded-2xl shadow-sm">
-                                    <Settings size={32} className="text-primary mx-auto mb-3" />
-                                    <h3 className="font-bold mb-2">Cookie Types</h3>
-                                    <p className="text-sm text-neutral/60">Essential, functional, and analytics cookies</p>
-                                </div>
-                                <div className="p-6 bg-white rounded-2xl shadow-sm">
-                                    <Eye size={32} className="text-primary mx-auto mb-3" />
-                                    <h3 className="font-bold mb-2">Your Choices</h3>
-                                    <p className="text-sm text-neutral/60">How to manage cookie preferences</p>
-                                </div>
-                                <div className="p-6 bg-white rounded-2xl shadow-sm">
-                                    <Shield size={32} className="text-primary mx-auto mb-3" />
-                                    <h3 className="font-bold mb-2">Privacy Protection</h3>
-                                    <p className="text-sm text-neutral/60">How we protect your data</p>
-                                </div>
+                <div className="max-w-4xl mx-auto space-y-8 py-6">
+                    <div className="clay-card is-static p-8 text-center space-y-6">
+                        <div className="icon-tile star mx-auto">
+                            <Cookie size={24} strokeWidth={2} />
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <div className="soft-card text-center space-y-2">
+                                <span className="icon-tile sm blue mx-auto"><Settings size={18} strokeWidth={2} /></span>
+                                <h3 className="font-bold">Cookie Types</h3>
+                                <p className="text-xs text-[var(--muted)]">Essential, functional, and analytics cookies</p>
                             </div>
-
-                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                <button className="btn btn-primary px-8 rounded-full">
-                                    Manage Cookies
-                                </button>
-                                <button className="btn btn-outline btn-primary px-8 rounded-full">
-                                    Learn More
-                                </button>
+                            <div className="soft-card text-center space-y-2">
+                                <span className="icon-tile sm pink mx-auto"><Eye size={18} strokeWidth={2} /></span>
+                                <h3 className="font-bold">Your Choices</h3>
+                                <p className="text-xs text-[var(--muted)]">Manage cookie preferences anytime</p>
+                            </div>
+                            <div className="soft-card text-center space-y-2">
+                                <span className="icon-tile sm mint mx-auto"><Shield size={18} strokeWidth={2} /></span>
+                                <h3 className="font-bold">Privacy Protection</h3>
+                                <p className="text-xs text-[var(--muted)]">How we keep your data secure</p>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                {/* Current Cookie Usage */}
-                <div className="py-16 bg-amber-50 rounded-3xl">
-                    <div className="max-w-4xl mx-auto">
-                        <h2 className="text-3xl font-black mb-8 text-center">Current Cookie Usage</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
-                                <h3 className="text-lg font-bold mb-3 text-primary">Essential Cookies</h3>
-                                <p className="text-neutral/70 text-sm mb-3">
-                                    Required for basic website functionality including user authentication and security.
-                                </p>
-                                <p className="text-xs text-neutral/50">These cannot be disabled</p>
-                            </div>
-
-                            <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
-                                <h3 className="text-lg font-bold mb-3 text-primary">Analytics Cookies</h3>
-                                <p className="text-neutral/70 text-sm mb-3">
-                                    Help us understand how visitors interact with our website to improve user experience.
-                                </p>
-                                <p className="text-xs text-neutral/50">Can be disabled in browser settings</p>
-                            </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="clay-card is-static p-6 space-y-2">
+                            <h3 className="text-lg font-bold">Essential Cookies</h3>
+                            <p className="text-sm text-[var(--muted)]">Required for basic website functionality including authentication and security.</p>
+                            <span className="pill plain text-xs">Always active</span>
+                        </div>
+                        <div className="clay-card is-static p-6 space-y-2">
+                            <h3 className="text-lg font-bold">Analytics Cookies</h3>
+                            <p className="text-sm text-[var(--muted)]">Help us understand how visitors interact with Book Courier to improve the experience.</p>
+                            <span className="pill lavender text-xs">Optional</span>
                         </div>
                     </div>
-                </div>
 
-                {/* Contact */}
-                <div className="py-16 text-center">
-                    <h2 className="text-2xl font-black mb-4">Questions About Cookies?</h2>
-                    <p className="text-neutral/70 mb-6 max-w-2xl mx-auto">
-                        If you have questions about our use of cookies or need help managing 
-                        your cookie preferences, we're here to help.
-                    </p>
-                    <a href="mailto:privacy@bookcourier.com" className="btn btn-primary px-8 rounded-full">
-                        Contact Privacy Team
-                    </a>
+                    <div className="text-center pt-4">
+                        <a href="mailto:privacy@bookcourier.com" className="clay-btn sm">
+                            Contact Privacy Team
+                        </a>
+                    </div>
                 </div>
             </Container>
         </div>

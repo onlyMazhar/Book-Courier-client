@@ -54,66 +54,59 @@ const CoveragePage = () => {
         }
     ];
 
+    const tileColors = ['pink', 'blue', 'lavender', 'mint'];
+    const zoneBgs = ['var(--mint)', 'var(--blue)', 'var(--pink)'];
+
     return (
-        <div className="min-h-screen pt-24">
+        <div className="py-12">
             <Container>
-                {/* Hero Section */}
-                <div className="text-center py-16">
-                    <h1 className="text-4xl md:text-6xl font-black text-base-content mb-6">
-                        Delivery Coverage
-                    </h1>
-                    <p className="text-xl text-neutral/70 max-w-3xl mx-auto leading-relaxed">
-                        We deliver books across Dhaka city with fast, reliable service. 
-                        Check if your area is covered and see our delivery zones.
+                <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
+                    <span className="pill mint">Dhaka Delivery</span>
+                    <h1 className="text-4xl md:text-5xl font-bold">Delivery Coverage</h1>
+                    <p className="text-lg text-[var(--muted)]">
+                        We deliver books across Dhaka city with fast, reliable service. Check our delivery zones below.
                     </p>
                 </div>
 
-                {/* Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
                     {stats.map((stat, index) => (
-                        <div key={index} className="text-center p-6 bg-white rounded-2xl shadow-lg border border-slate-200">
-                            <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-white mx-auto mb-3">
+                        <div key={index} className="clay-card is-static p-5 text-center space-y-2">
+                            <div className={`icon-tile mx-auto ${tileColors[index % tileColors.length]}`}>
                                 {stat.icon}
                             </div>
-                            <h3 className="text-2xl font-black text-primary mb-1">{stat.number}</h3>
-                            <p className="text-sm text-neutral/60 font-medium">{stat.label}</p>
+                            <h3 className="font-title text-2xl font-bold">{stat.number}</h3>
+                            <p className="text-xs font-bold text-[var(--muted)]">{stat.label}</p>
                         </div>
                     ))}
                 </div>
 
-                {/* Interactive Map */}
-                <div className="mb-16">
+                <div className="mb-14">
                     <CoverageMap />
                 </div>
 
-                {/* Delivery Zones */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Delivery Zones & Timing</h2>
-                        <p className="text-neutral/70">Different areas have different delivery times and fees</p>
+                <div className="py-10">
+                    <div className="text-center mb-10">
+                        <h2 className="text-3xl font-bold mb-2">Delivery Zones & Timing</h2>
+                        <p className="text-[var(--muted)]">Transparent delivery times and fees across Dhaka</p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {deliveryZones.map((zone, index) => (
-                            <div key={index} className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-                                <div className={`${zone.color} text-white p-6`}>
-                                    <h3 className="text-xl font-bold mb-2">{zone.zone}</h3>
-                                    <div className="flex items-center gap-2 text-sm opacity-90">
-                                        <Clock size={16} />
+                            <div key={index} className="clay-card is-static overflow-hidden">
+                                <div className="p-5 border-b-2 border-[var(--text)]" style={{ background: zoneBgs[index % zoneBgs.length] }}>
+                                    <h3 className="text-lg font-bold mb-1">{zone.zone}</h3>
+                                    <div className="flex items-center gap-1.5 text-xs font-bold">
+                                        <Clock size={14} strokeWidth={2} />
                                         <span>{zone.deliveryTime}</span>
                                     </div>
                                 </div>
-                                
-                                <div className="p-6">
-                                    <div className="mb-4">
-                                        <p className="font-semibold text-primary mb-2">{zone.fee}</p>
-                                    </div>
-                                    
-                                    <div className="space-y-2">
-                                        <p className="font-medium text-sm text-neutral/80 mb-3">Covered Areas:</p>
+                                <div className="p-5 space-y-4">
+                                    <span className="pill plain text-xs">{zone.fee}</span>
+                                    <div>
+                                        <p className="font-bold text-xs uppercase text-[var(--muted)] mb-2">Covered Areas</p>
                                         <div className="flex flex-wrap gap-2">
                                             {zone.areas.map((area, idx) => (
-                                                <span key={idx} className="px-3 py-1 bg-slate-100 rounded-full text-xs font-medium">
+                                                <span key={idx} className="pill lavender text-xs !py-0.5 !px-2.5">
                                                     {area}
                                                 </span>
                                             ))}
@@ -125,71 +118,19 @@ const CoveragePage = () => {
                     </div>
                 </div>
 
-                {/* How to Check Coverage */}
-                <div className="py-16 bg-slate-50 rounded-3xl">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">How to Check if We Deliver to You</h2>
+                <div className="py-10">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-bold">Delivery FAQ</h2>
                     </div>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div className="text-center">
-                            <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
-                                <span className="text-2xl font-bold">1</span>
-                            </div>
-                            <h3 className="text-xl font-bold mb-2">Enter Your Address</h3>
-                            <p className="text-neutral/60 text-sm">
-                                During checkout, enter your complete delivery address including area and postal code.
-                            </p>
-                        </div>
-                        
-                        <div className="text-center">
-                            <div className="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
-                                <span className="text-2xl font-bold">2</span>
-                            </div>
-                            <h3 className="text-xl font-bold mb-2">Instant Verification</h3>
-                            <p className="text-neutral/60 text-sm">
-                                Our system will instantly check if your area is covered and show delivery options.
-                            </p>
-                        </div>
-                        
-                        <div className="text-center">
-                            <div className="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
-                                <span className="text-2xl font-bold">3</span>
-                            </div>
-                            <h3 className="text-xl font-bold mb-2">Choose Time Slot</h3>
-                            <p className="text-neutral/60 text-sm">
-                                Select your preferred delivery time slot and complete your order.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* FAQ Section */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Delivery FAQ</h2>
-                    </div>
-                    
-                    <div className="max-w-3xl mx-auto space-y-6">
+                    <div className="max-w-3xl mx-auto space-y-4">
                         {faqs.map((faq, index) => (
-                            <div key={index} className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
-                                <h3 className="text-lg font-bold mb-3 text-primary">{faq.question}</h3>
-                                <p className="text-neutral/70 leading-relaxed">{faq.answer}</p>
+                            <div key={index} className="clay-card is-static p-6">
+                                <h3 className="text-lg font-bold mb-2">{faq.question}</h3>
+                                <p className="text-[var(--muted)] text-sm leading-relaxed">{faq.answer}</p>
                             </div>
                         ))}
                     </div>
                 </div>
-
-                {/* CTA Section */}
-                {/* <div className="py-16 text-center">
-                    <h2 className="text-3xl font-black mb-6">Ready to Order?</h2>
-                    <p className="text-neutral/70 mb-8 max-w-2xl mx-auto">
-                        Check if we deliver to your area and start browsing our collection of books.
-                    </p>
-                    <button className="btn btn-primary btn-lg px-8 rounded-full">
-                        Browse Books Now
-                    </button>
-                </div> */}
             </Container>
         </div>
     );

@@ -19,59 +19,100 @@ import ScrollIndicator from './ScrollIndicator/ScrollIndicator';
 
 const Home = () => {
     return (
-        <>
-            {/* Hero Section with limited height and scroll indicator */}
-            <div className="relative h-[70vh] ">
-                <Banner />
-                <div className='z-50 absolute left-1/2 -bottom-18'>
-                    <ScrollIndicator />
-                </div>
-            </div>
+        <div className="edu-home">
+            {/* Hero (cream) */}
+            <section className="section-cream py-12 md:py-16">
+                <Container>
+                    <Banner />
+                </Container>
+            </section>
 
-            <Container>
-                {/* Section 1: Latest Books */}
-                <LatestBooks />
+            {/* Latest Books Catalog Preview (white) */}
+            <section className="section-white py-16 border-y-2 border-[#e2e8f0]">
+                <Container>
+                    <LatestBooks />
+                </Container>
+            </section>
 
-                {/* Section 2: Book Categories */}
-                <BookCategories />
+            {/* Benefits / Why Choose Us (cream) */}
+            <section className="section-cream py-16">
+                <Container>
+                    <WhyChooseUs />
+                </Container>
+            </section>
 
-                {/* Section 3: Featured Services */}
-                <FeaturedServices />
+            {/* Book Categories (white) */}
+            <section className="section-white py-16 border-y-2 border-[#e2e8f0]">
+                <Container>
+                    <BookCategories />
+                </Container>
+            </section>
 
-                {/* Section 4: Book Highlights */}
-                <BookHighlights />
+            {/* How It Works (cream) */}
+            <section className="section-cream py-16">
+                <Container>
+                    <HowItWorks />
+                </Container>
+            </section>
 
-                {/* Section 5: How It Works */}
-                <HowItWorks />
+            {/* Featured Services & Impact (white) */}
+            <section className="section-white py-16 border-y-2 border-[#e2e8f0]">
+                <Container>
+                    <FeaturedServices />
+                    <div className="mt-12">
+                        <ImpactStats />
+                    </div>
+                </Container>
+            </section>
 
-                {/* Section 6: Why Choose Us */}
-                <WhyChooseUs />
+            {/* Book Highlights (cream) */}
+            <section className="section-cream py-16">
+                <Container>
+                    <BookHighlights />
+                </Container>
+            </section>
 
-                {/* Section 7: Impact Statistics */}
-                <ImpactStats />
+            {/* Coverage Map (white) */}
+            <section className="section-white py-16 border-y-2 border-[#e2e8f0]">
+                <Container>
+                    <CoverageMap />
+                </Container>
+            </section>
 
-                {/* Section 8: Coverage Map */}
-                <CoverageMap />
+            {/* Testimonials (cream) */}
+            <section className="section-cream py-16">
+                <Container>
+                    <Testimonials />
+                </Container>
+            </section>
 
-                {/* Section 9: Testimonials */}
-                <Testimonials />
+            {/* Blog & FAQ (white) */}
+            <section className="section-white py-16 border-y-2 border-[#e2e8f0]">
+                <Container>
+                    <BlogSection />
+                    <div className="mt-16">
+                        <FAQ />
+                    </div>
+                </Container>
+            </section>
 
-                {/* Section 10: Blog Section */}
-                <BlogSection />
+            {/* Newsletter & Request Book Form (cream) */}
+            <section className="section-cream py-16">
+                <Container>
+                    <Newsletter />
+                    <div className="mt-16">
+                        <RequestBookForm />
+                    </div>
+                </Container>
+            </section>
 
-                {/* Section 11: FAQ */}
-                <FAQ />
-
-                {/* Section 12: Newsletter */}
-                <Newsletter />
-
-                {/* Section 13: Request Book Form */}
-                <RequestBookForm />
-
-                {/* Section 14: Final Call to Action */}
-                <CallToAction />
-            </Container>
-        </>
+            {/* Enrollment CTA (blue band) */}
+            <section className="section-blue py-16 border-t-[3px] border-[var(--text)]">
+                <Container>
+                    <CallToAction />
+                </Container>
+            </section>
+        </div>
     );
 };
 

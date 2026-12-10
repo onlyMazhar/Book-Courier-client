@@ -135,216 +135,96 @@ const ReturnsPage = () => {
         }
     ];
 
+    const tileColors = ['mint', 'blue', 'lavender', 'pink'];
+
     return (
-        <div className="min-h-screen pt-24">
+        <div className="py-12">
             <Container>
-                {/* Hero Section */}
-                <div className="text-center py-16">
-                    <h1 className="text-4xl md:text-6xl font-black text-base-content mb-6">
-                        Returns & Refunds
-                    </h1>
-                    <p className="text-xl text-neutral/70 max-w-3xl mx-auto leading-relaxed">
-                        Easy returns, transparent policies, and hassle-free refunds. 
-                        Learn everything about returning books and our refund process.
+                <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
+                    <span className="pill pink">Returns & Refunds</span>
+                    <h1 className="text-4xl md:text-5xl font-bold">Returns & Refunds</h1>
+                    <p className="text-lg text-[var(--muted)]">
+                        Easy returns, transparent policies, and hassle-free refunds.
                     </p>
                 </div>
 
-                {/* Quick Stats */}
-                <div className="py-16">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                        <div className="p-6 bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300">
-                            <h3 className="text-3xl font-black text-primary mb-2">Free</h3>
-                            <p className="text-base-content/70 text-sm">Return Pickup</p>
-                        </div>
-                        <div className="p-6 bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300">
-                            <h3 className="text-3xl font-black text-primary mb-2">24hrs</h3>
-                            <p className="text-base-content/70 text-sm">Processing Time</p>
-                        </div>
-                        <div className="p-6 bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300">
-                            <h3 className="text-3xl font-black text-primary mb-2">99%</h3>
-                            <p className="text-base-content/70 text-sm">Successful Returns</p>
-                        </div>
-                        <div className="p-6 bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300">
-                            <h3 className="text-3xl font-black text-primary mb-2">3-5</h3>
-                            <p className="text-base-content/70 text-sm">Days Refund</p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Return Process */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">How to Return Books</h2>
-                        <p className="text-neutral/70">Simple 4-step process for returning your books</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                        {returnProcess.map((step, index) => (
-                            <div key={index} className="text-center">
-                                <div className="relative mb-6">
-                                    <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center text-white mx-auto">
-                                        {step.icon}
-                                    </div>
-                                    <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white text-sm font-bold">
-                                        {step.step}
-                                    </div>
-                                </div>
-                                <h3 className="text-lg font-bold mb-2">{step.title}</h3>
-                                <p className="text-neutral/60 text-sm mb-2">{step.description}</p>
-                                <p className="text-xs text-neutral/50">{step.details}</p>
+                <div className="py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {returnProcess.map((step, index) => (
+                        <div key={index} className="clay-card is-static p-6 text-center space-y-3">
+                            <div className={`icon-tile mx-auto ${tileColors[index % tileColors.length]}`}>
+                                {step.icon}
                             </div>
-                        ))}
-                    </div>
+                            <span className="pill plain text-xs">Step {step.step}</span>
+                            <h3 className="text-lg font-bold">{step.title}</h3>
+                            <p className="text-sm text-[var(--muted)]">{step.description}</p>
+                        </div>
+                    ))}
                 </div>
 
-                {/* Return Reasons */}
-                <div className="py-16 bg-slate-50 rounded-3xl">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Return Scenarios</h2>
-                        <p className="text-neutral/70">Different return situations and their policies</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {returnReasons.map((reason, index) => (
-                            <div key={index} className="bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300 p-6">
-                                <div className={`w-12 h-12 ${reason.color} rounded-xl flex items-center justify-center text-white mb-4`}>
-                                    <RotateCcw size={24} />
+                <div className="py-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {returnPolicies.map((policy, index) => (
+                        <div key={index} className="clay-card is-static p-6 space-y-4">
+                            <div className="flex items-center gap-3">
+                                <div className={`icon-tile sm ${tileColors[index % tileColors.length]}`}>
+                                    {policy.icon}
                                 </div>
-                                <h3 className="text-lg font-bold mb-2 text-base-content">{reason.reason}</h3>
-                                <p className="text-base-content/70 text-sm mb-3">{reason.description}</p>
-                                <div className="bg-slate-50 rounded-lg p-3">
-                                    <p className="text-xs font-medium text-primary">{reason.fee}</p>
+                                <div>
+                                    <h3 className="text-lg font-bold">{policy.title}</h3>
+                                    <p className="text-xs text-[var(--muted)]">{policy.description}</p>
                                 </div>
                             </div>
-                        ))}
-                    </div>
+                            <ul className="space-y-2">
+                                {policy.details.map((detail, idx) => (
+                                    <li key={idx} className="flex items-center gap-2 text-sm font-semibold">
+                                        <CheckCircle size={15} strokeWidth={2} className="text-[var(--primary)] shrink-0" />
+                                        <span>{detail}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
                 </div>
 
-                {/* Return Policies */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Return Policies</h2>
-                        <p className="text-neutral/70">Detailed policies for different return scenarios</p>
+                <div className="py-10">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-bold mb-2">Late Return Fees</h2>
+                        <p className="text-[var(--muted)]">Fee structure for late returns by book category</p>
                     </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {returnPolicies.map((policy, index) => (
-                            <div key={index} className="bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 shadow-lg transition-all duration-300 p-8">
-                                <div className="flex items-center gap-4 mb-6">
-                                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
-                                        {policy.icon}
-                                    </div>
-                                    <div>
-                                        <h3 className="text-xl font-bold">{policy.title}</h3>
-                                        <p className="text-neutral/60 text-sm">{policy.description}</p>
-                                    </div>
-                                </div>
-                                <ul className="space-y-2">
-                                    {policy.details.map((detail, idx) => (
-                                        <li key={idx} className="flex items-center gap-2 text-sm">
-                                            <CheckCircle size={16} className="text-green-500 flex-shrink-0" />
-                                            <span>{detail}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Late Return Fees */}
-                <div className="py-16 bg-slate-50 rounded-3xl">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Late Return Fees</h2>
-                        <p className="text-neutral/70">Fee structure for late returns by book category</p>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
-                        <div className="overflow-x-auto">
-                            <table className="table w-full">
-                                <thead className="bg-slate-50">
+                    <div className="clay-card is-static overflow-hidden">
+                        <div className="clay-table-wrap">
+                            <table className="clay-table">
+                                <thead>
                                     <tr>
-                                        <th className="text-left font-bold">Book Category</th>
-                                        <th className="text-center font-bold">Daily Late Fee</th>
-                                        <th className="text-center font-bold">Maximum Fee</th>
+                                        <th>Book Category</th>
+                                        <th>Daily Late Fee</th>
+                                        <th>Maximum Fee</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {lateReturnFees.map((fee, index) => (
-                                        <tr key={index} className="border-b border-slate-100">
-                                            <td className="font-medium">{fee.category}</td>
-                                            <td className="text-center text-red-600 font-bold">{fee.dailyFee}</td>
-                                            <td className="text-center text-red-800 font-bold">{fee.maxFee}</td>
+                                        <tr key={index}>
+                                            <td className="font-bold">{fee.category}</td>
+                                            <td><span className="pill pink text-xs">{fee.dailyFee}</span></td>
+                                            <td className="font-bold">{fee.maxFee}</td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </table>
                         </div>
                     </div>
-
-                    <div className="mt-8 p-6 bg-yellow-50 rounded-2xl border border-yellow-200">
-                        <div className="flex items-center gap-3 mb-3">
-                            <AlertCircle size={24} className="text-yellow-600" />
-                            <h3 className="text-lg font-bold text-yellow-800">Important Note</h3>
-                        </div>
-                        <p className="text-yellow-700 text-sm">
-                            Late fees are capped at the maximum amount shown above. We provide a 2-hour grace period 
-                            after the due time before late fees apply. You'll receive reminder notifications 24 hours 
-                            before your return due date.
-                        </p>
-                    </div>
                 </div>
 
-                {/* FAQ Section */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Return FAQ</h2>
-                        <p className="text-neutral/70">Common questions about returns and refunds</p>
+                <div className="py-10">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-bold">Return FAQ</h2>
                     </div>
-
-                    <div className="max-w-3xl mx-auto space-y-6">
+                    <div className="max-w-3xl mx-auto space-y-4">
                         {faqs.map((faq, index) => (
-                            <div key={index} className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
-                                <h3 className="text-lg font-bold mb-3 text-primary">{faq.question}</h3>
-                                <p className="text-neutral/70 leading-relaxed">{faq.answer}</p>
+                            <div key={index} className="clay-card is-static p-6">
+                                <h3 className="text-lg font-bold mb-2">{faq.question}</h3>
+                                <p className="text-[var(--muted)] text-sm leading-relaxed">{faq.answer}</p>
                             </div>
                         ))}
-                    </div>
-                </div>
-
-                {/* Emergency Returns */}
-                <div className="py-16 bg-red-50 rounded-3xl">
-                    <div className="text-center mb-8">
-                        <h2 className="text-3xl font-black mb-4 text-red-800">Emergency Returns</h2>
-                        <p className="text-red-600 max-w-2xl mx-auto">
-                            For urgent return situations like damaged books, lost items, or emergency 
-                            situations, contact our emergency support line immediately.
-                        </p>
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <a href="tel:+8801234567892" className="btn btn-error px-8 rounded-full">
-                            Emergency Hotline
-                        </a>
-                        <button className="btn btn-outline btn-error px-8 rounded-full">
-                            Emergency Chat
-                        </button>
-                    </div>
-                </div>
-
-                {/* Contact Support */}
-                <div className="py-16 text-center">
-                    <h2 className="text-3xl font-black mb-6">Need Help with Returns?</h2>
-                    <p className="text-neutral/70 mb-8 max-w-2xl mx-auto">
-                        Our support team is here to help with any return-related questions or issues.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <button className="btn btn-primary btn-lg px-8 rounded-full">
-                            Schedule Return
-                        </button>
-                        <button className="btn btn-outline btn-primary btn-lg px-8 rounded-full">
-                            Contact Support
-                        </button>
                     </div>
                 </div>
             </Container>

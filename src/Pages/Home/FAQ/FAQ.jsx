@@ -44,81 +44,46 @@ const FAQ = () => {
     };
 
     return (
-        <div className="py-20">
-            <div className="mx-auto px-4">
-                {/* Header */}
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-bold text-sm mb-4">
-                        <HelpCircle size={18} />
-                        <span>Got Questions?</span>
-                    </div>
-                    <h2 className="text-3xl md:text-5xl font-black text-base-content mb-6">
-                        Frequently Asked Questions
-                    </h2>
-                    <p className="text-white max-w-2xl mx-auto text-lg">
-                        Find answers to common questions about our book delivery service, 
-                        rental policies, and how to get started.
-                    </p>
-                </div>
+        <div>
+            <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                <span className="pill pink">
+                    <HelpCircle size={14} strokeWidth={2} />
+                    Got Questions?
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold">
+                    Frequently Asked Questions
+                </h2>
+                <p className="text-[var(--muted)]">
+                    Answers to common questions about delivery, rental periods, and librarians.
+                </p>
+            </div>
 
-                {/* FAQ Grid */}
-                <div className="max-w-4xl mx-auto">
-                    <div className="space-y-4">
-                        {faqs.map((faq, index) => (
-                            <div 
-                                key={index}
-                                className="bg-base-100 border border-base-300 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
-                            >
-                                <button
-                                    onClick={() => toggleFAQ(index)}
-                                    className="w-full p-6 text-left flex items-center justify-between hover:bg-base-200 transition-colors duration-200"
-                                >
-                                    <h3 className="text-lg font-bold text-base-content pr-4">
-                                        {faq.question}
-                                    </h3>
-                                    <ChevronDown 
-                                        size={24} 
-                                        className={`text-primary transition-transform duration-300 flex-shrink-0 ${
-                                            openIndex === index ? 'rotate-180' : ''
-                                        }`}
-                                    />
-                                </button>
-                                
-                                <div className={`overflow-hidden transition-all duration-300 ${
-                                    openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                                }`}>
-                                    <div className="px-6 pb-6">
-                                        <div className="h-px bg-base-300 mb-4"></div>
-                                        <p className="text-base-content/70 leading-relaxed">
-                                            {faq.answer}
-                                        </p>
-                                    </div>
-                                </div>
+            <div className="max-w-3xl mx-auto space-y-4">
+                {faqs.map((faq, index) => (
+                    <div key={index} className="clay-card is-static overflow-hidden">
+                        <button
+                            onClick={() => toggleFAQ(index)}
+                            className="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-[var(--page)] transition-colors cursor-pointer"
+                        >
+                            <h3 className="text-base sm:text-lg font-bold">
+                                {faq.question}
+                            </h3>
+                            <ChevronDown
+                                size={20}
+                                strokeWidth={2}
+                                className={`shrink-0 transition-transform ${openIndex === index ? 'rotate-180' : ''}`}
+                            />
+                        </button>
+
+                        {openIndex === index && (
+                            <div className="px-5 pb-5 border-t-2 border-[#e2e8f0] pt-4">
+                                <p className="text-[var(--muted)] text-sm leading-relaxed">
+                                    {faq.answer}
+                                </p>
                             </div>
-                        ))}
+                        )}
                     </div>
-                </div>
-
-                {/* Contact Support */}
-                {/* <div className="mt-16 text-center">
-                    <div className="bg-slate-50 rounded-3xl p-8 md:p-12 max-w-2xl mx-auto">
-                        <h3 className="text-2xl font-bold mb-4">
-                            Still have questions?
-                        </h3>
-                        <p className="text-base-content/60 mb-6">
-                            Our support team is here to help you 24/7. Get in touch and we'll 
-                            respond as quickly as possible.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <button className="btn btn-primary px-8 rounded-full">
-                                Live Chat
-                            </button>
-                            <button className="btn btn-outline btn-primary px-8 rounded-full">
-                                Email Support
-                            </button>
-                        </div>
-                    </div>
-                </div> */}
+                ))}
             </div>
         </div>
     );

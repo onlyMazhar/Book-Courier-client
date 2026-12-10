@@ -203,194 +203,69 @@ const PrivacyPolicyPage = () => {
         address: "House 123, Road 456, Sector 7, Uttara, Dhaka 1230, Bangladesh"
     };
 
+    const tileColors = ['blue', 'mint', 'pink', 'lavender', 'star', 'blue'];
+
     return (
-        <div className="min-h-screen pt-24">
+        <div className="py-12">
             <Container>
-                {/* Hero Section */}
-                <div className="text-center py-16">
-                    <h1 className="text-4xl md:text-6xl font-black text-base-content mb-6">
-                        Privacy Policy
-                    </h1>
-                    <p className="text-xl text-neutral/70 max-w-3xl mx-auto leading-relaxed mb-4">
-                        Your privacy is important to us. This policy explains how we collect, 
-                        use, and protect your personal information.
+                <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
+                    <span className="pill lavender">Legal</span>
+                    <h1 className="text-4xl md:text-5xl font-bold">Privacy Policy</h1>
+                    <p className="text-lg text-[var(--muted)]">
+                        How we collect, use, and protect your personal information.
                     </p>
-                    <p className="text-sm text-neutral/50">
-                        Last updated: {lastUpdated}
-                    </p>
+                    <p className="text-xs font-bold text-[var(--muted)]">Last updated: {lastUpdated}</p>
                 </div>
 
-                {/* Introduction */}
-                <div className="py-16 bg-slate-50 rounded-3xl">
-                    <div className="max-w-4xl mx-auto">
-                        <h2 className="text-3xl font-black mb-6">Introduction</h2>
-                        <div className="prose prose-lg max-w-none">
-                            <p className="text-neutral/70 leading-relaxed mb-4">
-                                Book Courier ("we," "our," or "us") is committed to protecting your privacy and ensuring 
-                                the security of your personal information. This Privacy Policy describes how we collect, 
-                                use, disclose, and safeguard your information when you use our book rental and delivery service.
-                            </p>
-                            <p className="text-neutral/70 leading-relaxed mb-4">
-                                By using our service, you consent to the collection and use of your information as described 
-                                in this policy. If you do not agree with our policies and practices, please do not use our service.
-                            </p>
-                            <p className="text-neutral/70 leading-relaxed">
-                                This policy applies to information we collect through our website, mobile application, 
-                                and any related services, sales, marketing, or events.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Main Sections */}
-                <div className="py-16">
-                    <div className="space-y-16">
-                        {sections.map((section, index) => (
-                            <div key={index} className="max-w-4xl mx-auto">
-                                <div className="flex items-center gap-4 mb-8">
-                                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
-                                        {section.icon}
-                                    </div>
-                                    <h2 className="text-3xl font-black">{section.title}</h2>
-                                </div>
-
-                                <div className="space-y-8">
-                                    {section.content.map((subsection, idx) => (
-                                        <div key={idx} className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8">
-                                            <h3 className="text-xl font-bold mb-4 text-primary">
-                                                {subsection.subtitle}
-                                            </h3>
-                                            <ul className="space-y-3">
-                                                {subsection.details.map((detail, detailIdx) => (
-                                                    <li key={detailIdx} className="flex items-start gap-3">
-                                                        <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
-                                                        <span className="text-neutral/70 leading-relaxed">{detail}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Data Retention */}
-                <div className="py-16 bg-slate-50 rounded-3xl">
-                    <div className="max-w-4xl mx-auto">
-                        <h2 className="text-3xl font-black mb-6">Data Retention</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
-                                <h3 className="text-lg font-bold mb-3 text-primary">Account Information</h3>
-                                <p className="text-neutral/70 text-sm mb-3">
-                                    We retain your account information for as long as your account is active or as needed to provide services.
-                                </p>
-                                <p className="text-xs text-neutral/50">
-                                    Retention period: Duration of account + 3 years after closure
-                                </p>
-                            </div>
-
-                            <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
-                                <h3 className="text-lg font-bold mb-3 text-primary">Transaction Records</h3>
-                                <p className="text-neutral/70 text-sm mb-3">
-                                    Order history and payment records are kept for accounting and legal compliance purposes.
-                                </p>
-                                <p className="text-xs text-neutral/50">
-                                    Retention period: 7 years from transaction date
-                                </p>
-                            </div>
-
-                            <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
-                                <h3 className="text-lg font-bold mb-3 text-primary">Marketing Data</h3>
-                                <p className="text-neutral/70 text-sm mb-3">
-                                    Marketing preferences and communication history until you opt-out or request deletion.
-                                </p>
-                                <p className="text-xs text-neutral/50">
-                                    Retention period: Until opt-out or account deletion
-                                </p>
-                            </div>
-
-                            <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
-                                <h3 className="text-lg font-bold mb-3 text-primary">Usage Analytics</h3>
-                                <p className="text-neutral/70 text-sm mb-3">
-                                    Anonymized usage data for service improvement and business analytics.
-                                </p>
-                                <p className="text-xs text-neutral/50">
-                                    Retention period: 2 years (anonymized data may be kept longer)
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Contact Information */}
-                <div className="py-16">
-                    <div className="max-w-4xl mx-auto">
-                        <h2 className="text-3xl font-black mb-8">Contact Us About Privacy</h2>
-                        <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8">
-                            <p className="text-neutral/70 mb-6">
-                                If you have questions about this Privacy Policy, want to exercise your rights, 
-                                or have concerns about how we handle your personal information, please contact us:
-                            </p>
-                            
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div className="text-center">
-                                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mx-auto mb-3">
-                                        <Shield size={24} />
-                                    </div>
-                                    <h3 className="font-bold mb-2">Privacy Officer</h3>
-                                    <p className="text-sm text-neutral/60">{contactInfo.email}</p>
-                                </div>
-                                
-                                <div className="text-center">
-                                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mx-auto mb-3">
-                                        <Users size={24} />
-                                    </div>
-                                    <h3 className="font-bold mb-2">Support Team</h3>
-                                    <p className="text-sm text-neutral/60">{contactInfo.phone}</p>
-                                </div>
-                                
-                                <div className="text-center">
-                                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mx-auto mb-3">
-                                        <Globe size={24} />
-                                    </div>
-                                    <h3 className="font-bold mb-2">Mailing Address</h3>
-                                    <p className="text-sm text-neutral/60">{contactInfo.address}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Policy Updates */}
-                <div className="py-16 bg-blue-50 rounded-3xl">
-                    <div className="max-w-4xl mx-auto text-center">
-                        <h2 className="text-3xl font-black mb-6">Policy Updates</h2>
-                        <p className="text-neutral/70 mb-6">
-                            We may update this Privacy Policy from time to time to reflect changes in our practices 
-                            or for other operational, legal, or regulatory reasons.
+                <div className="max-w-4xl mx-auto space-y-8 py-6">
+                    <div className="clay-card is-static p-6 sm:p-8 space-y-3">
+                        <h2 className="text-2xl font-bold">Introduction</h2>
+                        <p className="text-sm text-[var(--muted)] leading-relaxed">
+                            Book Courier ("we," "our," or "us") is committed to protecting your privacy and ensuring the security of your personal information when you use our book rental and delivery service.
                         </p>
-                        <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 text-left">
-                            <h3 className="font-bold mb-3">When we update this policy:</h3>
-                            <ul className="space-y-2 text-sm text-neutral/70">
-                                <li className="flex items-center gap-2">
-                                    <div className="w-2 h-2 bg-primary rounded-full"></div>
-                                    We will post the updated policy on this page
-                                </li>
-                                <li className="flex items-center gap-2">
-                                    <div className="w-2 h-2 bg-primary rounded-full"></div>
-                                    We will update the "Last updated" date at the top
-                                </li>
-                                <li className="flex items-center gap-2">
-                                    <div className="w-2 h-2 bg-primary rounded-full"></div>
-                                    For significant changes, we will notify you via email
-                                </li>
-                                <li className="flex items-center gap-2">
-                                    <div className="w-2 h-2 bg-primary rounded-full"></div>
-                                    Continued use of our service constitutes acceptance of changes
-                                </li>
-                            </ul>
+                    </div>
+
+                    {sections.map((section, index) => (
+                        <div key={index} className="space-y-4">
+                            <div className="flex items-center gap-3">
+                                <div className={`icon-tile sm ${tileColors[index % tileColors.length]}`}>
+                                    {section.icon}
+                                </div>
+                                <h2 className="text-2xl font-bold">{section.title}</h2>
+                            </div>
+                            <div className="space-y-4">
+                                {section.content.map((subsection, idx) => (
+                                    <div key={idx} className="clay-card is-static p-6 space-y-3">
+                                        <h3 className="text-lg font-bold">{subsection.subtitle}</h3>
+                                        <ul className="space-y-2">
+                                            {subsection.details.map((detail, detailIdx) => (
+                                                <li key={detailIdx} className="flex items-start gap-2.5 text-sm text-[var(--muted)]">
+                                                    <span className="w-2 h-2 rounded-full bg-[var(--primary)] border border-[var(--text)] mt-1.5 shrink-0" />
+                                                    <span>{detail}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+
+                    <div className="clay-card is-static p-6 sm:p-8 space-y-4">
+                        <h2 className="text-2xl font-bold">Contact Us About Privacy</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                            <div className="soft-card !p-4 text-center space-y-1">
+                                <h3 className="font-bold">Privacy Officer</h3>
+                                <p className="text-xs text-[var(--muted)]">{contactInfo.email}</p>
+                            </div>
+                            <div className="soft-card !p-4 text-center space-y-1">
+                                <h3 className="font-bold">Support Team</h3>
+                                <p className="text-xs text-[var(--muted)]">{contactInfo.phone}</p>
+                            </div>
+                            <div className="soft-card !p-4 text-center space-y-1">
+                                <h3 className="font-bold">Mailing Address</h3>
+                                <p className="text-xs text-[var(--muted)]">{contactInfo.address}</p>
+                            </div>
                         </div>
                     </div>
                 </div>

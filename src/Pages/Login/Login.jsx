@@ -77,160 +77,124 @@ const Login = () => {
     };
 
     return (
-        <div className="w-full mx-auto max-w-md px-6">
-            <div className="space-y-8">
-                {/* Header */}
-                <div className="text-center space-y-3">
-                    <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                        <User size={32} className="text-primary" />
+        <div className="w-full space-y-6">
+            {/* Header */}
+            <div className="text-center space-y-2">
+                <div className="icon-tile mint mx-auto">
+                    <User size={24} strokeWidth={2} />
+                </div>
+                <h1 className="text-3xl font-bold">Welcome Back</h1>
+                <p className="text-[var(--muted)] text-sm">
+                    Sign in to your BookCourier account
+                </p>
+            </div>
+
+            {/* Demo Login Button */}
+            <button
+                type="button"
+                onClick={handleDemoLogin}
+                className="clay-btn secondary sm w-full"
+            >
+                <ArrowRight size={16} strokeWidth={2} />
+                Try Demo Account
+            </button>
+
+            {/* Login Form */}
+            <form onSubmit={handleSubmit(handleLogin)} className="space-y-4">
+                <div className="space-y-1.5">
+                    <label className="block text-sm font-bold">Email Address</label>
+                    <div className="relative">
+                        <Mail size={16} strokeWidth={2} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none" />
+                        <input
+                            {...register("email", {
+                                required: "Email is required",
+                                pattern: {
+                                    value: emailRegex,
+                                    message: "Please enter a valid email address"
+                                }
+                            })}
+                            type="email"
+                            placeholder="Enter your email"
+                            className="clay-input !pl-10"
+                            disabled={isLoading}
+                        />
                     </div>
-                    <h1 className="text-3xl font-black text-base-content">Welcome Back</h1>
-                    <p className="text-base-content/70">
-                        Sign in to your BookCourier account
-                    </p>
+                    {errors.email && (
+                        <div className="flex items-center gap-1.5 text-red-600 text-xs font-bold">
+                            <AlertCircle size={14} />
+                            {errors.email.message}
+                        </div>
+                    )}
                 </div>
 
-                {/* Demo Login Button */}
-                <button
-                    type="button"
-                    onClick={handleDemoLogin}
-                    className="w-full bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 text-primary py-3 px-4 rounded-xl font-medium hover:from-primary/10 hover:to-primary/20 transition-all duration-200 flex items-center justify-center gap-2"
-                >
-                    <ArrowRight size={18} />
-                    Try Demo Account
-                </button>
-
-                {/* Login Form */}
-                <form onSubmit={handleSubmit(handleLogin)} className="space-y-6">
-                    {/* Email Field */}
-                    <div className="space-y-2">
-                        <label className="block text-sm font-bold text-base-content">
-                            Email Address
-                        </label>
-                        <div className="relative">
-                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <Mail size={18} className="text-base-content/40" />
-                            </div>
-                            <input
-                                {...register("email", {
-                                    required: "Email is required",
-                                    pattern: {
-                                        value: emailRegex,
-                                        message: "Please enter a valid email address"
-                                    }
-                                })}
-                                type="email"
-                                placeholder="Enter your email"
-                                className={`w-full pl-10 pr-4 py-3 border rounded-xl bg-base-100 text-base-content focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300 ${errors.email ? 'border-red-300 bg-red-50' : 'border-base-300'
-                                    }`}
-                                disabled={isLoading}
-                            />
-                        </div>
-                        {errors.email && (
-                            <div className="flex items-center gap-2 text-red-600 text-sm">
-                                <AlertCircle size={16} />
-                                {errors.email.message}
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Password Field */}
-                    <div className="space-y-2">
-                        <label className="block text-sm font-bold text-base-content">
-                            Password
-                        </label>
-                        <div className="relative">
-                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <Lock size={18} className="text-base-content/40" />
-                            </div>
-                            <input
-                                {...register("password", {
-                                    required: "Password is required",
-                                    minLength: {
-                                        value: 6,
-                                        message: "Password must be at least 6 characters"
-                                    }
-                                })}
-                                type={showPassword ? "text" : "password"}
-                                placeholder="Enter your password"
-                                className={`w-full pl-10 pr-12 py-3 border rounded-xl bg-base-100 text-base-content focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300 ${errors.password ? 'border-red-300 bg-red-50' : 'border-base-300'
-                                    }`}
-                                disabled={isLoading}
-                            />
-                            <button
-                                type="button"
-                                onClick={() => setShowPassword(!showPassword)}
-                                className="absolute inset-y-0 right-0 pr-3 flex items-center"
-                                disabled={isLoading}
-                            >
-                                {showPassword ? (
-                                    <EyeOff size={18} className="text-base-content/40 hover:text-base-content/60" />
-                                ) : (
-                                    <Eye size={18} className="text-base-content/40 hover:text-base-content/60" />
-                                )}
-                            </button>
-                        </div>
-                        {errors.password && (
-                            <div className="flex items-center gap-2 text-red-600 text-sm">
-                                <AlertCircle size={16} />
-                                {errors.password.message}
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Forgot Password */}
-                    <div className="text-right">
+                <div className="space-y-1.5">
+                    <label className="block text-sm font-bold">Password</label>
+                    <div className="relative">
+                        <Lock size={16} strokeWidth={2} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none" />
+                        <input
+                            {...register("password", {
+                                required: "Password is required",
+                                minLength: {
+                                    value: 6,
+                                    message: "Password must be at least 6 characters"
+                                }
+                            })}
+                            type={showPassword ? "text" : "password"}
+                            placeholder="Enter your password"
+                            className="clay-input !pl-10 !pr-11"
+                            disabled={isLoading}
+                        />
                         <button
                             type="button"
-                            className="text-sm text-primary hover:text-primary/80 font-medium"
+                            onClick={() => setShowPassword(!showPassword)}
+                            className="absolute inset-y-0 right-0 pr-3 flex items-center text-[var(--muted)] cursor-pointer"
+                            disabled={isLoading}
+                            aria-label="Toggle password visibility"
                         >
-                            Forgot password?
+                            {showPassword ? <EyeOff size={18} strokeWidth={2} /> : <Eye size={18} strokeWidth={2} />}
                         </button>
                     </div>
-
-                    {/* Login Button */}
-                    <button
-                        type="submit"
-                        disabled={isLoading || isSubmitting}
-                        className="w-full bg-primary hover:bg-primary/90 text-white py-3 px-4 rounded-xl font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                    >
-                        {isLoading ? (
-                            <>
-                                <Loader2 size={18} className="animate-spin" />
-                                Signing in...
-                            </>
-                        ) : (
-                            'Sign In'
-                        )}
-                    </button>
-                </form>
-
-                {/* Divider */}
-                <div className="relative">
-                    <div className="absolute inset-0 flex items-center">
-                        <div className="w-full border-t border-base-300"></div>
-                    </div>
-                    <div className="relative flex justify-center text-sm">
-                        <span className="px-4 bg-base-100 text-base-content/60 font-medium">Or continue with</span>
-                    </div>
+                    {errors.password && (
+                        <div className="flex items-center gap-1.5 text-red-600 text-xs font-bold">
+                            <AlertCircle size={14} />
+                            {errors.password.message}
+                        </div>
+                    )}
                 </div>
 
-                {/* Social Login */}
-                <SocialLogin />
+                <button
+                    type="submit"
+                    disabled={isLoading || isSubmitting}
+                    className="clay-btn w-full"
+                >
+                    {isLoading ? (
+                        <>
+                            <Loader2 size={18} className="animate-spin" />
+                            Signing in...
+                        </>
+                    ) : (
+                        'Sign In'
+                    )}
+                </button>
+            </form>
 
-                {/* Register Link */}
-                <div className="text-center">
-                    <p className="text-base-content/70">
-                        Don't have an account?{' '}
-                        <Link
-                            to="/register"
-                            state={location.state}
-                            className="text-primary hover:text-primary/80 font-bold"
-                        >
-                            Create account
-                        </Link>
-                    </p>
+            {/* Divider */}
+            <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t-2 border-[#e2e8f0]" />
                 </div>
+                <div className="relative flex justify-center text-xs font-bold">
+                    <span className="px-3 bg-white text-[var(--muted)]">Or continue with</span>
+                </div>
+            </div>
+
+            <SocialLogin />
+
+            <div className="text-center text-sm text-[var(--muted)]">
+                Don't have an account?{' '}
+                <Link to="/register" state={location.state} className="text-[var(--text)] underline font-bold">
+                    Create account
+                </Link>
             </div>
         </div>
     );

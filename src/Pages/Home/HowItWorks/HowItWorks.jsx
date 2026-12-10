@@ -9,33 +9,27 @@ const HowItWorks = () => {
         { id: 4, icon: <CheckCircle />, title: "Enjoy Reading", desc: "Start your adventure and return it when you're done." }
     ];
 
+    const tileColors = ['pink', 'blue', 'lavender', 'mint'];
+
     return (
-        <div className="py-24 overflow-hidden">
-            <div className="mx-auto px-4">
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl font-black text-base-content mb-4">How It Works</h2>
-                    <p className="text-slate-500">Getting your favorite books has never been this simple.</p>
-                </div>
+        <div>
+            <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span className="pill blue">4 Easy Steps</span>
+                <h2 className="text-3xl md:text-4xl font-bold">How It Works</h2>
+                <p className="text-[var(--muted)]">Getting your favorite books has never been this simple.</p>
+            </div>
 
-                <div className="relative flex flex-col md:flex-row justify-between items-start gap-8">
-                    {/* Animated Connector Line (Desktop) */}
-                    <div className="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-slate-100 z-0">
-                        <div className="h-full bg-primary w-full animate-pulse"></div>
-                    </div>
-
-                    {steps.map((step) => (
-                        <div key={step.id} className="relative z-10 flex flex-col items-center text-center group w-full">
-                            <div className="w-24 h-24 rounded-3xl bg-slate-50 border-2 border-slate-100 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-xl shadow-slate-200/50">
-                                {React.cloneElement(step.icon, { size: 38 })}
-                            </div>
-                            <div className="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold mb-4 shadow-lg">
-                                {step.id}
-                            </div>
-                            <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                            <p className="text-slate-500 text-sm px-4 leading-relaxed">{step.desc}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {steps.map((step, idx) => (
+                    <div key={step.id} className="clay-card is-static p-6 flex flex-col items-center text-center gap-3">
+                        <div className={`icon-tile ${tileColors[idx % tileColors.length]}`}>
+                            {React.cloneElement(step.icon, { size: 22, strokeWidth: 2 })}
                         </div>
-                    ))}
-                </div>
+                        <span className="pill plain text-xs">Step {step.id}</span>
+                        <h3 className="text-lg font-bold">{step.title}</h3>
+                        <p className="text-[var(--muted)] text-sm leading-relaxed">{step.desc}</p>
+                    </div>
+                ))}
             </div>
         </div>
     );

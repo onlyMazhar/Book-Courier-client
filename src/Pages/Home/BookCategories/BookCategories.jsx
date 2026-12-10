@@ -70,62 +70,49 @@ const BookCategories = () => {
         }
     ];
 
+    const tileColors = ['blue', 'mint', 'pink', 'star', 'lavender', 'pink', 'blue', 'mint'];
+
     return (
-        <div className="py-20     to-blue-50">
-            <div className="mx-auto px-4">
-                {/* Header */}
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-600 font-bold text-sm mb-4">
-                        <BookOpen size={18} />
-                        <span>Browse by Category</span>
-                    </div>
-                    <h2 className="text-3xl md:text-5xl font-black text-base-content mb-6">
-                        Discover Your Next Great Read
-                    </h2>
-                    <p className="text-neutral/60 max-w-2xl mx-auto text-lg">
-                        From bestselling fiction to academic resources, explore our diverse collection 
-                        organized by your favorite genres and subjects.
-                    </p>
-                </div>
+        <div>
+            <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span className="pill blue">
+                    <BookOpen size={14} strokeWidth={2} />
+                    Browse by Category
+                </span>
+                <h2 className="text-3xl md:text-4xl font-bold">
+                    Discover Your Next Great Read
+                </h2>
+                <p className="text-[var(--muted)]">
+                    From bestselling fiction to academic resources, explore books by genre.
+                </p>
+            </div>
 
-                {/* Categories Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                    {categories.map((category) => (
-                        <Link
-                            key={category.id}
-                            to={`/books?category=${category.name.toLowerCase().replace(/\s+/g, '-')}`}
-                            className="group p-6 bg-base-200 backdrop-blur-sm rounded-3xl border border-base-300 hover:bg-base-300 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 "
-                        >
-                            <div className={`w-16 h-16 ${category.color} rounded-2xl flex items-center justify-center text-white mb-4  `}>
-                                {category.icon}
-                            </div>
-                            <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
-                                {category.name}
-                            </h3>
-                            <p className="text-sm text-neutral/60 mb-3 leading-relaxed">
-                                {category.description}
-                            </p>
-                            <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                                    {category.count}
-                                </span>
-                                <span className="text-xs text-neutral/40 group-hover:text-primary transition-colors">
-                                    Browse →
-                                </span>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-
-                {/* Bottom CTA */}
-                <div className="text-center">
-                    <Link 
-                        to="/books" 
-                        className="btn btn-primary btn-lg px-12 rounded-full shadow-lg hover:scale-105 transition-all duration-300"
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                {categories.map((category, idx) => (
+                    <Link
+                        key={category.id}
+                        to={`/books?category=${category.name.toLowerCase().replace(/\s+/g, '-')}`}
+                        className="clay-card p-6 flex flex-col gap-3 no-underline"
                     >
-                        View All Categories
+                        <div className={`icon-tile ${tileColors[idx % tileColors.length]}`}>
+                            {React.cloneElement(category.icon, { size: 22, strokeWidth: 2 })}
+                        </div>
+                        <h3 className="text-lg font-bold">{category.name}</h3>
+                        <p className="text-sm text-[var(--muted)] leading-relaxed flex-1">
+                            {category.description}
+                        </p>
+                        <div className="flex items-center justify-between pt-2">
+                            <span className="pill plain text-xs">{category.count}</span>
+                            <span className="text-xs font-bold">Browse →</span>
+                        </div>
                     </Link>
-                </div>
+                ))}
+            </div>
+
+            <div className="text-center">
+                <Link to="/books" className="clay-btn secondary">
+                    View All Categories
+                </Link>
             </div>
         </div>
     );

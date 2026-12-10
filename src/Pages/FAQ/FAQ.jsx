@@ -138,77 +138,34 @@ const FAQPage = () => {
     const popularFAQs = faqs.filter(faq => faq.popular);
 
     return (
-        <div className="min-h-screen pt-24">
+        <div className="py-12">
             <Container>
-                {/* Hero Section */}
-                <div className="text-center py-16">
-                    <h1 className="text-4xl md:text-6xl font-black text-base-content mb-6">
-                        Frequently Asked Questions
-                    </h1>
-                    <p className="text-xl text-base-content/70 max-w-3xl mx-auto leading-relaxed mb-8">
-                        Find quick answers to common questions about Book Courier. 
-                        Can't find what you're looking for? Contact our support team.
+                <div className="text-center max-w-3xl mx-auto py-8 space-y-4">
+                    <span className="pill pink">Help & Answers</span>
+                    <h1 className="text-4xl md:text-5xl font-bold">Frequently Asked Questions</h1>
+                    <p className="text-lg text-[var(--muted)]">
+                        Find quick answers to common questions about Book Courier.
                     </p>
 
-                    {/* Search Bar */}
-                    <div className="max-w-2xl mx-auto relative">
-                        <Search size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-base-content/40" />
+                    <div className="max-w-xl mx-auto relative pt-2">
+                        <Search size={18} strokeWidth={2} className="absolute left-4 top-1/2 translate-y-[-30%] text-[var(--muted)]" />
                         <input
                             type="text"
                             placeholder="Search frequently asked questions..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-12 pr-4 py-4 rounded-2xl border border-base-300 bg-base-100 text-base-content focus:outline-none focus:ring-2 focus:ring-primary text-lg"
+                            className="clay-input !pl-11"
                         />
                     </div>
                 </div>
 
-                {/* Popular Questions */}
-                <div className="py-16 bg-base-200 rounded-3xl">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4 text-base-content">Most Popular Questions</h2>
-                        <p className="text-base-content/70">Quick answers to our most frequently asked questions</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {popularFAQs.slice(0, 6).map((faq) => (
-                            <div key={faq.id} className="bg-base-100 rounded-2xl shadow-lg border border-base-300 p-6 hover:shadow-xl transition-all duration-300">
-                                <div className="flex items-center gap-2 mb-3">
-                                    <span className="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-bold uppercase">
-                                        {faq.category}
-                                    </span>
-                                    <span className="bg-warning/20 text-warning px-2 py-1 rounded-full text-xs font-bold">
-                                        Popular
-                                    </span>
-                                </div>
-                                <h3 className="text-lg font-bold mb-3 text-primary">
-                                    {faq.question}
-                                </h3>
-                                <p className="text-base-content/70 text-sm leading-relaxed">
-                                    {faq.answer.substring(0, 120)}...
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Category Filter */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Browse by Category</h2>
-                        <p className="text-base-content/70">Find answers organized by topic</p>
-                    </div>
-
-                    <div className="flex flex-wrap justify-center gap-3 mb-12">
+                <div className="py-8">
+                    <div className="flex flex-wrap justify-center gap-2.5 mb-8">
                         {categories.map((category) => (
                             <button
                                 key={category.id}
                                 onClick={() => setSelectedCategory(category.id)}
-                                className={`flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all ${
-                                    selectedCategory === category.id
-                                        ? 'bg-primary text-white shadow-lg'
-                                        : 'bg-base-200 text-base-content/70 hover:bg-base-300'
-                                }`}
+                                className={`clay-btn sm ${selectedCategory === category.id ? 'mint' : 'plain'}`}
                             >
                                 {category.icon}
                                 {category.name}
@@ -216,103 +173,41 @@ const FAQPage = () => {
                         ))}
                     </div>
 
-                    {/* FAQ List */}
-                    <div className="max-w-4xl mx-auto">
-                        <div className="space-y-4">
-                            {filteredFAQs.map((faq, index) => (
-                                <div 
-                                    key={faq.id}
-                                    className="bg-base-100 border border-base-300 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
+                    <div className="max-w-3xl mx-auto space-y-4">
+                        {filteredFAQs.map((faq, index) => (
+                            <div key={faq.id} className="clay-card is-static overflow-hidden">
+                                <button
+                                    onClick={() => toggleFAQ(index)}
+                                    className="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-[var(--page)] transition-colors cursor-pointer"
                                 >
-                                    <button
-                                        onClick={() => toggleFAQ(index)}
-                                        className="w-full p-6 text-left flex items-center justify-between hover:bg-base-200 transition-colors duration-200"
-                                    >
-                                        <div className="flex-1 pr-4">
-                                            <div className="flex items-center gap-2 mb-2">
-                                                <span className="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-bold uppercase">
-                                                    {faq.category}
-                                                </span>
-                                                {faq.popular && (
-                                                    <span className="bg-warning/20 text-warning px-2 py-1 rounded-full text-xs font-bold">
-                                                        Popular
-                                                    </span>
-                                                )}
-                                            </div>
-                                            <h3 className="text-lg font-bold text-base-content">
-                                                {faq.question}
-                                            </h3>
+                                    <div>
+                                        <div className="flex items-center gap-2 mb-1.5">
+                                            <span className="pill lavender text-[11px] !py-0.5 !px-2.5 uppercase">{faq.category}</span>
+                                            {faq.popular && <span className="pill star text-[11px] !py-0.5 !px-2.5">Popular</span>}
                                         </div>
-                                        <ChevronDown 
-                                            size={24} 
-                                            className={`text-primary transition-transform duration-300 flex-shrink-0 ${
-                                                openIndex === index ? 'rotate-180' : ''
-                                            }`}
-                                        />
-                                    </button>
-                                    
-                                    <div className={`overflow-hidden transition-all duration-300 ${
-                                        openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                                    }`}>
-                                        <div className="px-6 pb-6">
-                                            <div className="h-px bg-base-300 mb-4"></div>
-                                            <p className="text-base-content/70 leading-relaxed">
-                                                {faq.answer}
-                                            </p>
-                                        </div>
+                                        <h3 className="text-base sm:text-lg font-bold">{faq.question}</h3>
                                     </div>
-                                </div>
-                            ))}
-                        </div>
+                                    <ChevronDown
+                                        size={20}
+                                        strokeWidth={2}
+                                        className={`shrink-0 transition-transform ${openIndex === index ? 'rotate-180' : ''}`}
+                                    />
+                                </button>
+                                {openIndex === index && (
+                                    <div className="px-5 pb-5 border-t-2 border-[#e2e8f0] pt-4">
+                                        <p className="text-[var(--muted)] text-sm leading-relaxed">{faq.answer}</p>
+                                    </div>
+                                )}
+                            </div>
+                        ))}
 
                         {filteredFAQs.length === 0 && (
-                            <div className="text-center py-12">
-                                <HelpCircle size={48} className="text-base-content/30 mx-auto mb-4" />
-                                <h3 className="text-xl font-bold mb-2 text-base-content">No questions found</h3>
-                                <p className="text-base-content/60">
-                                    Try adjusting your search or browse different categories.
-                                </p>
+                            <div className="clay-card is-static text-center p-10 space-y-2">
+                                <HelpCircle size={32} className="mx-auto text-[var(--muted)]" />
+                                <h3 className="text-xl font-bold">No questions found</h3>
+                                <p className="text-sm text-[var(--muted)]">Try adjusting your search or selecting another category.</p>
                             </div>
                         )}
-                    </div>
-                </div>
-
-                {/* Still Need Help */}
-                <div className="py-16 bg-primary/10 rounded-3xl text-center">
-                    <h2 className="text-3xl font-black mb-4 text-base-content">Still Have Questions?</h2>
-                    <p className="text-base-content/70 mb-8 max-w-2xl mx-auto">
-                        Can't find the answer you're looking for? Our support team is here to help 
-                        you with any questions or concerns.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <button className="btn btn-primary btn-lg px-8 rounded-full">
-                            Contact Support
-                        </button>
-                        <button className="btn btn-outline btn-primary btn-lg px-8 rounded-full">
-                            Live Chat
-                        </button>
-                    </div>
-                </div>
-
-                {/* Quick Stats */}
-                <div className="py-16">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                        <div>
-                            <h3 className="text-3xl font-black text-primary mb-2">24/7</h3>
-                            <p className="text-base-content/60 text-sm">Support Available</p>
-                        </div>
-                        <div>
-                            <h3 className="text-3xl font-black text-primary mb-2">2hrs</h3>
-                            <p className="text-base-content/60 text-sm">Average Response</p>
-                        </div>
-                        <div>
-                            <h3 className="text-3xl font-black text-primary mb-2">99%</h3>
-                            <p className="text-base-content/60 text-sm">Issues Resolved</p>
-                        </div>
-                        <div>
-                            <h3 className="text-3xl font-black text-primary mb-2">4.9/5</h3>
-                            <p className="text-base-content/60 text-sm">Support Rating</p>
-                        </div>
                     </div>
                 </div>
             </Container>

@@ -167,15 +167,13 @@ const BookDetails = () => {
     if (isLoading) {
         return (
             <Container>
-                <div className="pt-32 pb-20">
-                    <div className="animate-pulse">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-                            <div className="aspect-[3/4] bg-slate-200 rounded-2xl"></div>
-                            <div className="space-y-6">
-                                <div className="h-8 bg-slate-200 rounded w-3/4"></div>
-                                <div className="h-6 bg-slate-200 rounded w-1/2"></div>
-                                <div className="h-32 bg-slate-200 rounded"></div>
-                            </div>
+                <div className="py-12">
+                    <div className="animate-pulse grid grid-cols-1 lg:grid-cols-2 gap-10">
+                        <div className="aspect-[2/3] bg-[#e2e8f0] rounded-3xl border-2 border-[var(--text)]" />
+                        <div className="space-y-4">
+                            <div className="h-8 bg-[#e2e8f0] rounded-xl w-3/4" />
+                            <div className="h-6 bg-[#e2e8f0] rounded-xl w-1/2" />
+                            <div className="h-32 bg-[#e2e8f0] rounded-2xl" />
                         </div>
                     </div>
                 </div>
@@ -186,12 +184,14 @@ const BookDetails = () => {
     if (!book?._id) {
         return (
             <Container>
-                <div className="text-center py-20">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-4">Book Not Found</h2>
-                    <p className="text-slate-600 mb-8">The book you're looking for doesn't exist or has been removed.</p>
-                    <Link to="/books" className="btn btn-primary px-8 rounded-full">
-                        Browse All Books
-                    </Link>
+                <div className="py-16">
+                    <div className="clay-card is-static max-w-md mx-auto p-10 text-center space-y-4">
+                        <h2 className="text-3xl font-bold">Book Not Found</h2>
+                        <p className="text-[var(--muted)]">The book you're looking for doesn't exist or has been removed.</p>
+                        <Link to="/books" className="clay-btn">
+                            Browse All Books
+                        </Link>
+                    </div>
                 </div>
             </Container>
         );
@@ -199,63 +199,60 @@ const BookDetails = () => {
 
     return (
         <Container>
-            <div className="pt-32 pb-20">
+            <div className="py-10 sm:py-14">
                 {/* Breadcrumb */}
-                <nav className="flex items-center gap-2 text-sm text-slate-600 mb-8">
-                    <Link to="/" className="hover:text-primary">Home</Link>
+                <nav className="flex items-center gap-2 text-sm font-semibold text-[var(--muted)] mb-8 flex-wrap">
+                    <Link to="/" className="hover:text-[var(--text)]">Home</Link>
                     <span>/</span>
-                    <Link to="/books" className="hover:text-primary">Books</Link>
+                    <Link to="/books" className="hover:text-[var(--text)]">Books</Link>
                     <span>/</span>
-                    <span className="text-slate-900 font-medium">{name}</span>
+                    <span className="text-[var(--text)]">{name}</span>
                 </nav>
 
                 {/* Main Content */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-14 items-start">
                     {/* Left: Images */}
                     <div className="space-y-4">
-                        {/* Main Image */}
-                        <div className="relative aspect-[3/4] bg-slate-100 rounded-2xl overflow-hidden group">
-                            <img
-                                src={images[currentImageIndex] || 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=600'}
-                                alt={name}
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                            
-                            {/* Image Navigation */}
-                            {hasMultipleImages && (
-                                <>
-                                    <button
-                                        onClick={prevImage}
-                                        className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center transition-colors"
-                                    >
-                                        <ChevronLeft size={20} />
-                                    </button>
-                                    <button
-                                        onClick={nextImage}
-                                        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center transition-colors"
-                                    >
-                                        <ChevronRight size={20} />
-                                    </button>
-                                </>
-                            )}
-
-                            {/* Image Counter */}
-                            {hasMultipleImages && (
-                                <div className="absolute bottom-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm">
-                                    {currentImageIndex + 1} / {images.length}
-                                </div>
-                            )}
+                        <div className="clay-card is-static p-4">
+                            <div className="relative aspect-[2/3] max-h-[540px] mx-auto rounded-2xl overflow-hidden border-2 border-[var(--text)] bg-[var(--page)]">
+                                <img
+                                    src={images[currentImageIndex] || 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=600'}
+                                    alt={name}
+                                    className="w-full h-full object-cover"
+                                />
+                                
+                                {hasMultipleImages && (
+                                    <>
+                                        <button
+                                            onClick={prevImage}
+                                            className="clay-btn plain sm !p-0 w-9 h-9 absolute left-3 top-1/2 -translate-y-1/2"
+                                            aria-label="Previous image"
+                                        >
+                                            <ChevronLeft size={18} strokeWidth={2} />
+                                        </button>
+                                        <button
+                                            onClick={nextImage}
+                                            className="clay-btn plain sm !p-0 w-9 h-9 absolute right-3 top-1/2 -translate-y-1/2"
+                                            aria-label="Next image"
+                                        >
+                                            <ChevronRight size={18} strokeWidth={2} />
+                                        </button>
+                                        <div className="pill plain absolute bottom-3 right-3 text-xs">
+                                            {currentImageIndex + 1} / {images.length}
+                                        </div>
+                                    </>
+                                )}
+                            </div>
                         </div>
 
-                        {/* Thumbnail Images */}
                         {hasMultipleImages && (
-                            <div className="flex gap-2 overflow-x-auto">
+                            <div className="flex gap-3 overflow-x-auto pb-1">
                                 {images.map((img, index) => (
                                     <button
                                         key={index}
                                         onClick={() => setCurrentImageIndex(index)}
-                                        className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-colors ${
-                                            index === currentImageIndex ? 'border-primary' : 'border-slate-200'
+                                        className={`shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 cursor-pointer ${
+                                            index === currentImageIndex ? 'border-[var(--primary)]' : 'border-[var(--text)]'
                                         }`}
                                     >
                                         <img src={img} alt={`${name} ${index + 1}`} className="w-full h-full object-cover" />
@@ -266,92 +263,87 @@ const BookDetails = () => {
                     </div>
 
                     {/* Right: Book Info */}
-                    <div className="space-y-6">
-                        {/* Category Badge */}
-                        <div className="flex items-center gap-2">
-                            <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wider">
-                                {category}
-                            </span>
+                    <div className="clay-card is-static p-6 sm:p-8 space-y-6">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="pill">{category}</span>
                             {quantity < 5 && (
-                                <span className="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-bold">
-                                    Only {quantity} left
-                                </span>
+                                <span className="pill pink">Only {quantity} left</span>
                             )}
                         </div>
 
-                        {/* Title & Author */}
                         <div>
-                            <h1 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight mb-2">
+                            <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-2">
                                 {name}
                             </h1>
-                            <p className="text-xl text-slate-600 font-medium">by {author}</p>
+                            <p className="text-lg text-[var(--muted)] font-semibold">by {author}</p>
                         </div>
 
                         {/* Rating */}
-                        <div className="flex items-center gap-4 py-4 border-y border-slate-200">
+                        <div className="flex items-center gap-3 py-3 border-y border-[#e2e8f0]">
                             <div className="flex items-center gap-1">
                                 {[...Array(5)].map((_, i) => (
                                     <Star 
                                         key={i} 
-                                        size={20} 
-                                        className={`${i < Math.floor(rating) ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`} 
+                                        size={18} 
+                                        strokeWidth={2}
+                                        fill={i < Math.floor(rating) ? 'var(--star)' : 'none'}
+                                        color="var(--text)"
                                     />
                                 ))}
-                                <span className="ml-2 font-bold text-slate-900">{rating}</span>
+                                <span className="ml-1.5 font-bold">{rating}</span>
                             </div>
-                            <span className="text-sm text-slate-600 hover:text-primary cursor-pointer">
+                            <span className="text-sm text-[var(--muted)] font-semibold">
                                 ({mockReviews.length} reviews)
                             </span>
                         </div>
 
                         {/* Price */}
-                        <div className="bg-slate-50 rounded-2xl p-6">
-                            <div className="flex items-baseline gap-2 mb-2">
-                                <span className="text-3xl font-black text-primary">৳{price}</span>
-                                <span className="text-slate-600">/week</span>
+                        <div className="rounded-2xl p-5 border-2 border-[var(--text)]" style={{ background: 'var(--page)' }}>
+                            <div className="flex items-baseline gap-2 mb-1">
+                                <span className="font-title text-3xl font-bold">৳{price}</span>
+                                <span className="text-[var(--muted)] font-semibold">/week</span>
                             </div>
-                            <p className="text-sm text-slate-600">Free delivery within Dhaka</p>
+                            <p className="text-sm text-[var(--muted)]">Free delivery within Dhaka</p>
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="flex gap-3">
-                            <button
-                                onClick={handleRentClick}
-                                className="btn btn-primary flex-1 btn-lg rounded-2xl"
-                            >
+                        <div className="flex flex-wrap gap-3">
+                            <button onClick={handleRentClick} className="clay-btn flex-1">
                                 Rent Now
                             </button>
                             <button 
                                 onClick={handleWishlist}
-                                className="btn btn-outline btn-primary btn-lg rounded-2xl px-6"
+                                className="clay-btn pink !px-4"
                                 title="Add to Wishlist"
+                                aria-label="Add to Wishlist"
                             >
-                                <Heart size={20} />
+                                <Heart size={20} strokeWidth={2} />
                             </button>
                             <button 
                                 onClick={handleShare}
-                                className="btn btn-outline btn-primary btn-lg rounded-2xl px-6"
+                                className="clay-btn secondary !px-4"
                                 title="Share Book"
+                                aria-label="Share Book"
                             >
-                                <Share2 size={20} />
+                                <Share2 size={20} strokeWidth={2} />
                             </button>
                         </div>
 
                         {/* Quick Info */}
                         <div className="grid grid-cols-2 gap-4">
-                            <div className="bg-slate-50 rounded-xl p-4">
-                                <div className="flex items-center gap-2 mb-2">
-                                    <Package size={16} className="text-primary" />
-                                    <span className="text-sm font-bold">Availability</span>
+                            <div className="soft-card !p-4">
+                                <div className="flex items-center gap-2 mb-1 text-xs font-bold text-[var(--muted)]">
+                                    <Package size={15} strokeWidth={2} />
+                                    <span>Availability</span>
                                 </div>
-                                <p className="font-bold">{quantity} copies available</p>
+                                <p className="font-bold text-sm">{quantity} copies available</p>
                             </div>
-                            <div className="bg-slate-50 rounded-xl p-4">
-                                <div className="flex items-center gap-2 mb-2">
-                                    <Calendar size={16} className="text-primary" />
-                                    <span className="text-sm font-bold">Added</span>
+                            <div className="soft-card !p-4">
+                                <div className="flex items-center gap-2 mb-1 text-xs font-bold text-[var(--muted)]">
+                                    <Calendar size={15} strokeWidth={2} />
+                                    <span>Added</span>
                                 </div>
-                                <p className="font-bold">
+                                <p className="font-bold text-sm">
                                     {createdAt ? new Date(createdAt).toLocaleDateString() : 'Recently'}
                                 </p>
                             </div>
@@ -359,18 +351,15 @@ const BookDetails = () => {
 
                         {/* Librarian Info */}
                         {librarian && (
-                            <div className="bg-slate-50 rounded-2xl p-6">
-                                <h3 className="font-bold mb-4">Book Owner</h3>
-                                <div className="flex items-center gap-4">
-                                    <img 
-                                        src={librarian.photo || `https://ui-avatars.com/api/?name=${librarian.name}&background=random`} 
-                                        className="w-12 h-12 rounded-full object-cover border-2 border-primary" 
-                                        alt={librarian.name} 
-                                    />
-                                    <div>
-                                        <p className="font-bold">{librarian.name}</p>
-                                        <p className="text-sm text-slate-600">Verified Librarian</p>
-                                    </div>
+                            <div className="rounded-2xl p-4 border-2 border-[var(--text)] flex items-center gap-4" style={{ background: 'var(--lavender)' }}>
+                                <img 
+                                    src={librarian.photo || `https://ui-avatars.com/api/?name=${librarian.name}&background=random`} 
+                                    className="w-12 h-12 rounded-full object-cover border-2 border-[var(--text)] bg-white" 
+                                    alt={librarian.name} 
+                                />
+                                <div>
+                                    <p className="font-bold">{librarian.name}</p>
+                                    <p className="text-xs font-semibold text-[var(--muted)]">Verified Librarian • Dhaka</p>
                                 </div>
                             </div>
                         )}
@@ -378,22 +367,17 @@ const BookDetails = () => {
                 </div>
 
                 {/* Tabbed Content */}
-                <div className="mb-16">
-                    {/* Tab Navigation */}
-                    <div className="flex border-b border-slate-200 mb-8">
+                <div className="mb-14">
+                    <div className="flex flex-wrap gap-2 mb-5">
                         {[
-                            { id: 'description', label: 'Description', icon: <Info size={18} /> },
-                            { id: 'specifications', label: 'Details', icon: <BookOpen size={18} /> },
-                            { id: 'reviews', label: `Reviews (${mockReviews.length})`, icon: <MessageCircle size={18} /> }
+                            { id: 'description', label: 'Description', icon: <Info size={16} strokeWidth={2} /> },
+                            { id: 'specifications', label: 'Details', icon: <BookOpen size={16} strokeWidth={2} /> },
+                            { id: 'reviews', label: `Reviews (${mockReviews.length})`, icon: <MessageCircle size={16} strokeWidth={2} /> }
                         ].map((tab) => (
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`flex items-center gap-2 px-6 py-3 font-medium transition-colors ${
-                                    activeTab === tab.id
-                                        ? 'text-primary border-b-2 border-primary'
-                                        : 'text-slate-600 hover:text-slate-900'
-                                }`}
+                                className={`clay-btn sm ${activeTab === tab.id ? 'mint' : 'plain'}`}
                             >
                                 {tab.icon}
                                 {tab.label}
@@ -401,80 +385,77 @@ const BookDetails = () => {
                         ))}
                     </div>
 
-                    {/* Tab Content */}
-                    <div className="bg-white rounded-2xl border border-slate-200 p-8">
-                        {/* Description Tab */}
+                    <div className="clay-card is-static p-6 sm:p-8">
                         {activeTab === 'description' && (
-                            <div className="prose prose-lg max-w-none">
-                                <h3 className="text-2xl font-bold mb-4">About This Book</h3>
-                                <p className="text-slate-700 leading-relaxed">
+                            <div className="space-y-6">
+                                <h3 className="text-2xl font-bold">About This Book</h3>
+                                <p className="text-[var(--muted)] leading-relaxed">
                                     {description || "This is an excellent book that offers great value for readers. The content is well-written and engaging, making it a perfect choice for anyone interested in this subject matter."}
                                 </p>
                                 
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-                                    <div className="flex items-center gap-3 p-4 bg-slate-50 rounded-xl">
-                                        <Shield size={24} className="text-green-500" />
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                                    <div className="soft-card !p-4 flex items-center gap-3">
+                                        <span className="icon-tile sm mint"><Shield size={18} strokeWidth={2} /></span>
                                         <div>
-                                            <h4 className="font-bold">Quality Guaranteed</h4>
-                                            <p className="text-sm text-slate-600">Verified condition</p>
+                                            <h4 className="font-bold text-sm">Quality Guaranteed</h4>
+                                            <p className="text-xs text-[var(--muted)]">Verified condition</p>
                                         </div>
                                     </div>
-                                    <div className="flex items-center gap-3 p-4 bg-slate-50 rounded-xl">
-                                        <Truck size={24} className="text-blue-500" />
+                                    <div className="soft-card !p-4 flex items-center gap-3">
+                                        <span className="icon-tile sm blue"><Truck size={18} strokeWidth={2} /></span>
                                         <div>
-                                            <h4 className="font-bold">Fast Delivery</h4>
-                                            <p className="text-sm text-slate-600">Within 24 hours</p>
+                                            <h4 className="font-bold text-sm">Fast Delivery</h4>
+                                            <p className="text-xs text-[var(--muted)]">Within 24 hours</p>
                                         </div>
                                     </div>
-                                    <div className="flex items-center gap-3 p-4 bg-slate-50 rounded-xl">
-                                        <RotateCcw size={24} className="text-purple-500" />
+                                    <div className="soft-card !p-4 flex items-center gap-3">
+                                        <span className="icon-tile sm lavender"><RotateCcw size={18} strokeWidth={2} /></span>
                                         <div>
-                                            <h4 className="font-bold">Easy Returns</h4>
-                                            <p className="text-sm text-slate-600">7-day return policy</p>
+                                            <h4 className="font-bold text-sm">Easy Returns</h4>
+                                            <p className="text-xs text-[var(--muted)]">7-day return policy</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         )}
 
-                        {/* Specifications Tab */}
                         {activeTab === 'specifications' && (
                             <div>
                                 <h3 className="text-2xl font-bold mb-6">Book Details</h3>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div className="space-y-4">
-                                        <div className="flex justify-between py-3 border-b border-slate-200">
-                                            <span className="font-medium text-slate-600">Author</span>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                                    <div className="space-y-3">
+                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                            <span className="text-[var(--muted)] font-semibold">Author</span>
                                             <span className="font-bold">{author}</span>
                                         </div>
-                                        <div className="flex justify-between py-3 border-b border-slate-200">
-                                            <span className="font-medium text-slate-600">Category</span>
+                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                            <span className="text-[var(--muted)] font-semibold">Category</span>
                                             <span className="font-bold">{category}</span>
                                         </div>
-                                        <div className="flex justify-between py-3 border-b border-slate-200">
-                                            <span className="font-medium text-slate-600">Condition</span>
-                                            <span className="font-bold text-green-600">Excellent</span>
+                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                            <span className="text-[var(--muted)] font-semibold">Condition</span>
+                                            <span className="pill text-xs">Excellent</span>
                                         </div>
-                                        <div className="flex justify-between py-3 border-b border-slate-200">
-                                            <span className="font-medium text-slate-600">Language</span>
+                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                            <span className="text-[var(--muted)] font-semibold">Language</span>
                                             <span className="font-bold">English</span>
                                         </div>
                                     </div>
-                                    <div className="space-y-4">
-                                        <div className="flex justify-between py-3 border-b border-slate-200">
-                                            <span className="font-medium text-slate-600">Rental Period</span>
+                                    <div className="space-y-3">
+                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                            <span className="text-[var(--muted)] font-semibold">Rental Period</span>
                                             <span className="font-bold">1-4 weeks</span>
                                         </div>
-                                        <div className="flex justify-between py-3 border-b border-slate-200">
-                                            <span className="font-medium text-slate-600">Format</span>
+                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                            <span className="text-[var(--muted)] font-semibold">Format</span>
                                             <span className="font-bold">Paperback</span>
                                         </div>
-                                        <div className="flex justify-between py-3 border-b border-slate-200">
-                                            <span className="font-medium text-slate-600">Availability</span>
+                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                            <span className="text-[var(--muted)] font-semibold">Availability</span>
                                             <span className="font-bold">{quantity} copies</span>
                                         </div>
-                                        <div className="flex justify-between py-3 border-b border-slate-200">
-                                            <span className="font-medium text-slate-600">Location</span>
+                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                            <span className="text-[var(--muted)] font-semibold">Location</span>
                                             <span className="font-bold">Dhaka</span>
                                         </div>
                                     </div>
@@ -482,58 +463,44 @@ const BookDetails = () => {
                             </div>
                         )}
 
-                        {/* Reviews Tab */}
                         {activeTab === 'reviews' && (
                             <div>
-                                <div className="flex items-center justify-between mb-6">
+                                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                                     <h3 className="text-2xl font-bold">Customer Reviews</h3>
-                                    <div className="flex items-center gap-2">
-                                        <div className="flex items-center gap-1">
-                                            {[...Array(5)].map((_, i) => (
-                                                <Star 
-                                                    key={i} 
-                                                    size={16} 
-                                                    className={`${i < Math.floor(rating) ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`} 
-                                                />
-                                            ))}
-                                        </div>
-                                        <span className="font-bold">{rating} out of 5</span>
-                                    </div>
+                                    <span className="pill star">{rating} / 5</span>
                                 </div>
 
-                                <div className="space-y-6">
+                                <div className="space-y-5">
                                     {mockReviews.map((review) => (
-                                        <div key={review.id} className="border-b border-slate-200 pb-6 last:border-b-0">
-                                            <div className="flex items-center justify-between mb-3">
+                                        <div key={review.id} className="border-b border-[#e2e8f0] pb-5 last:border-b-0">
+                                            <div className="flex items-center justify-between gap-3 mb-2">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                                                        <User size={16} className="text-primary" />
+                                                    <div className="icon-tile sm blue font-title font-bold">
+                                                        {review.user?.[0] || 'R'}
                                                     </div>
                                                     <div>
-                                                        <p className="font-bold">{review.user}</p>
-                                                        <div className="flex items-center gap-2">
-                                                            <div className="flex items-center gap-1">
-                                                                {[...Array(5)].map((_, i) => (
-                                                                    <Star 
-                                                                        key={i} 
-                                                                        size={12} 
-                                                                        className={`${i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-slate-300'}`} 
-                                                                    />
-                                                                ))}
-                                                            </div>
+                                                        <p className="font-bold text-sm">{review.user}</p>
+                                                        <div className="flex items-center gap-1 mt-0.5">
+                                                            {[...Array(5)].map((_, i) => (
+                                                                <Star 
+                                                                    key={i} 
+                                                                    size={12} 
+                                                                    strokeWidth={2}
+                                                                    fill={i < review.rating ? 'var(--star)' : 'none'}
+                                                                    color="var(--text)"
+                                                                />
+                                                            ))}
                                                             {review.verified && (
-                                                                <span className="bg-green-100 text-green-600 px-2 py-0.5 rounded-full text-xs font-bold">
-                                                                    Verified
-                                                                </span>
+                                                                <span className="pill text-[11px] !py-0 !px-2 ml-1">Verified</span>
                                                             )}
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <span className="text-sm text-slate-500">
+                                                <span className="text-xs font-semibold text-[var(--muted)]">
                                                     {new Date(review.date).toLocaleDateString()}
                                                 </span>
                                             </div>
-                                            <p className="text-slate-700 leading-relaxed">{review.comment}</p>
+                                            <p className="text-sm text-[var(--muted)] leading-relaxed">{review.comment}</p>
                                         </div>
                                     ))}
                                 </div>
@@ -545,8 +512,8 @@ const BookDetails = () => {
                 {/* Related Books Section */}
                 <div>
                     <div className="flex items-center justify-between mb-8">
-                        <h2 className="text-3xl font-black">Related Books</h2>
-                        <Link to="/books" className="text-primary hover:underline font-medium">
+                        <h2 className="text-3xl font-bold">Related Books</h2>
+                        <Link to="/books" className="clay-btn secondary sm">
                             View All
                         </Link>
                     </div>
@@ -554,66 +521,60 @@ const BookDetails = () => {
                     {relatedLoading ? (
                         <CardSkeletonGrid count={4} />
                     ) : relatedBooks.length > 0 ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <div className="book-grid">
                             {relatedBooks.slice(0, 4).map((relatedBook) => (
                                 <Card key={relatedBook._id} book={relatedBook} />
                             ))}
                         </div>
                     ) : (
-                        <div className="text-center py-12 bg-slate-50 rounded-2xl">
-                            <p className="text-slate-600">No related books found</p>
+                        <div className="clay-card is-static text-center py-10">
+                            <p className="text-[var(--muted)] font-semibold">No related books found</p>
                         </div>
                     )}
                 </div>
 
                 {/* Order Modal */}
                 <dialog id="pay_modal" className="modal modal-bottom sm:modal-middle">
-                    <div className="modal-box max-w-md">
-                        <h3 className="text-2xl font-black mb-6">Confirm Your Order</h3>
+                    <div className="clay-card is-static w-full max-w-md p-6 sm:p-8 bg-white">
+                        <h3 className="text-2xl font-bold mb-5">Confirm Your Order</h3>
                         <form onSubmit={handleSubmit(handleOrder)} className="space-y-4">
-                            <div className="form-control">
-                                <label className="label-text font-bold mb-2 flex items-center gap-2">
-                                    <User size={16} /> Customer Name
-                                </label>
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Customer Name</label>
                                 <input 
                                     readOnly 
                                     value={user?.displayName || ''} 
-                                    className="w-full input input-bordered bg-slate-100 font-medium" 
+                                    className="clay-input opacity-80" 
                                 />
                             </div>
 
-                            <div className="form-control">
-                                <label className="label-text font-bold mb-2 flex items-center gap-2">
-                                    <Phone size={16} /> Contact Phone
-                                </label>
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Contact Phone</label>
                                 <input
-                                    type='tel'
+                                    type="tel"
                                     {...register("phone", { required: true })}
                                     placeholder="017XXXXXXXX"
-                                    className="input w-full input-bordered focus:input-primary"
+                                    className="clay-input"
                                 />
                             </div>
 
-                            <div className="form-control">
-                                <label className="label-text font-bold mb-2 flex items-center gap-2">
-                                    <MapPin size={16} /> Delivery Address
-                                </label>
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Delivery Address</label>
                                 <textarea
                                     {...register("address", { required: true })}
-                                    className="w-full textarea textarea-bordered h-24 focus:textarea-primary"
+                                    className="clay-input min-h-[96px]"
                                     placeholder="Full street address, City, Area"
                                 />
                             </div>
 
-                            <div className="modal-action grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-2 gap-3 pt-2">
                                 <button 
                                     type="button" 
                                     onClick={() => document.getElementById("pay_modal").close()} 
-                                    className="btn btn-ghost border-slate-300"
+                                    className="clay-btn plain sm"
                                 >
                                     Cancel
                                 </button>
-                                <button type="submit" className="btn btn-primary">
+                                <button type="submit" className="clay-btn sm">
                                     Confirm Order
                                 </button>
                             </div>

@@ -84,251 +84,147 @@ const ContactPage = () => {
         }
     ];
 
+    const tileColors = ['blue', 'mint', 'lavender', 'pink'];
+
     return (
-        <div className="min-h-screen pt-24">
+        <div className="py-12">
             <Container>
-                {/* Hero Section */}
-                <div className="text-center py-16">
-                    <h1 className="text-4xl md:text-6xl font-black text-base-content mb-6">
-                        Get in Touch
-                    </h1>
-                    <p className="text-xl text-neutral/70 max-w-3xl mx-auto leading-relaxed">
-                        Have questions, feedback, or need support? We're here to help! 
-                        Reach out to us through any of the channels below.
+                <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
+                    <span className="pill blue">Support</span>
+                    <h1 className="text-4xl md:text-5xl font-bold">Get in Touch</h1>
+                    <p className="text-lg text-[var(--muted)]">
+                        Have questions, feedback, or need support? Reach out through any channel below.
                     </p>
                 </div>
 
-                {/* Contact Information */}
-                <div className="py-16">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {contactInfo.map((info, index) => (
-                            <div key={index} className="text-center p-6 bg-white rounded-2xl shadow-lg border border-slate-200 hover:shadow-xl transition-all duration-300">
-                                <div className={`w-16 h-16 ${info.color} rounded-2xl flex items-center justify-center text-white mx-auto mb-4`}>
-                                    {info.icon}
-                                </div>
-                                <h3 className="text-xl font-bold mb-4">{info.title}</h3>
-                                <div className="space-y-2 mb-6">
-                                    {info.details.map((detail, idx) => (
-                                        <p key={idx} className="text-neutral/60 text-sm">{detail}</p>
-                                    ))}
-                                </div>
-                                <button className="btn btn-outline btn-primary btn-sm w-full">
-                                    {info.action}
-                                </button>
+                <div className="py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {contactInfo.map((info, index) => (
+                        <div key={index} className="clay-card is-static p-6 text-center flex flex-col items-center gap-3">
+                            <div className={`icon-tile ${tileColors[index % tileColors.length]}`}>
+                                {info.icon}
                             </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Contact Form */}
-                <div className="py-16">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                        {/* Form */}
-                        <div>
-                            <div className="mb-8">
-                                <h2 className="text-3xl font-black mb-4">Send Us a Message</h2>
-                                <p className="text-neutral/70">
-                                    Fill out the form below and we'll get back to you as soon as possible.
-                                </p>
-                            </div>
-
-                            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div>
-                                        <label className="block text-sm font-bold text-neutral/80 mb-2">
-                                            First Name *
-                                        </label>
-                                        <input
-                                            {...register("firstName", { required: "First name is required" })}
-                                            type="text"
-                                            className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary"
-                                            placeholder="John"
-                                        />
-                                        {errors.firstName && (
-                                            <p className="text-red-500 text-sm mt-1">{errors.firstName.message}</p>
-                                        )}
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-sm font-bold text-neutral/80 mb-2">
-                                            Last Name *
-                                        </label>
-                                        <input
-                                            {...register("lastName", { required: "Last name is required" })}
-                                            type="text"
-                                            className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary"
-                                            placeholder="Doe"
-                                        />
-                                        {errors.lastName && (
-                                            <p className="text-red-500 text-sm mt-1">{errors.lastName.message}</p>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-bold text-neutral/80 mb-2">
-                                        Email Address *
-                                    </label>
-                                    <input
-                                        {...register("email", { 
-                                            required: "Email is required",
-                                            pattern: {
-                                                value: /^\S+@\S+$/i,
-                                                message: "Invalid email address"
-                                            }
-                                        })}
-                                        type="email"
-                                        className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary"
-                                        placeholder="john@example.com"
-                                    />
-                                    {errors.email && (
-                                        <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
-                                    )}
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-bold text-neutral/80 mb-2">
-                                        Phone Number
-                                    </label>
-                                    <input
-                                        {...register("phone")}
-                                        type="tel"
-                                        className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary"
-                                        placeholder="+880 1234 567890"
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-bold text-neutral/80 mb-2">
-                                        Department *
-                                    </label>
-                                    <select
-                                        {...register("department", { required: "Please select a department" })}
-                                        className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary"
-                                    >
-                                        <option value="">Select Department</option>
-                                        {departments.map((dept) => (
-                                            <option key={dept.value} value={dept.value}>
-                                                {dept.label}
-                                            </option>
-                                        ))}
-                                    </select>
-                                    {errors.department && (
-                                        <p className="text-red-500 text-sm mt-1">{errors.department.message}</p>
-                                    )}
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-bold text-neutral/80 mb-2">
-                                        Subject *
-                                    </label>
-                                    <input
-                                        {...register("subject", { required: "Subject is required" })}
-                                        type="text"
-                                        className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary"
-                                        placeholder="Brief description of your inquiry"
-                                    />
-                                    {errors.subject && (
-                                        <p className="text-red-500 text-sm mt-1">{errors.subject.message}</p>
-                                    )}
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-bold text-neutral/80 mb-2">
-                                        Message *
-                                    </label>
-                                    <textarea
-                                        {...register("message", { required: "Message is required" })}
-                                        rows={6}
-                                        className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
-                                        placeholder="Please provide details about your inquiry..."
-                                    ></textarea>
-                                    {errors.message && (
-                                        <p className="text-red-500 text-sm mt-1">{errors.message.message}</p>
-                                    )}
-                                </div>
-
-                                <button
-                                    type="submit"
-                                    className="btn btn-primary w-full py-4 rounded-xl text-lg font-bold flex items-center justify-center gap-2"
-                                >
-                                    <Send size={20} />
-                                    Send Message
-                                </button>
-                            </form>
-                        </div>
-
-                        {/* Additional Info */}
-                        <div>
-                            <div className="mb-8">
-                                <h2 className="text-3xl font-black mb-4">Other Ways to Reach Us</h2>
-                                <p className="text-neutral/70">
-                                    Prefer a different way to get in touch? Here are more options.
-                                </p>
-                            </div>
-
-                            {/* Live Chat */}
-                            <div className="bg-primary/10 rounded-2xl p-6 mb-6">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <MessageCircle size={24} className="text-primary" />
-                                    <h3 className="text-xl font-bold">Live Chat Support</h3>
-                                </div>
-                                <p className="text-neutral/70 mb-4">
-                                    Get instant help from our support team. Available 24/7 for urgent matters.
-                                </p>
-                                <button className="btn btn-primary">
-                                    Start Live Chat
-                                </button>
-                            </div>
-
-                            {/* FAQ */}
-                            <div className="space-y-6">
-                                <h3 className="text-2xl font-bold">Frequently Asked Questions</h3>
-                                {faqs.map((faq, index) => (
-                                    <div key={index} className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
-                                        <h4 className="font-bold mb-2 text-primary">{faq.question}</h4>
-                                        <p className="text-neutral/70 text-sm">{faq.answer}</p>
-                                    </div>
+                            <h3 className="text-lg font-bold">{info.title}</h3>
+                            <div className="space-y-1 text-xs text-[var(--muted)] flex-1">
+                                {info.details.map((detail, idx) => (
+                                    <p key={idx}>{detail}</p>
                                 ))}
                             </div>
-
-                            {/* Social Media */}
-                            <div className="mt-8 p-6 bg-slate-50 rounded-2xl">
-                                <h3 className="text-xl font-bold mb-4">Follow Us</h3>
-                                <p className="text-neutral/70 mb-4">
-                                    Stay updated with our latest news and updates on social media.
-                                </p>
-                                <div className="flex gap-3">
-                                    <button className="btn btn-circle btn-outline btn-primary">
-                                        f
-                                    </button>
-                                    <button className="btn btn-circle btn-outline btn-primary">
-                                        t
-                                    </button>
-                                    <button className="btn btn-circle btn-outline btn-primary">
-                                        i
-                                    </button>
-                                    <button className="btn btn-circle btn-outline btn-primary">
-                                        in
-                                    </button>
-                                </div>
-                            </div>
+                            <button className="clay-btn plain sm w-full mt-2">{info.action}</button>
                         </div>
-                    </div>
+                    ))}
                 </div>
 
-                {/* Map Section */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Find Our Office</h2>
-                        <p className="text-neutral/70">Located in the heart of Uttara, Dhaka</p>
+                <div className="py-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+                    <div className="clay-card is-static p-6 sm:p-8">
+                        <h2 className="text-2xl font-bold mb-2">Send Us a Message</h2>
+                        <p className="text-sm text-[var(--muted)] mb-6">
+                            Fill out the form below and we'll get back to you as soon as possible.
+                        </p>
+
+                        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-bold mb-1.5">First Name *</label>
+                                    <input
+                                        {...register("firstName", { required: "First name is required" })}
+                                        type="text"
+                                        className="clay-input"
+                                        placeholder="John"
+                                    />
+                                    {errors.firstName && <p className="text-red-600 text-xs font-bold mt-1">{errors.firstName.message}</p>}
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold mb-1.5">Last Name *</label>
+                                    <input
+                                        {...register("lastName", { required: "Last name is required" })}
+                                        type="text"
+                                        className="clay-input"
+                                        placeholder="Doe"
+                                    />
+                                    {errors.lastName && <p className="text-red-600 text-xs font-bold mt-1">{errors.lastName.message}</p>}
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Email Address *</label>
+                                <input
+                                    {...register("email", { 
+                                        required: "Email is required",
+                                        pattern: { value: /^\S+@\S+$/i, message: "Invalid email address" }
+                                    })}
+                                    type="email"
+                                    className="clay-input"
+                                    placeholder="john@example.com"
+                                />
+                                {errors.email && <p className="text-red-600 text-xs font-bold mt-1">{errors.email.message}</p>}
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-bold mb-1.5">Phone Number</label>
+                                    <input {...register("phone")} type="tel" className="clay-input" placeholder="+880 1234 567890" />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-bold mb-1.5">Department *</label>
+                                    <select {...register("department", { required: "Please select a department" })} className="clay-input">
+                                        <option value="">Select Department</option>
+                                        {departments.map((dept) => (
+                                            <option key={dept.value} value={dept.value}>{dept.label}</option>
+                                        ))}
+                                    </select>
+                                    {errors.department && <p className="text-red-600 text-xs font-bold mt-1">{errors.department.message}</p>}
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Subject *</label>
+                                <input
+                                    {...register("subject", { required: "Subject is required" })}
+                                    type="text"
+                                    className="clay-input"
+                                    placeholder="Brief description of your inquiry"
+                                />
+                                {errors.subject && <p className="text-red-600 text-xs font-bold mt-1">{errors.subject.message}</p>}
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-bold mb-1.5">Message *</label>
+                                <textarea
+                                    {...register("message", { required: "Message is required" })}
+                                    rows={5}
+                                    className="clay-input min-h-[120px]"
+                                    placeholder="Please provide details about your inquiry..."
+                                ></textarea>
+                                {errors.message && <p className="text-red-600 text-xs font-bold mt-1">{errors.message.message}</p>}
+                            </div>
+
+                            <button type="submit" className="clay-btn w-full">
+                                <Send size={18} strokeWidth={2} />
+                                Send Message
+                            </button>
+                        </form>
                     </div>
 
-                    <div className="bg-slate-200 rounded-2xl h-96 flex items-center justify-center">
-                        <div className="text-center">
-                            <MapPin size={48} className="text-neutral/40 mx-auto mb-4" />
-                            <p className="text-neutral/60">Interactive map would be embedded here</p>
-                            <p className="text-sm text-neutral/50">House 123, Road 456, Sector 7, Uttara, Dhaka</p>
+                    <div className="space-y-6">
+                        <div className="clay-card is-static p-6 space-y-3" style={{ background: 'var(--mint)' }}>
+                            <div className="flex items-center gap-3">
+                                <span className="icon-tile sm plain"><MessageCircle size={18} strokeWidth={2} /></span>
+                                <h3 className="text-xl font-bold">Live Chat Support</h3>
+                            </div>
+                            <p className="text-sm text-[var(--text)]/80">
+                                Get instant help from our support team for urgent delivery matters.
+                            </p>
+                            <button className="clay-btn plain sm">Start Live Chat</button>
+                        </div>
+
+                        <div className="space-y-4">
+                            <h3 className="text-2xl font-bold">Quick FAQ</h3>
+                            {faqs.map((faq, index) => (
+                                <div key={index} className="clay-card is-static p-5">
+                                    <h4 className="font-bold mb-1.5">{faq.question}</h4>
+                                    <p className="text-[var(--muted)] text-sm">{faq.answer}</p>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </div>

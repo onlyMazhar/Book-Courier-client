@@ -149,100 +149,55 @@ const HelpPage = () => {
 
     const popularArticles = helpArticles.filter(article => article.popular);
 
+    const tileColors = ['blue', 'mint', 'lavender', 'pink'];
+
     return (
-        <div className="min-h-screen pt-24">
+        <div className="py-12">
             <Container>
-                {/* Hero Section */}
-                <div className="text-center py-16">
-                    <h1 className="text-4xl md:text-6xl font-black text-base-content mb-6">
-                        How Can We Help You?
-                    </h1>
-                    <p className="text-xl text-neutral/70 max-w-3xl mx-auto leading-relaxed mb-8">
-                        Find answers to common questions, get help with your orders, 
-                        or contact our support team for personalized assistance.
+                <div className="text-center max-w-3xl mx-auto py-8 space-y-4">
+                    <span className="pill lavender">Help Center</span>
+                    <h1 className="text-4xl md:text-5xl font-bold">How Can We Help You?</h1>
+                    <p className="text-lg text-[var(--muted)]">
+                        Find answers to common questions or reach out to our support team.
                     </p>
 
-                    {/* Search Bar */}
-                    <div className="max-w-2xl mx-auto relative">
-                        <Search size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral/40" />
+                    <div className="max-w-xl mx-auto relative pt-2">
+                        <Search size={18} strokeWidth={2} className="absolute left-4 top-1/2 translate-y-[-30%] text-[var(--muted)]" />
                         <input
                             type="text"
                             placeholder="Search for help articles..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-12 pr-4 py-4 rounded-2xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary text-lg transition-all duration-300"
+                            className="clay-input !pl-11"
                         />
                     </div>
                 </div>
 
-                {/* Quick Actions */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Quick Actions</h2>
-                        <p className="text-neutral/70">Get immediate help with common tasks</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {quickActions.map((action, index) => (
-                            <div key={index} className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 hover:shadow-xl transition-all duration-300 cursor-pointer">
-                                <div className={`w-12 h-12 ${action.color} rounded-xl flex items-center justify-center text-white mb-4`}>
-                                    {action.icon}
-                                </div>
-                                <h3 className="text-lg font-bold mb-2">{action.title}</h3>
-                                <p className="text-neutral/60 text-sm mb-4">{action.description}</p>
-                                <button className="btn btn-outline btn-primary btn-sm w-full">
-                                    {action.action}
-                                </button>
+                <div className="py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {quickActions.map((action, index) => (
+                        <div key={index} className="clay-card is-static p-6 flex flex-col gap-3">
+                            <div className={`icon-tile ${tileColors[index % tileColors.length]}`}>
+                                {action.icon}
                             </div>
-                        ))}
-                    </div>
+                            <h3 className="text-lg font-bold">{action.title}</h3>
+                            <p className="text-[var(--muted)] text-sm flex-1">{action.description}</p>
+                            <button className="clay-btn plain sm w-full mt-2">{action.action}</button>
+                        </div>
+                    ))}
                 </div>
 
-                {/* Popular Articles */}
-                <div className="py-16 bg-slate-50 rounded-3xl">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Popular Help Articles</h2>
-                        <p className="text-neutral/70">Most searched topics by our users</p>
+                <div className="py-10">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-bold mb-2">Browse Help Topics</h2>
+                        <p className="text-[var(--muted)]">Find articles organized by category</p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {popularArticles.map((article) => (
-                            <div key={article.id} className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 hover:shadow-xl transition-all duration-300 cursor-pointer">
-                                <div className="flex items-center gap-2 mb-3">
-                                    <span className="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-bold uppercase">
-                                        {article.category}
-                                    </span>
-                                    <span className="bg-orange-100 text-orange-600 px-2 py-1 rounded-full text-xs font-bold">
-                                        Popular
-                                    </span>
-                                </div>
-                                <h3 className="text-lg font-bold mb-2 hover:text-primary transition-colors">
-                                    {article.title}
-                                </h3>
-                                <p className="text-neutral/60 text-sm">{article.description}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Browse by Category */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Browse Help Topics</h2>
-                        <p className="text-neutral/70">Find articles organized by category</p>
-                    </div>
-
-                    {/* Category Filter */}
-                    <div className="flex flex-wrap justify-center gap-3 mb-12">
+                    <div className="flex flex-wrap justify-center gap-2.5 mb-8">
                         {categories.map((category) => (
                             <button
                                 key={category.id}
                                 onClick={() => setSelectedCategory(category.id)}
-                                className={`flex items-center gap-2 px-4 py-2 rounded-full font-medium transition-all ${
-                                    selectedCategory === category.id
-                                        ? 'bg-primary text-white'
-                                        : 'bg-slate-100 text-neutral/70 hover:bg-slate-200'
-                                }`}
+                                className={`clay-btn sm ${selectedCategory === category.id ? 'mint' : 'plain'}`}
                             >
                                 {category.icon}
                                 {category.name}
@@ -250,72 +205,44 @@ const HelpPage = () => {
                         ))}
                     </div>
 
-                    {/* Articles Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {filteredArticles.map((article) => (
-                            <div key={article.id} className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 hover:shadow-xl transition-all duration-300 cursor-pointer">
-                                <div className="flex items-center gap-2 mb-3">
-                                    <span className="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-bold uppercase">
-                                        {article.category}
-                                    </span>
-                                    {article.popular && (
-                                        <span className="bg-orange-100 text-orange-600 px-2 py-1 rounded-full text-xs font-bold">
-                                            Popular
-                                        </span>
-                                    )}
+                            <div key={article.id} className="soft-card space-y-2.5">
+                                <div className="flex items-center gap-2">
+                                    <span className="pill lavender text-[11px] !py-0.5 !px-2.5 uppercase">{article.category}</span>
+                                    {article.popular && <span className="pill star text-[11px] !py-0.5 !px-2.5">Popular</span>}
                                 </div>
-                                <h3 className="text-lg font-bold mb-2 hover:text-primary transition-colors">
-                                    {article.title}
-                                </h3>
-                                <p className="text-neutral/60 text-sm">{article.description}</p>
+                                <h3 className="text-lg font-bold">{article.title}</h3>
+                                <p className="text-[var(--muted)] text-sm">{article.description}</p>
                             </div>
                         ))}
                     </div>
 
                     {filteredArticles.length === 0 && (
-                        <div className="text-center py-12">
-                            <p className="text-neutral/60">No articles found matching your search.</p>
+                        <div className="clay-card is-static text-center p-10 mt-6">
+                            <p className="text-[var(--muted)] font-semibold">No articles found matching your search.</p>
                         </div>
                     )}
                 </div>
 
-                {/* Contact Support */}
-                <div className="py-16">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl font-black mb-4">Still Need Help?</h2>
-                        <p className="text-neutral/70">Contact our support team for personalized assistance</p>
+                <div className="py-10">
+                    <div className="text-center mb-8">
+                        <h2 className="text-3xl font-bold mb-2">Still Need Help?</h2>
+                        <p className="text-[var(--muted)]">Contact our support team for personalized assistance</p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {contactOptions.map((option, index) => (
-                            <div key={index} className="text-center p-8 bg-white rounded-2xl shadow-lg border border-slate-200 hover:shadow-xl transition-all duration-300">
-                                <div className={`w-16 h-16 ${option.color} rounded-2xl flex items-center justify-center text-white mx-auto mb-4`}>
+                            <div key={index} className="clay-card is-static p-6 text-center flex flex-col items-center gap-3">
+                                <div className={`icon-tile ${tileColors[index % tileColors.length]}`}>
                                     {option.icon}
                                 </div>
-                                <h3 className="text-xl font-bold mb-2">{option.method}</h3>
-                                <p className="text-neutral/60 mb-2">{option.description}</p>
-                                <p className="text-sm text-neutral/50 mb-6">{option.availability}</p>
-                                <button className="btn btn-primary w-full rounded-xl">
-                                    {option.action}
-                                </button>
+                                <h3 className="text-xl font-bold">{option.method}</h3>
+                                <p className="text-sm text-[var(--muted)]">{option.description}</p>
+                                <span className="pill plain text-xs">{option.availability}</span>
+                                <button className="clay-btn sm w-full mt-2">{option.action}</button>
                             </div>
                         ))}
-                    </div>
-                </div>
-
-                {/* Emergency Contact */}
-                <div className="py-16 bg-red-50 rounded-3xl text-center">
-                    <h2 className="text-2xl font-black mb-4 text-red-800">Emergency Support</h2>
-                    <p className="text-red-600 mb-6">
-                        For urgent issues like lost books or delivery emergencies, contact us immediately:
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <a href="tel:+8801234567890" className="btn btn-error px-8 rounded-full">
-                            Call Emergency Line
-                        </a>
-                        <button className="btn btn-outline btn-error px-8 rounded-full">
-                            Emergency Chat
-                        </button>
                     </div>
                 </div>
             </Container>
