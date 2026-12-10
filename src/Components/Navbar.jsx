@@ -113,26 +113,23 @@ const Navbar = () => {
     };
 
     const linkClass = ({ isActive }) =>
-        `relative py-2 px-4 font-medium transition-all duration-300 rounded-lg hover:bg-white/10 ${isActive
-            ? 'text-white bg-white/20'
-            : 'text-white/80 hover:text-white'
+        `py-2 px-4 text-sm font-bold rounded-xl border-2 transition-colors ${isActive
+            ? 'bg-[var(--mint)] border-[var(--text)] text-[var(--text)]'
+            : 'border-transparent text-[var(--text)] hover:bg-[var(--page)]'
         }`;
 
     return (
-        <header className="fixed top-0 w-full z-50">
-            <nav className={`transition-all duration-300 ${scrolled
-                    ? 'bg-primary/95 backdrop-blur-md shadow-xl py-3'
-                    : 'bg-primary py-4'
-                }`}>
-                <Container>
-                    <div className="flex items-center justify-between">
+        <header className="sticky top-0 w-full z-50 pt-3 pb-2 bg-[var(--page)]/90 backdrop-blur-sm">
+            <Container>
+                <nav className={`clay-card is-static px-4 sm:px-6 transition-all ${scrolled ? 'py-2.5' : 'py-3'}`}>
+                    <div className="flex items-center justify-between gap-3">
                         {/* Logo */}
-                        <div className="flex items-center">
-                            <Logo color="white" />
+                        <div className="flex items-center shrink-0">
+                            <Logo />
                         </div>
 
                         {/* Desktop Navigation */}
-                        <div className="hidden lg:flex items-center space-x-2">
+                        <div className="hidden lg:flex items-center gap-1.5">
                             {currentLinks.map((link) => (
                                 <NavLink
                                     key={link.to}
@@ -146,32 +143,25 @@ const Navbar = () => {
                         </div>
 
                         {/* Right Side Actions */}
-                        <div className="flex items-center gap-3">
-                            {/* Theme Toggle */}
-                            <ThemeToggle variant="navbar" />
-
-                            {/* Search Button */}
-                            <button className="btn btn-ghost btn-circle text-white hover:bg-white/10 hidden sm:flex transition-all duration-300">
-                                <Search size={20} />
-                            </button>
-
+                        <div className="flex items-center gap-2.5">
                             {/* Cart & Wishlist (only for customers) */}
                             {user && role === 'user' && (
                                 <>
                                     <Link
                                         to="/dashboard/wishlist"
-                                        className="btn btn-ghost btn-circle text-white hover:bg-white/10 hidden sm:flex transition-all duration-300"
+                                        className="icon-tile sm hidden sm:grid"
+                                        style={{ background: 'var(--pink)' }}
+                                        aria-label="Wishlist"
                                     >
-                                        <Heart size={20} />
+                                        <Heart size={18} strokeWidth={2} />
                                     </Link>
                                     <Link
                                         to="/dashboard/my-orders"
-                                        className="btn btn-ghost btn-circle text-white hover:bg-white/10 hidden sm:flex relative transition-all duration-300"
+                                        className="icon-tile sm hidden sm:grid relative"
+                                        style={{ background: 'var(--blue)' }}
+                                        aria-label="My Orders"
                                     >
-                                        <ShoppingCart size={20} />
-                                        <span className="absolute -top-1 -right-1 bg-secondary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                                            0
-                                        </span>
+                                        <ShoppingCart size={18} strokeWidth={2} />
                                     </Link>
                                 </>
                             )}
@@ -181,38 +171,39 @@ const Navbar = () => {
                                 <div className="relative">
                                     <button
                                         onClick={() => setUserMenuOpen(!userMenuOpen)}
-                                        className="flex items-center gap-2 p-1 pr-3 rounded-full hover:bg-white/10 transition-all duration-300 border border-white/20"
+                                        className="clay-btn plain sm !py-1.5 !pl-1.5 !pr-3"
                                     >
                                         <img
-                                            className="w-8 h-8 rounded-full border border-white/50 object-cover"
+                                            className="w-7 h-7 rounded-full border-2 border-[var(--text)] object-cover"
                                             src={user?.photoURL || `https://ui-avatars.com/api/?name=${user?.displayName || 'User'}&background=random`}
                                             alt="Profile"
                                         />
-                                        <span className="text-white text-sm font-medium hidden md:block">
+                                        <span className="text-sm font-bold hidden md:block">
                                             {user?.displayName?.split(' ')[0] || 'User'}
                                         </span>
                                         <ChevronDown
                                             size={16}
-                                            className={`text-white transition-transform ${userMenuOpen ? 'rotate-180' : ''}`}
+                                            strokeWidth={2}
+                                            className={`transition-transform ${userMenuOpen ? 'rotate-180' : ''}`}
                                         />
                                     </button>
 
                                     {/* Profile Dropdown */}
                                     {userMenuOpen && (
-                                        <div className="absolute top-12 right-0 w-72 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden animate-in fade-in zoom-in duration-200">
+                                        <div className="clay-card is-static absolute top-14 right-0 w-72 overflow-hidden z-50">
                                             {/* User Info Header */}
-                                            <div className="p-4 bg-gradient-to-r from-primary to-primary-focus text-white">
+                                            <div className="p-4 border-b-2 border-[var(--text)]" style={{ background: 'var(--lavender)' }}>
                                                 <div className="flex items-center gap-3">
                                                     <img
-                                                        className="w-12 h-12 rounded-full border-2 border-white/50 object-cover"
+                                                        className="w-12 h-12 rounded-full border-2 border-[var(--text)] object-cover bg-white"
                                                         src={user?.photoURL || `https://ui-avatars.com/api/?name=${user?.displayName || 'User'}&background=random`}
                                                         alt="Profile"
                                                     />
-                                                    <div>
+                                                    <div className="min-w-0">
                                                         <p className="font-bold truncate">{user?.displayName || 'User'}</p>
-                                                        <p className="text-xs opacity-80 truncate">{user?.email}</p>
+                                                        <p className="text-xs text-[var(--muted)] truncate">{user?.email}</p>
                                                         {!isRoleLoading && (
-                                                            <span className="inline-block mt-1 px-2 py-0.5 bg-white/20 rounded-full text-xs font-medium capitalize">
+                                                            <span className="pill mt-1 capitalize text-xs">
                                                                 {role}
                                                             </span>
                                                         )}
@@ -221,32 +212,30 @@ const Navbar = () => {
                                             </div>
 
                                             {/* Menu Items */}
-                                            <div className="p-2">
+                                            <div className="p-2 bg-white space-y-1">
                                                 {getProfileLinks().map((link, index) => (
                                                     link.divider ? (
-                                                        <div key={index} className="divider my-2 opacity-30"></div>
+                                                        <hr key={index} className="my-2 border-[#e2e8f0]" />
                                                     ) : (
                                                         <Link
                                                             key={link.to}
                                                             to={link.to}
-                                                            className="flex items-center gap-3 p-3 rounded-xl hover:bg-primary/5 transition-all duration-300 group"
+                                                            className="clay-nav-item text-sm"
                                                         >
-                                                            <span className="text-neutral-400 group-hover:text-primary">
-                                                                {link.icon}
-                                                            </span>
-                                                            <span className="text-sm font-medium">{link.label}</span>
+                                                            <span>{link.icon}</span>
+                                                            <span>{link.label}</span>
                                                         </Link>
                                                     )
                                                 ))}
 
-                                                <div className="divider my-2 opacity-30"></div>
+                                                <hr className="my-2 border-[#e2e8f0]" />
 
                                                 <button
                                                     onClick={handleLogout}
-                                                    className="flex w-full items-center gap-3 p-3 rounded-xl hover:bg-red-50 text-red-600 transition-all duration-300 group"
+                                                    className="clay-btn pink sm w-full justify-start"
                                                 >
-                                                    <LogOut size={18} />
-                                                    <span className="text-sm font-bold">Sign Out</span>
+                                                    <LogOut size={16} strokeWidth={2} />
+                                                    <span>Sign Out</span>
                                                 </button>
                                             </div>
                                         </div>
@@ -256,13 +245,13 @@ const Navbar = () => {
                                 <div className="flex items-center gap-2">
                                     <Link
                                         to="/login"
-                                        className="btn btn-ghost text-white hover:bg-white/10 hidden sm:flex transition-all duration-300"
+                                        className="clay-btn plain sm hidden sm:inline-flex"
                                     >
-                                        Login
+                                        Log in
                                     </Link>
                                     <Link
                                         to="/register"
-                                        className="btn btn-secondary btn-sm px-6 rounded-full font-bold shadow-lg"
+                                        className="clay-btn sm"
                                     >
                                         Sign Up
                                     </Link>
@@ -272,65 +261,53 @@ const Navbar = () => {
                             {/* Mobile Menu Button */}
                             <button
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                                className="btn btn-ghost btn-circle text-white lg:hidden"
+                                className="clay-btn plain sm !p-0 w-10 h-10 lg:hidden"
+                                aria-label="Toggle menu"
                             >
-                                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                                {mobileMenuOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
                             </button>
                         </div>
                     </div>
 
                     {/* Mobile Menu */}
                     {mobileMenuOpen && (
-                        <div className="lg:hidden mt-4 pb-4 border-t border-white/20">
-                            <div className="flex flex-col space-y-2 mt-4">
+                        <div className="lg:hidden mt-4 pt-4 border-t-2 border-[var(--text)]">
+                            <div className="flex flex-col space-y-2">
                                 {currentLinks.map((link) => (
                                     <NavLink
                                         key={link.to}
                                         to={link.to}
                                         end={link.end}
                                         className={({ isActive }) =>
-                                            `block py-3 px-4 rounded-lg font-medium transition-colors ${isActive
-                                                ? 'text-white bg-white/20'
-                                                : 'text-white/80 hover:text-white hover:bg-white/10'
-                                            }`
+                                            `clay-nav-item ${isActive ? 'is-active' : ''}`
                                         }
                                     >
                                         {link.label}
                                     </NavLink>
                                 ))}
 
-                                {/* Mobile-only links (only for customers) */}
                                 {user && role === 'user' && (
                                     <>
-                                        <div className="divider opacity-30"></div>
-                                        <Link
-                                            to="/dashboard/wishlist"
-                                            className="block py-3 px-4 rounded-lg font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-                                        >
+                                        <hr className="my-1 border-[#e2e8f0]" />
+                                        <Link to="/dashboard/wishlist" className="clay-nav-item">
                                             Wishlist
                                         </Link>
-                                        <Link
-                                            to="/dashboard/my-orders"
-                                            className="block py-3 px-4 rounded-lg font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-                                        >
+                                        <Link to="/dashboard/my-orders" className="clay-nav-item">
                                             My Orders
                                         </Link>
                                     </>
                                 )}
 
                                 {!user && (
-                                    <Link
-                                        to="/login"
-                                        className="block py-3 px-4 rounded-lg font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-                                    >
-                                        Login
+                                    <Link to="/login" className="clay-btn plain sm mt-2">
+                                        Log in
                                     </Link>
                                 )}
                             </div>
                         </div>
                     )}
-                </Container>
-            </nav>
+                </nav>
+            </Container>
         </header>
     );
 };

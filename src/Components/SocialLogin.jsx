@@ -51,7 +51,7 @@ const SocialLogin = () => {
             <button 
                 onClick={handleGoogleLogin}
                 disabled={isGoogleLoading}
-                className="w-full bg-base-100 hover:bg-base-200 text-base-content border border-base-300 py-3 px-4 rounded-xl font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                className="clay-btn plain w-full"
             >
                 {isGoogleLoading ? (
                     <>

@@ -8,11 +8,11 @@ const ThemeToggle = ({ className = "", variant = "default" }) => {
     const getButtonStyles = () => {
         switch (variant) {
             case 'navbar':
-                return 'w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20';
+                return 'clay-btn plain sm !p-0 w-10 h-10';
             case 'dashboard':
-                return 'w-10 h-10 rounded-xl bg-base-200 hover:bg-base-300 transition-colors duration-200';
+                return 'clay-btn plain sm !p-0 w-10 h-10';
             default:
-                return 'w-10 h-10 rounded-xl bg-base-200 hover:bg-base-300 transition-colors duration-200';
+                return 'clay-btn plain sm !p-0 w-10 h-10';
         }
     };
 

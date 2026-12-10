@@ -5,13 +5,13 @@ import Footer from '../Components/Footer';
 
 const MainLayout = () => {
     return (
-        <>
+        <div className="min-h-screen flex flex-col bg-[var(--page)] text-[var(--text)]">
             <Navbar />
-            <div className="min-h-screen">
+            <main className="flex-1">
                 <Outlet />
-            </div>
+            </main>
             <Footer />
-        </>
+        </div>
     );
 };
 
