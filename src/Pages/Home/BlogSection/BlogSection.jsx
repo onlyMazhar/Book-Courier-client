@@ -51,7 +51,7 @@ const BlogSection = () => {
         <div>
             <div className="flex flex-col sm:flex-row justify-between sm:items-end mb-10 gap-4">
                 <div className="space-y-2">
-                    <span className="pill lavender">
+                    <span className="pill secondary">
                         <BookOpen size={14} strokeWidth={2} />
                         Reading Community
                     </span>
@@ -75,7 +75,7 @@ const BlogSection = () => {
                             <img 
                                 src={post.image} 
                                 alt={post.title}
-                                className="w-full h-44 object-cover border-b-2 border-[var(--text)]"
+                                className="w-full h-44 object-cover border-b-2 border-[var(--line)]"
                             />
                             <span className="pill plain absolute top-3 left-3 text-xs">
                                 {post.category}

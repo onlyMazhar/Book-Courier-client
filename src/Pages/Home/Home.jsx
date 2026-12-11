@@ -20,43 +20,43 @@ import ScrollIndicator from './ScrollIndicator/ScrollIndicator';
 const Home = () => {
     return (
         <div className="edu-home">
-            {/* Hero (cream) */}
-            <section className="section-cream py-12 md:py-16">
+            {/* Hero (page) */}
+            <section className="section-page py-12 md:py-16">
                 <Container>
                     <Banner />
                 </Container>
             </section>
 
-            {/* Latest Books Catalog Preview (white) */}
-            <section className="section-white py-16 border-y-2 border-[#e2e8f0]">
+            {/* Latest Books Catalog Preview (surface) */}
+            <section className="section-surface py-16 border-y-2 border-[var(--border-subtle)]">
                 <Container>
                     <LatestBooks />
                 </Container>
             </section>
 
-            {/* Benefits / Why Choose Us (cream) */}
-            <section className="section-cream py-16">
+            {/* Benefits / Why Choose Us (page) */}
+            <section className="section-page py-16">
                 <Container>
                     <WhyChooseUs />
                 </Container>
             </section>
 
-            {/* Book Categories (white) */}
-            <section className="section-white py-16 border-y-2 border-[#e2e8f0]">
+            {/* Book Categories (surface) */}
+            <section className="section-surface py-16 border-y-2 border-[var(--border-subtle)]">
                 <Container>
                     <BookCategories />
                 </Container>
             </section>
 
-            {/* How It Works (cream) */}
-            <section className="section-cream py-16">
+            {/* How It Works (page) */}
+            <section className="section-page py-16">
                 <Container>
                     <HowItWorks />
                 </Container>
             </section>
 
-            {/* Featured Services & Impact (white) */}
-            <section className="section-white py-16 border-y-2 border-[#e2e8f0]">
+            {/* Featured Services & Impact (surface) */}
+            <section className="section-surface py-16 border-y-2 border-[var(--border-subtle)]">
                 <Container>
                     <FeaturedServices />
                     <div className="mt-12">
@@ -65,29 +65,29 @@ const Home = () => {
                 </Container>
             </section>
 
-            {/* Book Highlights (cream) */}
-            <section className="section-cream py-16">
+            {/* Book Highlights (page) */}
+            <section className="section-page py-16">
                 <Container>
                     <BookHighlights />
                 </Container>
             </section>
 
-            {/* Coverage Map (white) */}
-            <section className="section-white py-16 border-y-2 border-[#e2e8f0]">
+            {/* Coverage Map (surface) */}
+            <section className="section-surface py-16 border-y-2 border-[var(--border-subtle)]">
                 <Container>
                     <CoverageMap />
                 </Container>
             </section>
 
-            {/* Testimonials (cream) */}
-            <section className="section-cream py-16">
+            {/* Testimonials (page) */}
+            <section className="section-page py-16">
                 <Container>
                     <Testimonials />
                 </Container>
             </section>
 
-            {/* Blog & FAQ (white) */}
-            <section className="section-white py-16 border-y-2 border-[#e2e8f0]">
+            {/* Blog & FAQ (surface) */}
+            <section className="section-surface py-16 border-y-2 border-[var(--border-subtle)]">
                 <Container>
                     <BlogSection />
                     <div className="mt-16">
@@ -96,8 +96,8 @@ const Home = () => {
                 </Container>
             </section>
 
-            {/* Newsletter & Request Book Form (cream) */}
-            <section className="section-cream py-16">
+            {/* Newsletter & Request Book Form (page) */}
+            <section className="section-page py-16">
                 <Container>
                     <Newsletter />
                     <div className="mt-16">
@@ -106,8 +106,8 @@ const Home = () => {
                 </Container>
             </section>
 
-            {/* Enrollment CTA (blue band) */}
-            <section className="section-blue py-16 border-t-[3px] border-[var(--text)]">
+            {/* Enrollment CTA (secondary band) */}
+            <section className="section-secondary py-16 border-t-[3px] border-[var(--line)]">
                 <Container>
                     <CallToAction />
                 </Container>

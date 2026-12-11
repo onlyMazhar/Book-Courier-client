@@ -87,29 +87,25 @@ const HelpPage = () => {
             title: 'Track Your Order',
             description: 'Check the status of your current orders',
             icon: <Truck size={24} />,
-            action: 'Track Now',
-            color: 'bg-blue-500'
+            action: 'Track Now'
         },
         {
             title: 'Return a Book',
             description: 'Schedule a pickup for book returns',
             icon: <RotateCcw size={24} />,
-            action: 'Schedule Return',
-            color: 'bg-green-500'
+            action: 'Schedule Return'
         },
         {
             title: 'Payment Issues',
             description: 'Get help with payment problems',
             icon: <CreditCard size={24} />,
-            action: 'Get Help',
-            color: 'bg-purple-500'
+            action: 'Get Help'
         },
         {
             title: 'Account Settings',
             description: 'Update your profile and preferences',
             icon: <Users size={24} />,
-            action: 'Manage Account',
-            color: 'bg-orange-500'
+            action: 'Manage Account'
         }
     ];
 
@@ -119,24 +115,21 @@ const HelpPage = () => {
             description: 'Chat with our support team',
             availability: 'Available 24/7',
             icon: <MessageCircle size={24} />,
-            action: 'Start Chat',
-            color: 'bg-primary'
+            action: 'Start Chat'
         },
         {
             method: 'Phone Support',
             description: 'Call us for immediate help',
             availability: '9 AM - 9 PM daily',
             icon: <Phone size={24} />,
-            action: 'Call Now',
-            color: 'bg-secondary'
+            action: 'Call Now'
         },
         {
             method: 'Email Support',
             description: 'Send us a detailed message',
             availability: 'Response within 24 hours',
             icon: <Mail size={24} />,
-            action: 'Send Email',
-            color: 'bg-accent'
+            action: 'Send Email'
         }
     ];
 
@@ -149,13 +142,13 @@ const HelpPage = () => {
 
     const popularArticles = helpArticles.filter(article => article.popular);
 
-    const tileColors = ['blue', 'mint', 'lavender', 'pink'];
+    const tileColors = ['secondary', 'primary', 'accent', 'secondary'];
 
     return (
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-4">
-                    <span className="pill lavender">Help Center</span>
+                    <span className="pill secondary">Help Center</span>
                     <h1 className="text-4xl md:text-5xl font-bold">How Can We Help You?</h1>
                     <p className="text-lg text-[var(--muted)]">
                         Find answers to common questions or reach out to our support team.
@@ -197,7 +190,7 @@ const HelpPage = () => {
                             <button
                                 key={category.id}
                                 onClick={() => setSelectedCategory(category.id)}
-                                className={`clay-btn sm ${selectedCategory === category.id ? 'mint' : 'plain'}`}
+                                className={`clay-btn sm ${selectedCategory === category.id ? 'tint-primary' : 'plain'}`}
                             >
                                 {category.icon}
                                 {category.name}
@@ -209,8 +202,8 @@ const HelpPage = () => {
                         {filteredArticles.map((article) => (
                             <div key={article.id} className="soft-card space-y-2.5">
                                 <div className="flex items-center gap-2">
-                                    <span className="pill lavender text-[11px] !py-0.5 !px-2.5 uppercase">{article.category}</span>
-                                    {article.popular && <span className="pill star text-[11px] !py-0.5 !px-2.5">Popular</span>}
+                                    <span className="pill secondary text-[11px] !py-0.5 !px-2.5 uppercase">{article.category}</span>
+                                    {article.popular && <span className="pill accent text-[11px] !py-0.5 !px-2.5">Popular</span>}
                                 </div>
                                 <h3 className="text-lg font-bold">{article.title}</h3>
                                 <p className="text-[var(--muted)] text-sm">{article.description}</p>

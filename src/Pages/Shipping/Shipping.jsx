@@ -9,24 +9,21 @@ const ShippingPage = () => {
             areas: ["Dhanmondi", "Gulshan", "Banani", "Uttara", "Mohammadpur", "Farmgate", "Shahbagh", "New Market"],
             deliveryTime: "12-18 hours",
             standardFee: "Free",
-            expressFee: "৳50",
-            color: "bg-green-500"
+            expressFee: "৳50"
         },
         {
             zone: "Zone B - Extended Areas", 
             areas: ["Mirpur", "Bashundhara", "Badda", "Rampura", "Tejgaon", "Wari", "Motijheel", "Elephant Road"],
             deliveryTime: "18-24 hours",
             standardFee: "৳30",
-            expressFee: "৳70",
-            color: "bg-blue-500"
+            expressFee: "৳70"
         },
         {
             zone: "Zone C - Outer Areas",
             areas: ["Savar", "Keraniganj", "Narayanganj", "Gazipur", "Tongi", "Demra", "Matuail", "Postogola"],
             deliveryTime: "24-48 hours", 
             standardFee: "৳50",
-            expressFee: "৳100",
-            color: "bg-orange-500"
+            expressFee: "৳100"
         }
     ];
 
@@ -40,8 +37,7 @@ const ShippingPage = () => {
                 "SMS and email notifications",
                 "Real-time tracking",
                 "Contactless delivery available"
-            ],
-            color: "bg-blue-500"
+            ]
         },
         {
             name: "Express Delivery",
@@ -52,8 +48,7 @@ const ShippingPage = () => {
                 "Priority handling",
                 "Dedicated express riders",
                 "Same-day delivery in Zone A"
-            ],
-            color: "bg-red-500"
+            ]
         },
         {
             name: "Scheduled Delivery",
@@ -64,8 +59,7 @@ const ShippingPage = () => {
                 "Afternoon (1 PM - 6 PM)", 
                 "Evening (6 PM - 9 PM)",
                 "Weekend delivery available"
-            ],
-            color: "bg-purple-500"
+            ]
         }
     ];
 
@@ -119,14 +113,14 @@ const ShippingPage = () => {
         }
     ];
 
-    const tileColors = ['blue', 'pink', 'lavender', 'mint'];
-    const zoneBgs = ['var(--mint)', 'var(--blue)', 'var(--pink)'];
+    const tileColors = ['secondary', 'accent', 'primary', 'secondary'];
+    const zoneBgs = ['var(--tint-primary)', 'var(--tint-secondary)', 'var(--tint-accent)'];
 
     return (
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
-                    <span className="pill blue">Courier Info</span>
+                    <span className="pill secondary">Courier Info</span>
                     <h1 className="text-4xl md:text-5xl font-bold">Shipping & Delivery</h1>
                     <p className="text-lg text-[var(--muted)]">
                         Fast, reliable book delivery across Dhaka city. Learn about our zones and timing.
@@ -161,7 +155,7 @@ const ShippingPage = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         {deliveryZones.map((zone, index) => (
                             <div key={index} className="clay-card is-static overflow-hidden">
-                                <div className="p-5 border-b-2 border-[var(--text)]" style={{ background: zoneBgs[index % zoneBgs.length] }}>
+                                <div className="p-5 border-b-2 border-[var(--line)]" style={{ background: zoneBgs[index % zoneBgs.length] }}>
                                     <h3 className="text-lg font-bold mb-1">{zone.zone}</h3>
                                     <div className="flex items-center gap-1.5 text-xs font-bold">
                                         <Clock size={14} strokeWidth={2} />

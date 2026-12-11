@@ -58,6 +58,11 @@ const ManageBooks = () => {
             text: 'This will also delete all orders for this book!',
             icon: 'warning',
             showCancelButton: true,
+            buttonsStyling: false,
+            customClass: {
+                confirmButton: 'clay-btn tint-accent sm mr-2',
+                cancelButton: 'clay-btn plain sm',
+            },
             confirmButtonText: 'Yes, delete it!',
             cancelButtonText: 'Cancel',
         });
@@ -97,7 +102,7 @@ const ManageBooks = () => {
                                 <tr key={book._id}>
                                     <td>
                                         <div className="flex items-center gap-3">
-                                            <img src={book.image} alt={book.name} className="w-12 h-16 object-cover rounded-xl border-2 border-[var(--text)] shrink-0" />
+                                            <img src={book.image} alt={book.name} className="w-12 h-16 object-cover rounded-xl border-2 border-[var(--line)] shrink-0" />
                                             <div>
                                                 <p className="font-bold text-sm">{book.name}</p>
                                                 <small className="text-[var(--muted)]">By {book.author}</small>
@@ -110,7 +115,7 @@ const ManageBooks = () => {
                                     </td>
                                     <td>
                                         <button
-                                            className={`pill text-xs cursor-pointer ${book.status === 'published' ? '' : 'lavender'}`}
+                                            className={`pill text-xs cursor-pointer ${book.status === 'published' ? '' : 'secondary'}`}
                                             onClick={() => handleToggleStatus(book)}
                                         >
                                             {book.status}
@@ -118,7 +123,7 @@ const ManageBooks = () => {
                                     </td>
                                     <td>
                                         <button
-                                            className="clay-btn pink sm"
+                                            className="clay-btn tint-accent sm"
                                             onClick={() => handleDelete(book)}
                                         >
                                             Delete

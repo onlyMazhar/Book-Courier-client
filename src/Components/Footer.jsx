@@ -26,25 +26,25 @@ const Footer = () => {
             icon: <Facebook size={18} strokeWidth={2} />, 
             href: "https://facebook.com/bookcourier", 
             label: "Facebook",
-            bg: "var(--blue)"
+            bg: "var(--tint-secondary)"
         },
         { 
             icon: <Twitter size={18} strokeWidth={2} />, 
             href: "https://twitter.com/bookcourier", 
             label: "Twitter",
-            bg: "var(--mint)"
+            bg: "var(--tint-primary)"
         },
         { 
             icon: <Instagram size={18} strokeWidth={2} />, 
             href: "https://instagram.com/bookcourier", 
             label: "Instagram",
-            bg: "var(--pink)"
+            bg: "var(--tint-accent)"
         },
         { 
             icon: <Linkedin size={18} strokeWidth={2} />, 
             href: "https://linkedin.com/company/bookcourier", 
             label: "LinkedIn",
-            bg: "var(--lavender)"
+            bg: "var(--tint-secondary)"
         }
     ];
 
@@ -79,7 +79,7 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="bg-white text-[var(--text)] border-t-[3px] border-[var(--text)]">
+        <footer className="bg-[var(--bg)] text-[var(--text)] border-t-[3px] border-[var(--line)]">
             {/* Main Footer Content */}
             <div className="py-14">
                 <Container>
@@ -205,7 +205,7 @@ const Footer = () => {
             </div>
 
             {/* Bottom Bar */}
-            <div className="py-5 border-t-2 border-[#e2e8f0] bg-[var(--page)]">
+            <div className="py-5 border-t-2 border-[var(--border-subtle)] bg-[var(--page)]">
                 <Container>
                     <div className="flex flex-col md:flex-row justify-between items-center gap-3 text-sm text-[var(--muted)] font-semibold">
                         <div>

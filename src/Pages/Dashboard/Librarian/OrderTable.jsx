@@ -54,8 +54,11 @@ const OrderTable = ({ order, refetchOrders }) => {
             text: "Are you sure you want to cancel this order?",
             icon: "warning",
             showCancelButton: true,
-            confirmButtonColor: "#d33",
-            cancelButtonColor: "#3085d6",
+            buttonsStyling: false,
+            customClass: {
+                confirmButton: "clay-btn tint-accent sm mr-2",
+                cancelButton: "clay-btn plain sm"
+            },
             confirmButtonText: "Yes, cancel it!"
         });
 
@@ -122,14 +125,14 @@ const OrderTable = ({ order, refetchOrders }) => {
                         ))}
                     </select>
                 ) : (
-                    <span className="pill pink text-xs">Cancelled</span>
+                    <span className="pill accent text-xs">Cancelled</span>
                 )}
             </td>
 
             <td>
                 <button
                     onClick={handleCancel}
-                    className="clay-btn pink sm"
+                    className="clay-btn tint-accent sm"
                     disabled={orderStatus === "cancelled" || loading}
                 >
                     Cancel

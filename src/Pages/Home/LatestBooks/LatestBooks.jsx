@@ -20,7 +20,7 @@ const LatestBooks = () => {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div className="space-y-2">
-                    <span className="pill lavender">
+                    <span className="pill secondary">
                         <Sparkles size={14} strokeWidth={2} />
                         Just Arrived
                     </span>
@@ -53,7 +53,7 @@ const LatestBooks = () => {
             {/* No Books Available */}
             {!isLoading && books.length === 0 && (
                 <div className="clay-card is-static text-center py-14 px-6 max-w-lg mx-auto space-y-4">
-                    <div className="icon-tile lavender mx-auto">
+                    <div className="icon-tile secondary mx-auto">
                         <Sparkles size={24} strokeWidth={2} />
                     </div>
                     <h3 className="text-xl font-bold">No New Books Yet</h3>

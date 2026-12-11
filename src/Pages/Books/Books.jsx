@@ -61,7 +61,7 @@ const Books = () => {
             <div className="py-10 sm:py-14">
                 {/* Page Header */}
                 <div className="text-center mb-10 space-y-3">
-                    <span className="pill mint">Library Catalog</span>
+                    <span className="pill primary">Library Catalog</span>
                     <h1 className="text-3xl sm:text-5xl font-bold">
                         Browse Our Collection
                     </h1>
@@ -120,7 +120,7 @@ const Books = () => {
 
                     {/* Results Count */}
                     {!isLoading && (
-                        <div className="mt-4 pt-3 border-t border-[#e2e8f0]">
+                        <div className="mt-4 pt-3 border-t border-[var(--border-subtle)]">
                             <p className="text-sm text-[var(--muted)] font-semibold">
                                 {searchQuery || categoryFilter !== 'all' ? (
                                     <>
@@ -151,7 +151,7 @@ const Books = () => {
                 {/* No Results */}
                 {!isLoading && filteredAndSortedBooks.length === 0 && (
                     <div className="clay-card is-static text-center py-14 px-6 max-w-md mx-auto space-y-4">
-                        <div className="icon-tile lavender mx-auto">
+                        <div className="icon-tile secondary mx-auto">
                             <Search size={24} strokeWidth={2} />
                         </div>
                         <h3 className="text-2xl font-bold">No books found</h3>

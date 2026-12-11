@@ -203,13 +203,13 @@ const PrivacyPolicyPage = () => {
         address: "House 123, Road 456, Sector 7, Uttara, Dhaka 1230, Bangladesh"
     };
 
-    const tileColors = ['blue', 'mint', 'pink', 'lavender', 'star', 'blue'];
+    const tileColors = ['secondary', 'primary', 'accent', 'secondary', 'primary', 'accent'];
 
     return (
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
-                    <span className="pill lavender">Legal</span>
+                    <span className="pill secondary">Legal</span>
                     <h1 className="text-4xl md:text-5xl font-bold">Privacy Policy</h1>
                     <p className="text-lg text-[var(--muted)]">
                         How we collect, use, and protect your personal information.
@@ -240,7 +240,7 @@ const PrivacyPolicyPage = () => {
                                         <ul className="space-y-2">
                                             {subsection.details.map((detail, detailIdx) => (
                                                 <li key={detailIdx} className="flex items-start gap-2.5 text-sm text-[var(--muted)]">
-                                                    <span className="w-2 h-2 rounded-full bg-[var(--primary)] border border-[var(--text)] mt-1.5 shrink-0" />
+                                                    <span className="w-2 h-2 rounded-full bg-[var(--primary)] border border-[var(--line)] mt-1.5 shrink-0" />
                                                     <span>{detail}</span>
                                                 </li>
                                             ))}

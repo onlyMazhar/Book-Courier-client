@@ -104,7 +104,7 @@ const Register = () => {
         <div className="w-full space-y-6">
             {/* Header */}
             <div className="text-center space-y-2">
-                <div className="icon-tile pink mx-auto">
+                <div className="icon-tile accent mx-auto">
                     <UserPlus size={24} strokeWidth={2} />
                 </div>
                 <h1 className="text-3xl font-bold">Create Account</h1>
@@ -132,7 +132,7 @@ const Register = () => {
                         />
                     </div>
                     {errors.name && (
-                        <div className="flex items-center gap-1.5 text-red-600 text-xs font-bold">
+                        <div className="flex items-center gap-1.5 field-error">
                             <AlertCircle size={14} />
                             {errors.name.message}
                         </div>
@@ -147,10 +147,10 @@ const Register = () => {
                             <img 
                                 src={imagePreview} 
                                 alt="Preview" 
-                                className="w-14 h-14 rounded-2xl object-cover border-2 border-[var(--text)]"
+                                className="w-14 h-14 rounded-2xl object-cover border-2 border-[var(--line)]"
                             />
                         ) : (
-                            <div className="icon-tile lavender">
+                            <div className="icon-tile secondary">
                                 <User size={20} strokeWidth={2} />
                             </div>
                         )}
@@ -189,7 +189,7 @@ const Register = () => {
                         />
                     </div>
                     {errors.email && (
-                        <div className="flex items-center gap-1.5 text-red-600 text-xs font-bold">
+                        <div className="flex items-center gap-1.5 field-error">
                             <AlertCircle size={14} />
                             {errors.email.message}
                         </div>
@@ -223,7 +223,7 @@ const Register = () => {
                         </button>
                     </div>
                     {errors.password && (
-                        <div className="flex items-center gap-1.5 text-red-600 text-xs font-bold">
+                        <div className="flex items-center gap-1.5 field-error">
                             <AlertCircle size={14} />
                             {errors.password.message}
                         </div>
@@ -254,7 +254,7 @@ const Register = () => {
                         </button>
                     </div>
                     {errors.confirmPassword && (
-                        <div className="flex items-center gap-1.5 text-red-600 text-xs font-bold">
+                        <div className="flex items-center gap-1.5 field-error">
                             <AlertCircle size={14} />
                             {errors.confirmPassword.message}
                         </div>
@@ -266,7 +266,7 @@ const Register = () => {
                         <input
                             {...register("terms", { required: "You must accept the terms and conditions" })}
                             type="checkbox"
-                            className="mt-1 w-4 h-4 accent-[#22c55e]"
+                            className="mt-1 w-4 h-4 accent-[var(--primary)]"
                             disabled={isLoading}
                         />
                         <span>
@@ -281,7 +281,7 @@ const Register = () => {
                         </span>
                     </label>
                     {errors.terms && (
-                        <div className="flex items-center gap-1.5 text-red-600 text-xs font-bold">
+                        <div className="flex items-center gap-1.5 field-error">
                             <AlertCircle size={14} />
                             {errors.terms.message}
                         </div>
@@ -309,10 +309,10 @@ const Register = () => {
 
             <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t-2 border-[#e2e8f0]" />
+                    <div className="w-full border-t-2 border-[var(--border-subtle)]" />
                 </div>
                 <div className="relative flex justify-center text-xs font-bold">
-                    <span className="px-3 bg-white text-[var(--muted)]">Or continue with</span>
+                    <span className="px-3 bg-[var(--bg)] text-[var(--muted)]">Or continue with</span>
                 </div>
             </div>
 

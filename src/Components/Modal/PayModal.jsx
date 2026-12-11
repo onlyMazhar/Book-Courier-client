@@ -40,7 +40,7 @@ const PayModal = ({ order, onClose }) => {
                     <img
                         src={bookImg}
                         alt={bookName}
-                        className="mx-auto w-full h-64 object-cover rounded-2xl border-2 border-[var(--text)]"
+                        className="mx-auto w-full h-64 object-cover rounded-2xl border-2 border-[var(--line)]"
                     />
                 </div>
                 <div className="space-y-1 text-sm">

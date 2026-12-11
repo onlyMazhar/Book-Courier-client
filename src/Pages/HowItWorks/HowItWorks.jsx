@@ -77,13 +77,13 @@ const HowItWorksPage = () => {
         }
     ];
 
-    const tileColors = ['pink', 'blue', 'lavender', 'mint'];
+    const tileColors = ['accent', 'secondary', 'primary', 'accent'];
 
     return (
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
-                    <span className="pill blue">Step by Step</span>
+                    <span className="pill secondary">Step by Step</span>
                     <h1 className="text-4xl md:text-5xl font-bold">How Book Courier Works</h1>
                     <p className="text-lg text-[var(--muted)]">
                         Getting your favorite books delivered has never been easier. Follow these four steps.
@@ -103,7 +103,7 @@ const HowItWorksPage = () => {
                                 <ul className="space-y-1.5 pt-1">
                                     {step.details.map((detail, idx) => (
                                         <li key={idx} className="flex items-center gap-2 text-xs font-bold">
-                                            <span className="w-2 h-2 rounded-full bg-[var(--primary)] border border-[var(--text)]" />
+                                            <span className="w-2 h-2 rounded-full bg-[var(--primary)] border border-[var(--line)]" />
                                             <span>{detail}</span>
                                         </li>
                                     ))}

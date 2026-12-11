@@ -38,12 +38,12 @@ const Newsletter = () => {
         }
     ];
 
-    const tileColors = ['mint', 'pink', 'blue'];
+    const tileColors = ['primary', 'accent', 'secondary'];
 
     return (
         <div className="max-w-4xl mx-auto">
             <div className="text-center mb-10 space-y-3">
-                <span className="pill mint">
+                <span className="pill primary">
                     <Mail size={14} strokeWidth={2} />
                     Stay Connected
                 </span>
@@ -67,7 +67,7 @@ const Newsletter = () => {
                 ))}
             </div>
 
-            <div className="clay-card is-static p-6 sm:p-10" style={{ background: 'var(--lavender)' }}>
+            <div className="clay-card is-static p-6 sm:p-10" style={{ background: 'var(--tint-secondary)' }}>
                 {!isSubscribed ? (
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -80,7 +80,7 @@ const Newsletter = () => {
                                     className="clay-input"
                                 />
                                 {errors.name && (
-                                    <p className="text-red-700 text-xs font-bold mt-1">{errors.name.message}</p>
+                                    <p className="field-error mt-1">{errors.name.message}</p>
                                 )}
                             </div>
                             <div>
@@ -98,7 +98,7 @@ const Newsletter = () => {
                                     className="clay-input"
                                 />
                                 {errors.email && (
-                                    <p className="text-red-700 text-xs font-bold mt-1">{errors.email.message}</p>
+                                    <p className="field-error mt-1">{errors.email.message}</p>
                                 )}
                             </div>
                         </div>
@@ -107,12 +107,12 @@ const Newsletter = () => {
                             <p className="text-sm font-bold mb-2.5">What interests you most?</p>
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                                 {["Fiction", "Non-Fiction", "Academic", "Children's Books"].map((category) => (
-                                    <label key={category} className="flex items-center gap-2 bg-white border-2 border-[var(--text)] rounded-xl px-3 py-2 cursor-pointer text-sm font-bold">
+                                    <label key={category} className="flex items-center gap-2 bg-[var(--bg)] border-2 border-[var(--line)] rounded-xl px-3 py-2 cursor-pointer text-sm font-bold">
                                         <input
                                             {...register("interests")}
                                             type="checkbox"
                                             value={category}
-                                            className="w-4 h-4 accent-[#22c55e]"
+                                            className="w-4 h-4 accent-[var(--primary)]"
                                         />
                                         <span>{category}</span>
                                     </label>
@@ -128,7 +128,7 @@ const Newsletter = () => {
                     </form>
                 ) : (
                     <div className="text-center py-6 space-y-3">
-                        <div className="icon-tile mint mx-auto">
+                        <div className="icon-tile primary mx-auto">
                             <Check size={24} strokeWidth={2} />
                         </div>
                         <h3 className="text-2xl font-bold">Welcome to Our Community!</h3>

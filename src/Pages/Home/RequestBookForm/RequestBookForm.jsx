@@ -17,12 +17,12 @@ const RequestBookForm = () => {
     return (
         <div className="clay-card is-static overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             {/* LEFT SIDE: Information */}
-            <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center space-y-5 border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-[var(--text)]" style={{ background: 'var(--pink)' }}>
+            <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center space-y-5 border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-[var(--line)]" style={{ background: 'var(--tint-accent)' }}>
                 <div className="icon-tile plain">
                     <BookOpen size={24} strokeWidth={2} />
                 </div>
                 <h2 className="text-3xl font-bold leading-tight">Can't find your favorite book?</h2>
-                <p className="text-[var(--text)]/80 text-sm leading-relaxed">
+                <p className="text-[var(--muted)] text-sm leading-relaxed">
                     Tell us the title and author. Our team will search through our network of libraries and try to bring it to your doorstep.
                 </p>
                 
@@ -43,7 +43,7 @@ const RequestBookForm = () => {
             </div>
 
             {/* RIGHT SIDE: Form */}
-            <div className="lg:col-span-7 p-8 sm:p-10 bg-white">
+            <div className="lg:col-span-7 p-8 sm:p-10 bg-[var(--bg)]">
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                     <h3 className="text-2xl font-bold mb-2">Book Request Form</h3>
                     

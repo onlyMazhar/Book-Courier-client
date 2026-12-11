@@ -67,14 +67,6 @@ const SocialLogin = () => {
             </button>
             
             {/* Future: Add Facebook login */}
-            {/* <button 
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-xl font-medium transition-colors flex items-center justify-center gap-3"
-                disabled
-            >
-                <FaFacebook size={20} />
-                Continue with Facebook
-                <span className="text-xs opacity-75">(Coming Soon)</span>
-            </button> */}
         </div>
     );
 };

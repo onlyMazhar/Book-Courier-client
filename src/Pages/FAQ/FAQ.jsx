@@ -141,7 +141,7 @@ const FAQPage = () => {
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-4">
-                    <span className="pill pink">Help & Answers</span>
+                    <span className="pill accent">Help & Answers</span>
                     <h1 className="text-4xl md:text-5xl font-bold">Frequently Asked Questions</h1>
                     <p className="text-lg text-[var(--muted)]">
                         Find quick answers to common questions about Book Courier.
@@ -165,7 +165,7 @@ const FAQPage = () => {
                             <button
                                 key={category.id}
                                 onClick={() => setSelectedCategory(category.id)}
-                                className={`clay-btn sm ${selectedCategory === category.id ? 'mint' : 'plain'}`}
+                                className={`clay-btn sm ${selectedCategory === category.id ? 'tint-primary' : 'plain'}`}
                             >
                                 {category.icon}
                                 {category.name}
@@ -182,8 +182,8 @@ const FAQPage = () => {
                                 >
                                     <div>
                                         <div className="flex items-center gap-2 mb-1.5">
-                                            <span className="pill lavender text-[11px] !py-0.5 !px-2.5 uppercase">{faq.category}</span>
-                                            {faq.popular && <span className="pill star text-[11px] !py-0.5 !px-2.5">Popular</span>}
+                                            <span className="pill secondary text-[11px] !py-0.5 !px-2.5 uppercase">{faq.category}</span>
+                                            {faq.popular && <span className="pill accent text-[11px] !py-0.5 !px-2.5">Popular</span>}
                                         </div>
                                         <h3 className="text-base sm:text-lg font-bold">{faq.question}</h3>
                                     </div>
@@ -194,7 +194,7 @@ const FAQPage = () => {
                                     />
                                 </button>
                                 {openIndex === index && (
-                                    <div className="px-5 pb-5 border-t-2 border-[#e2e8f0] pt-4">
+                                    <div className="px-5 pb-5 border-t-2 border-[var(--border-subtle)] pt-4">
                                         <p className="text-[var(--muted)] text-sm leading-relaxed">{faq.answer}</p>
                                     </div>
                                 )}

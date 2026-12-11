@@ -9,7 +9,7 @@ const RefundPolicyPage = () => {
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
-                    <span className="pill mint">Legal</span>
+                    <span className="pill primary">Legal</span>
                     <h1 className="text-4xl md:text-5xl font-bold">Refund Policy</h1>
                     <p className="text-lg text-[var(--muted)]">
                         Understand our refund policy for book rentals, delivery fees, and services.
@@ -20,17 +20,17 @@ const RefundPolicyPage = () => {
                 <div className="max-w-4xl mx-auto space-y-8 py-6">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                         <div className="soft-card text-center space-y-2">
-                            <span className="icon-tile sm blue mx-auto"><Clock size={18} strokeWidth={2} /></span>
+                            <span className="icon-tile sm secondary mx-auto"><Clock size={18} strokeWidth={2} /></span>
                             <h3 className="font-bold">Refund Timeline</h3>
                             <p className="text-xs text-[var(--muted)]">Processed within 3–5 business days</p>
                         </div>
                         <div className="soft-card text-center space-y-2">
-                            <span className="icon-tile sm mint mx-auto"><CheckCircle size={18} strokeWidth={2} /></span>
+                            <span className="icon-tile sm primary mx-auto"><CheckCircle size={18} strokeWidth={2} /></span>
                             <h3 className="font-bold">Eligible Scenarios</h3>
                             <p className="text-xs text-[var(--muted)]">Clear guidelines for full & partial refunds</p>
                         </div>
                         <div className="soft-card text-center space-y-2">
-                            <span className="icon-tile sm pink mx-auto"><AlertCircle size={18} strokeWidth={2} /></span>
+                            <span className="icon-tile sm accent mx-auto"><AlertCircle size={18} strokeWidth={2} /></span>
                             <h3 className="font-bold">Refund Process</h3>
                             <p className="text-xs text-[var(--muted)]">Request easily via support or billing email</p>
                         </div>

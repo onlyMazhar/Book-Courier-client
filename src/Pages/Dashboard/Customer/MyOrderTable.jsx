@@ -16,14 +16,14 @@ const MyOrderTable = ({ order, setSelectedOrder }) => {
 
     const statusPillClass =
         status === 'delivered' ? '' :
-        status === 'cancelled' ? 'pink' :
-        'lavender';
+        status === 'cancelled' ? 'accent' :
+        'secondary';
 
     return (
         <tr>
             <td>
                 <div className="flex items-center gap-3">
-                    <img src={bookImg} alt={bookName} className="w-11 h-14 object-cover rounded-xl border-2 border-[var(--text)] shrink-0" />
+                    <img src={bookImg} alt={bookName} className="w-11 h-14 object-cover rounded-xl border-2 border-[var(--line)] shrink-0" />
                     <div>
                         <div className="font-bold text-sm">{bookName}</div>
                         <small className="text-[var(--muted)]">By {writtenBy}</small>
@@ -34,7 +34,7 @@ const MyOrderTable = ({ order, setSelectedOrder }) => {
             <td className="text-sm font-semibold">{new Date(createdAt).toLocaleDateString()}</td>
             <td className="font-title font-bold">৳{price}</td>
             <td>
-                <span className={`pill text-xs ${order.paymentStatus === 'paid' ? '' : 'lavender'}`}>
+                <span className={`pill text-xs ${order.paymentStatus === 'paid' ? '' : 'secondary'}`}>
                     {order.paymentStatus || 'unpaid'}
                 </span>
             </td>
@@ -55,7 +55,7 @@ const MyOrderTable = ({ order, setSelectedOrder }) => {
                         </button>
 
                         <button
-                            className="clay-btn pink sm"
+                            className="clay-btn tint-accent sm"
                             onClick={() => handleCancel(order._id)}
                         >
                             Cancel

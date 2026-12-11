@@ -85,7 +85,7 @@ const PricingPage = () => {
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
-                    <span className="pill star">Plans & Rates</span>
+                    <span className="pill accent">Plans & Rates</span>
                     <h1 className="text-4xl md:text-5xl font-bold">Simple, Transparent Pricing</h1>
                     <p className="text-lg text-[var(--muted)]">
                         Choose the plan that works best for you. No hidden fees, cancel anytime.
@@ -94,9 +94,9 @@ const PricingPage = () => {
 
                 <div className="py-10 grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
                     {pricingPlans.map((plan, index) => (
-                        <div key={index} className="clay-card is-static p-7 flex flex-col relative" style={plan.popular ? { background: 'var(--lavender)' } : undefined}>
+                        <div key={index} className="clay-card is-static p-7 flex flex-col relative" style={plan.popular ? { background: 'var(--tint-secondary)' } : undefined}>
                             {plan.popular && (
-                                <span className="pill star self-center mb-3">
+                                <span className="pill accent self-center mb-3">
                                     <Crown size={14} strokeWidth={2} />
                                     Most Popular
                                 </span>
@@ -176,7 +176,7 @@ const PricingPage = () => {
                         {rentalPricing.map((category, index) => (
                             <div key={index} className="soft-card space-y-3">
                                 <div className="flex items-center gap-3">
-                                    <span className="icon-tile sm blue"><BookOpen size={18} strokeWidth={2} /></span>
+                                    <span className="icon-tile sm secondary"><BookOpen size={18} strokeWidth={2} /></span>
                                     <h3 className="font-bold">{category.category}</h3>
                                 </div>
                                 <div className="flex justify-between text-sm">

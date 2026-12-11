@@ -8,57 +8,51 @@ const FeaturedServices = () => {
             icon: <Truck size={40} />,
             title: "Express Delivery",
             description: "Same-day delivery across Dhaka city with real-time tracking",
-            features: ["24-hour delivery", "Real-time tracking", "SMS notifications"],
-            color: "from-blue-500 to-blue-600"
+            features: ["24-hour delivery", "Real-time tracking", "SMS notifications"]
         },
         {
             id: 2,
             icon: <CreditCard size={40} />,
             title: "Secure Payments",
             description: "Multiple payment options with bank-level security",
-            features: ["Stripe integration", "Mobile banking", "Cash on delivery"],
-            color: "from-green-500 to-green-600"
+            features: ["Stripe integration", "Mobile banking", "Cash on delivery"]
         },
         {
             id: 3,
             icon: <RotateCcw size={40} />,
             title: "Easy Returns",
             description: "Hassle-free return policy within 7 days",
-            features: ["7-day return", "Free pickup", "Instant refund"],
-            color: "from-purple-500 to-purple-600"
+            features: ["7-day return", "Free pickup", "Instant refund"]
         },
         {
             id: 4,
             icon: <Shield size={40} />,
             title: "Quality Assurance",
             description: "Every book is verified for condition and authenticity",
-            features: ["Quality checked", "Authentic books", "Condition guarantee"],
-            color: "from-orange-500 to-orange-600"
+            features: ["Quality checked", "Authentic books", "Condition guarantee"]
         },
         {
             id: 5,
             icon: <Clock size={40} />,
             title: "24/7 Support",
             description: "Round-the-clock customer service for all your needs",
-            features: ["Live chat", "Phone support", "Email assistance"],
-            color: "from-red-500 to-red-600"
+            features: ["Live chat", "Phone support", "Email assistance"]
         },
         {
             id: 6,
             icon: <Users size={40} />,
             title: "Community Network",
             description: "Connect with local librarians and book enthusiasts",
-            features: ["Local librarians", "Book clubs", "Reading groups"],
-            color: "from-cyan-500 to-cyan-600"
+            features: ["Local librarians", "Book clubs", "Reading groups"]
         }
     ];
 
-    const tileColors = ['blue', 'mint', 'lavender', 'pink', 'star', 'blue'];
+    const tileColors = ['secondary', 'primary', 'accent', 'secondary', 'primary', 'accent'];
 
     return (
         <div>
             <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <span className="pill mint">
+                <span className="pill primary">
                     <Shield size={14} strokeWidth={2} />
                     Services
                 </span>
@@ -83,7 +77,7 @@ const FeaturedServices = () => {
                         <ul className="space-y-1.5 mt-auto pt-2">
                             {service.features.map((feature, index) => (
                                 <li key={index} className="flex items-center gap-2 text-xs font-bold">
-                                    <span className="w-2 h-2 rounded-full bg-[var(--primary)] border border-[var(--text)]" />
+                                    <span className="w-2 h-2 rounded-full bg-[var(--primary)] border border-[var(--line)]" />
                                     <span>{feature}</span>
                                 </li>
                             ))}

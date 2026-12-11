@@ -57,7 +57,7 @@ const Banner = () => {
                 <div className="clay-card is-static p-6 sm:p-8 space-y-5 relative">
                     <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
-                            <span className="icon-tile mint">
+                            <span className="icon-tile primary">
                                 <Truck size={22} strokeWidth={2} />
                             </span>
                             <div>
@@ -65,7 +65,7 @@ const Banner = () => {
                                 <p className="text-xs text-[var(--muted)] font-semibold">Sample delivery preview</p>
                             </div>
                         </div>
-                        <span className="pill blue text-xs">In Transit</span>
+                        <span className="pill secondary text-xs">In Transit</span>
                     </div>
 
                     <div className="space-y-4">
@@ -84,22 +84,22 @@ const Banner = () => {
 
                     <div className="flex items-center justify-between pt-2 text-sm font-bold">
                         <span className="inline-flex items-center gap-2">
-                            <span className="icon-tile sm" style={{ background: 'var(--pink)' }}>
+                            <span className="icon-tile sm accent">
                                 <BookOpen size={16} strokeWidth={2} />
                             </span>
                             Same-day Dhaka courier
                         </span>
-                        <span className="icon-tile sm" style={{ background: 'var(--lavender)' }}>
+                        <span className="icon-tile sm secondary">
                             <Clock size={16} strokeWidth={2} />
                         </span>
                     </div>
                 </div>
 
                 {/* Small floating icon tiles */}
-                <div className="hidden sm:grid icon-tile star absolute -top-4 -right-3" aria-hidden="true">
+                <div className="hidden sm:grid icon-tile accent absolute -top-4 -right-3" aria-hidden="true">
                     <CheckCircle2 size={22} strokeWidth={2} />
                 </div>
-                <div className="hidden sm:grid icon-tile blue absolute -bottom-4 -left-3" aria-hidden="true">
+                <div className="hidden sm:grid icon-tile secondary absolute -bottom-4 -left-3" aria-hidden="true">
                     <BookOpen size={22} strokeWidth={2} />
                 </div>
             </div>

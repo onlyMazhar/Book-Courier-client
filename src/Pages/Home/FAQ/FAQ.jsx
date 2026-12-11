@@ -46,7 +46,7 @@ const FAQ = () => {
     return (
         <div>
             <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-                <span className="pill pink">
+                <span className="pill accent">
                     <HelpCircle size={14} strokeWidth={2} />
                     Got Questions?
                 </span>
@@ -76,7 +76,7 @@ const FAQ = () => {
                         </button>
 
                         {openIndex === index && (
-                            <div className="px-5 pb-5 border-t-2 border-[#e2e8f0] pt-4">
+                            <div className="px-5 pb-5 border-t-2 border-[var(--border-subtle)] pt-4">
                                 <p className="text-[var(--muted)] text-sm leading-relaxed">
                                     {faq.answer}
                                 </p>

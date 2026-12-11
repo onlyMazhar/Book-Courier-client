@@ -77,11 +77,11 @@ const AdminStatistics = () => {
             { month: 'Jun', revenue: 6200, orders: 67 }
         ],
         categoryDistribution: [
-            { name: 'Fiction', value: 35, color: '#0088FE' },
-            { name: 'Non-Fiction', value: 25, color: '#00C49F' },
-            { name: 'Science', value: 20, color: '#FFBB28' },
-            { name: 'History', value: 12, color: '#FF8042' },
-            { name: 'Others', value: 8, color: '#8884D8' }
+            { name: 'Fiction', value: 35 },
+            { name: 'Non-Fiction', value: 25 },
+            { name: 'Science', value: 20 },
+            { name: 'History', value: 12 },
+            { name: 'Others', value: 8 }
         ],
         userActivity: [
             { day: 'Mon', active: 120, new: 12 },
@@ -97,16 +97,28 @@ const AdminStatistics = () => {
     const currentStats = Object.keys(stats).length > 0 ? stats : mockStats;
     const currentChartData = Object.keys(chartData).length > 0 ? chartData : mockChartData;
 
-    const pastelPalette = ['#fdbcb4', '#add8e6', '#e6e6fa', '#98ff98', '#facc15'];
+    const chartPalette = [
+        'var(--tint-accent)',
+        'var(--tint-secondary)',
+        'var(--tint-primary)',
+        'var(--accent)',
+        'var(--primary)'
+    ];
+    const tooltipStyle = {
+        backgroundColor: 'var(--bg)',
+        border: '2px solid var(--line)',
+        borderRadius: '14px',
+        color: 'var(--text)'
+    };
 
-    const StatCard = ({ title, value, icon: Icon, trend, trendValue, tile = "pink" }) => (
+    const StatCard = ({ title, value, icon: Icon, trend, trendValue, tile = "accent" }) => (
         <div className="clay-card is-static p-5 space-y-4">
             <div className="flex items-center justify-between">
                 <div className={`icon-tile ${tile}`}>
                     <Icon size={22} strokeWidth={2} />
                 </div>
                 {trend && (
-                    <span className={`pill text-xs ${trend === 'up' ? '' : 'pink'}`}>
+                    <span className={`pill text-xs ${trend === 'up' ? '' : 'accent'}`}>
                         {trend === 'up' ? <TrendingUp size={13} strokeWidth={2} /> : <TrendingDown size={13} strokeWidth={2} />}
                         {trendValue}%
                     </span>
@@ -126,12 +138,12 @@ const AdminStatistics = () => {
             <div className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {[...Array(4)].map((_, i) => (
-                        <div key={i} className="clay-card is-static h-32 animate-pulse bg-[#e2e8f0]" />
+                        <div key={i} className="clay-card is-static h-32 animate-pulse bg-[var(--skeleton)]" />
                     ))}
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {[...Array(2)].map((_, i) => (
-                        <div key={i} className="clay-card is-static h-72 animate-pulse bg-[#e2e8f0]" />
+                        <div key={i} className="clay-card is-static h-72 animate-pulse bg-[var(--skeleton)]" />
                     ))}
                 </div>
             </div>
@@ -141,25 +153,25 @@ const AdminStatistics = () => {
     return (
         <div className="space-y-8">
             <div>
-                <span className="pill lavender mb-2">Admin Overview</span>
+                <span className="pill secondary mb-2">Admin Overview</span>
                 <h1 className="text-2xl sm:text-3xl font-bold">Platform Analytics</h1>
                 <p className="text-sm text-[var(--muted)] mt-1">Monitor your platform's performance and key metrics</p>
             </div>
 
             {/* Overview Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <StatCard title="Total Users" value={currentStats.totalUsers} icon={Users} trend={currentStats.userGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.userGrowth)} tile="pink" />
-                <StatCard title="Total Books" value={currentStats.totalBooks} icon={BookOpen} trend={currentStats.bookGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.bookGrowth)} tile="blue" />
-                <StatCard title="Total Orders" value={currentStats.totalOrders} icon={ShoppingCart} trend={currentStats.orderGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.orderGrowth)} tile="lavender" />
-                <StatCard title="Total Revenue" value={`৳${currentStats.totalRevenue?.toLocaleString()}`} icon={DollarSign} trend={currentStats.revenueGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.revenueGrowth)} tile="mint" />
+                <StatCard title="Total Users" value={currentStats.totalUsers} icon={Users} trend={currentStats.userGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.userGrowth)} tile="accent" />
+                <StatCard title="Total Books" value={currentStats.totalBooks} icon={BookOpen} trend={currentStats.bookGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.bookGrowth)} tile="secondary" />
+                <StatCard title="Total Orders" value={currentStats.totalOrders} icon={ShoppingCart} trend={currentStats.orderGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.orderGrowth)} tile="primary" />
+                <StatCard title="Total Revenue" value={`৳${currentStats.totalRevenue?.toLocaleString()}`} icon={DollarSign} trend={currentStats.revenueGrowth > 0 ? 'up' : 'down'} trendValue={Math.abs(currentStats.revenueGrowth)} tile="accent" />
             </div>
 
             {/* Secondary Stats */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <StatCard title="New Users This Month" value={currentStats.newUsersThisMonth} icon={Users} tile="pink" />
-                <StatCard title="New Books This Month" value={currentStats.newBooksThisMonth} icon={Package} tile="blue" />
-                <StatCard title="Pending Orders" value={currentStats.pendingOrders} icon={Calendar} tile="lavender" />
-                <StatCard title="Completed Orders" value={currentStats.completedOrders} icon={Star} tile="mint" />
+                <StatCard title="New Users This Month" value={currentStats.newUsersThisMonth} icon={Users} tile="primary" />
+                <StatCard title="New Books This Month" value={currentStats.newBooksThisMonth} icon={Package} tile="secondary" />
+                <StatCard title="Pending Orders" value={currentStats.pendingOrders} icon={Calendar} tile="accent" />
+                <StatCard title="Completed Orders" value={currentStats.completedOrders} icon={Star} tile="primary" />
             </div>
 
             {/* Charts Section */}
@@ -174,11 +186,11 @@ const AdminStatistics = () => {
                     </div>
                     <ResponsiveContainer width="100%" height={280}>
                         <AreaChart data={currentChartData.monthlyRevenue}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                            <XAxis dataKey="month" stroke="#2d3748" fontSize={12} tickLine={false} />
-                            <YAxis stroke="#2d3748" fontSize={12} tickLine={false} axisLine={false} />
-                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
-                            <Area type="monotone" dataKey="revenue" stroke="#2d3748" fill="#98ff98" fillOpacity={0.65} strokeWidth={2.5} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
+                            <XAxis dataKey="month" stroke="var(--text)" fontSize={12} tickLine={false} />
+                            <YAxis stroke="var(--text)" fontSize={12} tickLine={false} axisLine={false} />
+                            <Tooltip contentStyle={tooltipStyle} />
+                            <Area type="monotone" dataKey="revenue" stroke="var(--line)" fill="var(--tint-primary)" fillOpacity={0.8} strokeWidth={2.5} />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
@@ -189,15 +201,15 @@ const AdminStatistics = () => {
                             <h3 className="text-xl font-bold">Monthly Orders</h3>
                             <p className="text-xs text-[var(--muted)]">Order volume trends</p>
                         </div>
-                        <span className="pill blue text-xs">Orders</span>
+                        <span className="pill secondary text-xs">Orders</span>
                     </div>
                     <ResponsiveContainer width="100%" height={280}>
                         <BarChart data={currentChartData.monthlyRevenue}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                            <XAxis dataKey="month" stroke="#2d3748" fontSize={12} tickLine={false} />
-                            <YAxis stroke="#2d3748" fontSize={12} tickLine={false} axisLine={false} />
-                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
-                            <Bar dataKey="orders" fill="#add8e6" stroke="#2d3748" strokeWidth={2} radius={[8, 8, 0, 0]} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
+                            <XAxis dataKey="month" stroke="var(--text)" fontSize={12} tickLine={false} />
+                            <YAxis stroke="var(--text)" fontSize={12} tickLine={false} axisLine={false} />
+                            <Tooltip contentStyle={tooltipStyle} />
+                            <Bar dataKey="orders" fill="var(--tint-secondary)" stroke="var(--line)" strokeWidth={2} radius={[8, 8, 0, 0]} />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -209,18 +221,18 @@ const AdminStatistics = () => {
                     </div>
                     <ResponsiveContainer width="100%" height={260}>
                         <PieChart>
-                            <Pie data={currentChartData.categoryDistribution} cx="50%" cy="50%" innerRadius={55} outerRadius={105} paddingAngle={4} dataKey="value" stroke="#2d3748" strokeWidth={2}>
+                            <Pie data={currentChartData.categoryDistribution} cx="50%" cy="50%" innerRadius={55} outerRadius={105} paddingAngle={4} dataKey="value" stroke="var(--line)" strokeWidth={2}>
                                 {currentChartData.categoryDistribution.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={pastelPalette[index % pastelPalette.length]} />
+                                    <Cell key={`cell-${index}`} fill={chartPalette[index % chartPalette.length]} />
                                 ))}
                             </Pie>
-                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
+                            <Tooltip contentStyle={tooltipStyle} />
                         </PieChart>
                     </ResponsiveContainer>
                     <div className="flex flex-wrap gap-3 mt-3">
                         {currentChartData.categoryDistribution.map((entry, index) => (
                             <span key={index} className="pill plain text-xs">
-                                <span className="w-2.5 h-2.5 rounded-full border border-[var(--text)]" style={{ background: pastelPalette[index % pastelPalette.length] }} />
+                                <span className="w-2.5 h-2.5 rounded-full border border-[var(--line)]" style={{ background: chartPalette[index % chartPalette.length] }} />
                                 {entry.name} ({entry.value}%)
                             </span>
                         ))}
@@ -234,12 +246,12 @@ const AdminStatistics = () => {
                     </div>
                     <ResponsiveContainer width="100%" height={260}>
                         <LineChart data={currentChartData.userActivity}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                            <XAxis dataKey="day" stroke="#2d3748" fontSize={12} tickLine={false} />
-                            <YAxis stroke="#2d3748" fontSize={12} tickLine={false} axisLine={false} />
-                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
-                            <Line type="monotone" dataKey="active" stroke="#22c55e" strokeWidth={3} dot={{ fill: '#98ff98', stroke: '#2d3748', strokeWidth: 2, r: 4 }} name="Active Users" />
-                            <Line type="monotone" dataKey="new" stroke="#2d3748" strokeWidth={2.5} dot={{ fill: '#fdbcb4', stroke: '#2d3748', strokeWidth: 2, r: 4 }} name="New Users" />
+                            <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
+                            <XAxis dataKey="day" stroke="var(--text)" fontSize={12} tickLine={false} />
+                            <YAxis stroke="var(--text)" fontSize={12} tickLine={false} axisLine={false} />
+                            <Tooltip contentStyle={tooltipStyle} />
+                            <Line type="monotone" dataKey="active" stroke="var(--primary)" strokeWidth={3} dot={{ fill: 'var(--tint-primary)', stroke: 'var(--line)', strokeWidth: 2, r: 4 }} name="Active Users" />
+                            <Line type="monotone" dataKey="new" stroke="var(--accent)" strokeWidth={2.5} dot={{ fill: 'var(--tint-accent)', stroke: 'var(--line)', strokeWidth: 2, r: 4 }} name="New Users" />
                         </LineChart>
                     </ResponsiveContainer>
                 </div>

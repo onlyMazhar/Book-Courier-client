@@ -114,7 +114,7 @@ const Navbar = () => {
 
     const linkClass = ({ isActive }) =>
         `py-2 px-4 text-sm font-bold rounded-xl border-2 transition-colors ${isActive
-            ? 'bg-[var(--mint)] border-[var(--text)] text-[var(--text)]'
+            ? 'bg-[var(--tint-primary)] border-[var(--line)] text-[var(--text)]'
             : 'border-transparent text-[var(--text)] hover:bg-[var(--page)]'
         }`;
 
@@ -144,21 +144,22 @@ const Navbar = () => {
 
                         {/* Right Side Actions */}
                         <div className="flex items-center gap-2.5">
+                            {/* Theme Toggle */}
+                            <ThemeToggle variant="navbar" />
+
                             {/* Cart & Wishlist (only for customers) */}
                             {user && role === 'user' && (
                                 <>
                                     <Link
                                         to="/dashboard/wishlist"
-                                        className="icon-tile sm hidden sm:grid"
-                                        style={{ background: 'var(--pink)' }}
+                                        className="icon-tile sm accent hidden sm:grid"
                                         aria-label="Wishlist"
                                     >
                                         <Heart size={18} strokeWidth={2} />
                                     </Link>
                                     <Link
                                         to="/dashboard/my-orders"
-                                        className="icon-tile sm hidden sm:grid relative"
-                                        style={{ background: 'var(--blue)' }}
+                                        className="icon-tile sm secondary hidden sm:grid relative"
                                         aria-label="My Orders"
                                     >
                                         <ShoppingCart size={18} strokeWidth={2} />
@@ -174,7 +175,7 @@ const Navbar = () => {
                                         className="clay-btn plain sm !py-1.5 !pl-1.5 !pr-3"
                                     >
                                         <img
-                                            className="w-7 h-7 rounded-full border-2 border-[var(--text)] object-cover"
+                                            className="w-7 h-7 rounded-full border-2 border-[var(--line)] object-cover"
                                             src={user?.photoURL || `https://ui-avatars.com/api/?name=${user?.displayName || 'User'}&background=random`}
                                             alt="Profile"
                                         />
@@ -192,10 +193,10 @@ const Navbar = () => {
                                     {userMenuOpen && (
                                         <div className="clay-card is-static absolute top-14 right-0 w-72 overflow-hidden z-50">
                                             {/* User Info Header */}
-                                            <div className="p-4 border-b-2 border-[var(--text)]" style={{ background: 'var(--lavender)' }}>
+                                            <div className="p-4 border-b-2 border-[var(--line)]" style={{ background: 'var(--tint-secondary)' }}>
                                                 <div className="flex items-center gap-3">
                                                     <img
-                                                        className="w-12 h-12 rounded-full border-2 border-[var(--text)] object-cover bg-white"
+                                                        className="w-12 h-12 rounded-full border-2 border-[var(--line)] object-cover bg-[var(--bg)]"
                                                         src={user?.photoURL || `https://ui-avatars.com/api/?name=${user?.displayName || 'User'}&background=random`}
                                                         alt="Profile"
                                                     />
@@ -212,10 +213,10 @@ const Navbar = () => {
                                             </div>
 
                                             {/* Menu Items */}
-                                            <div className="p-2 bg-white space-y-1">
+                                            <div className="p-2 bg-[var(--bg)] space-y-1">
                                                 {getProfileLinks().map((link, index) => (
                                                     link.divider ? (
-                                                        <hr key={index} className="my-2 border-[#e2e8f0]" />
+                                                        <hr key={index} className="my-2 border-[var(--border-subtle)]" />
                                                     ) : (
                                                         <Link
                                                             key={link.to}
@@ -228,11 +229,11 @@ const Navbar = () => {
                                                     )
                                                 ))}
 
-                                                <hr className="my-2 border-[#e2e8f0]" />
+                                                <hr className="my-2 border-[var(--border-subtle)]" />
 
                                                 <button
                                                     onClick={handleLogout}
-                                                    className="clay-btn pink sm w-full justify-start"
+                                                    className="clay-btn tint-accent sm w-full justify-start"
                                                 >
                                                     <LogOut size={16} strokeWidth={2} />
                                                     <span>Sign Out</span>
@@ -271,7 +272,7 @@ const Navbar = () => {
 
                     {/* Mobile Menu */}
                     {mobileMenuOpen && (
-                        <div className="lg:hidden mt-4 pt-4 border-t-2 border-[var(--text)]">
+                        <div className="lg:hidden mt-4 pt-4 border-t-2 border-[var(--line)]">
                             <div className="flex flex-col space-y-2">
                                 {currentLinks.map((link) => (
                                     <NavLink
@@ -288,7 +289,7 @@ const Navbar = () => {
 
                                 {user && role === 'user' && (
                                     <>
-                                        <hr className="my-1 border-[#e2e8f0]" />
+                                        <hr className="my-1 border-[var(--border-subtle)]" />
                                         <Link to="/dashboard/wishlist" className="clay-nav-item">
                                             Wishlist
                                         </Link>

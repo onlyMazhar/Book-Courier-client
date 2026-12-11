@@ -78,10 +78,10 @@ const UserStatistics = () => {
             { month: 'Jun', orders: 1, spent: 390 }
         ],
         categoryPreferences: [
-            { name: 'Fiction', value: 40, color: '#0088FE' },
-            { name: 'Science', value: 25, color: '#00C49F' },
-            { name: 'History', value: 20, color: '#FFBB28' },
-            { name: 'Biography', value: 15, color: '#FF8042' }
+            { name: 'Fiction', value: 40 },
+            { name: 'Science', value: 25 },
+            { name: 'History', value: 20 },
+            { name: 'Biography', value: 15 }
         ],
         readingProgress: [
             { week: 'Week 1', books: 2 },
@@ -94,9 +94,20 @@ const UserStatistics = () => {
     const currentStats = Object.keys(stats).length > 0 ? stats : mockStats;
     const currentActivityData = Object.keys(activityData).length > 0 ? activityData : mockActivityData;
 
-    const pastelPalette = ['#fdbcb4', '#add8e6', '#e6e6fa', '#98ff98'];
+    const chartPalette = [
+        'var(--tint-accent)',
+        'var(--tint-secondary)',
+        'var(--tint-primary)',
+        'var(--accent)'
+    ];
+    const tooltipStyle = {
+        backgroundColor: 'var(--bg)',
+        border: '2px solid var(--line)',
+        borderRadius: '14px',
+        color: 'var(--text)'
+    };
 
-    const StatCard = ({ title, value, icon: Icon, tile = "pink", subtitle }) => (
+    const StatCard = ({ title, value, icon: Icon, tile = "accent", subtitle }) => (
         <div className="clay-card is-static p-5 space-y-3">
             <div className={`icon-tile ${tile}`}>
                 <Icon size={22} strokeWidth={2} />
@@ -116,7 +127,7 @@ const UserStatistics = () => {
             <div className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {[...Array(4)].map((_, i) => (
-                        <div key={i} className="clay-card is-static h-32 animate-pulse bg-[#e2e8f0]" />
+                        <div key={i} className="clay-card is-static h-32 animate-pulse bg-[var(--skeleton)]" />
                     ))}
                 </div>
             </div>
@@ -126,23 +137,23 @@ const UserStatistics = () => {
     return (
         <div className="space-y-8">
             <div>
-                <span className="pill mint mb-2">Personal Dashboard</span>
+                <span className="pill primary mb-2">Personal Dashboard</span>
                 <h1 className="text-2xl sm:text-3xl font-bold">Your Reading Journey</h1>
                 <p className="text-sm text-[var(--muted)] mt-1">Track your reading progress and rental activity</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <StatCard title="Total Orders" value={currentStats.totalOrders} icon={ShoppingCart} tile="pink" subtitle="All time rentals" />
-                <StatCard title="Books Read" value={currentStats.booksRead} icon={BookOpen} tile="blue" subtitle="Completed readings" />
-                <StatCard title="Wishlist Items" value={currentStats.wishlistItems} icon={Heart} tile="lavender" subtitle="Books to read" />
-                <StatCard title="Total Spent" value={`৳${currentStats.totalSpent?.toLocaleString()}`} icon={DollarSign} tile="mint" subtitle="Lifetime spending" />
+                <StatCard title="Total Orders" value={currentStats.totalOrders} icon={ShoppingCart} tile="accent" subtitle="All time rentals" />
+                <StatCard title="Books Read" value={currentStats.booksRead} icon={BookOpen} tile="secondary" subtitle="Completed readings" />
+                <StatCard title="Wishlist Items" value={currentStats.wishlistItems} icon={Heart} tile="primary" subtitle="Books to read" />
+                <StatCard title="Total Spent" value={`৳${currentStats.totalSpent?.toLocaleString()}`} icon={DollarSign} tile="accent" subtitle="Lifetime spending" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <StatCard title="Completed Orders" value={currentStats.completedOrders} icon={Package} tile="pink" />
-                <StatCard title="Pending Orders" value={currentStats.pendingOrders} icon={Clock} tile="blue" />
-                <StatCard title="Average Rating" value={`${currentStats.averageRating}/5`} icon={Star} tile="lavender" />
-                <StatCard title="Member Since" value={new Date(currentStats.memberSince).getFullYear()} icon={Calendar} tile="mint" />
+                <StatCard title="Completed Orders" value={currentStats.completedOrders} icon={Package} tile="primary" />
+                <StatCard title="Pending Orders" value={currentStats.pendingOrders} icon={Clock} tile="secondary" />
+                <StatCard title="Average Rating" value={`${currentStats.averageRating}/5`} icon={Star} tile="accent" />
+                <StatCard title="Member Since" value={new Date(currentStats.memberSince).getFullYear()} icon={Calendar} tile="primary" />
             </div>
 
             {/* Charts */}
@@ -154,11 +165,11 @@ const UserStatistics = () => {
                     </div>
                     <ResponsiveContainer width="100%" height={260}>
                         <AreaChart data={currentActivityData.monthlyOrders}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                            <XAxis dataKey="month" stroke="#2d3748" fontSize={12} tickLine={false} />
-                            <YAxis stroke="#2d3748" fontSize={12} tickLine={false} axisLine={false} />
-                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
-                            <Area type="monotone" dataKey="orders" stroke="#2d3748" fill="#98ff98" fillOpacity={0.65} strokeWidth={2.5} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
+                            <XAxis dataKey="month" stroke="var(--text)" fontSize={12} tickLine={false} />
+                            <YAxis stroke="var(--text)" fontSize={12} tickLine={false} axisLine={false} />
+                            <Tooltip contentStyle={tooltipStyle} />
+                            <Area type="monotone" dataKey="orders" stroke="var(--line)" fill="var(--tint-primary)" fillOpacity={0.8} strokeWidth={2.5} />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
@@ -166,15 +177,15 @@ const UserStatistics = () => {
                 <div className="clay-card is-static p-6">
                     <div className="flex items-center justify-between mb-5">
                         <h3 className="text-xl font-bold">Monthly Spending</h3>
-                        <span className="pill blue text-xs">Amount (৳)</span>
+                        <span className="pill secondary text-xs">Amount (৳)</span>
                     </div>
                     <ResponsiveContainer width="100%" height={260}>
                         <BarChart data={currentActivityData.monthlyOrders}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                            <XAxis dataKey="month" stroke="#2d3748" fontSize={12} tickLine={false} />
-                            <YAxis stroke="#2d3748" fontSize={12} tickLine={false} axisLine={false} />
-                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
-                            <Bar dataKey="spent" fill="#add8e6" stroke="#2d3748" strokeWidth={2} radius={[8, 8, 0, 0]} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
+                            <XAxis dataKey="month" stroke="var(--text)" fontSize={12} tickLine={false} />
+                            <YAxis stroke="var(--text)" fontSize={12} tickLine={false} axisLine={false} />
+                            <Tooltip contentStyle={tooltipStyle} />
+                            <Bar dataKey="spent" fill="var(--tint-secondary)" stroke="var(--line)" strokeWidth={2} radius={[8, 8, 0, 0]} />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>
@@ -186,18 +197,18 @@ const UserStatistics = () => {
                     <h3 className="text-xl font-bold mb-4">Reading Preferences</h3>
                     <ResponsiveContainer width="100%" height={240}>
                         <PieChart>
-                            <Pie data={currentActivityData.categoryPreferences} cx="50%" cy="50%" innerRadius={50} outerRadius={95} paddingAngle={4} dataKey="value" stroke="#2d3748" strokeWidth={2}>
+                            <Pie data={currentActivityData.categoryPreferences} cx="50%" cy="50%" innerRadius={50} outerRadius={95} paddingAngle={4} dataKey="value" stroke="var(--line)" strokeWidth={2}>
                                 {currentActivityData.categoryPreferences.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={pastelPalette[index % pastelPalette.length]} />
+                                    <Cell key={`cell-${index}`} fill={chartPalette[index % chartPalette.length]} />
                                 ))}
                             </Pie>
-                            <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '2px solid #2d3748', borderRadius: '14px' }} />
+                            <Tooltip contentStyle={tooltipStyle} />
                         </PieChart>
                     </ResponsiveContainer>
                     <div className="flex flex-wrap gap-2 mt-3">
                         {currentActivityData.categoryPreferences.map((entry, index) => (
                             <span key={index} className="pill plain text-xs">
-                                <span className="w-2.5 h-2.5 rounded-full border border-[var(--text)]" style={{ background: pastelPalette[index % pastelPalette.length] }} />
+                                <span className="w-2.5 h-2.5 rounded-full border border-[var(--line)]" style={{ background: chartPalette[index % chartPalette.length] }} />
                                 {entry.name} ({entry.value}%)
                             </span>
                         ))}
@@ -226,9 +237,9 @@ const UserStatistics = () => {
                     <div className="pt-2 space-y-2.5">
                         <h4 className="font-bold text-base">Achievements</h4>
                         <div className="flex flex-wrap gap-2">
-                            <span className="pill star text-xs"><Star size={13} strokeWidth={2} /> First Order</span>
-                            <span className="pill blue text-xs"><BookOpen size={13} strokeWidth={2} /> Bookworm</span>
-                            <span className="pill mint text-xs"><TrendingUp size={13} strokeWidth={2} /> Regular Reader</span>
+                            <span className="pill accent text-xs"><Star size={13} strokeWidth={2} /> First Order</span>
+                            <span className="pill secondary text-xs"><BookOpen size={13} strokeWidth={2} /> Bookworm</span>
+                            <span className="pill primary text-xs"><TrendingUp size={13} strokeWidth={2} /> Regular Reader</span>
                         </div>
                     </div>
                 </div>

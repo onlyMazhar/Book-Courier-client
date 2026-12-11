@@ -85,26 +85,22 @@ const ReturnsPage = () => {
         {
             reason: "Rental Period Complete",
             description: "Normal return at end of rental period",
-            fee: "No fee",
-            color: "bg-green-500"
+            fee: "No fee"
         },
         {
             reason: "Early Return",
             description: "Returning before rental period ends",
-            fee: "Partial refund available",
-            color: "bg-blue-500"
+            fee: "Partial refund available"
         },
         {
             reason: "Book Defect",
             description: "Book received in poor condition",
-            fee: "Full refund + compensation",
-            color: "bg-purple-500"
+            fee: "Full refund + compensation"
         },
         {
             reason: "Wrong Book",
             description: "Received incorrect book",
-            fee: "Free exchange",
-            color: "bg-orange-500"
+            fee: "Free exchange"
         }
     ];
 
@@ -135,13 +131,13 @@ const ReturnsPage = () => {
         }
     ];
 
-    const tileColors = ['mint', 'blue', 'lavender', 'pink'];
+    const tileColors = ['primary', 'secondary', 'accent', 'primary'];
 
     return (
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
-                    <span className="pill pink">Returns & Refunds</span>
+                    <span className="pill accent">Returns & Refunds</span>
                     <h1 className="text-4xl md:text-5xl font-bold">Returns & Refunds</h1>
                     <p className="text-lg text-[var(--muted)]">
                         Easy returns, transparent policies, and hassle-free refunds.
@@ -204,7 +200,7 @@ const ReturnsPage = () => {
                                     {lateReturnFees.map((fee, index) => (
                                         <tr key={index}>
                                             <td className="font-bold">{fee.category}</td>
-                                            <td><span className="pill pink text-xs">{fee.dailyFee}</span></td>
+                                            <td><span className="pill accent text-xs">{fee.dailyFee}</span></td>
                                             <td className="font-bold">{fee.maxFee}</td>
                                         </tr>
                                     ))}

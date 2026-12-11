@@ -80,7 +80,7 @@ const Login = () => {
         <div className="w-full space-y-6">
             {/* Header */}
             <div className="text-center space-y-2">
-                <div className="icon-tile mint mx-auto">
+                <div className="icon-tile primary mx-auto">
                     <User size={24} strokeWidth={2} />
                 </div>
                 <h1 className="text-3xl font-bold">Welcome Back</h1>
@@ -120,7 +120,7 @@ const Login = () => {
                         />
                     </div>
                     {errors.email && (
-                        <div className="flex items-center gap-1.5 text-red-600 text-xs font-bold">
+                        <div className="flex items-center gap-1.5 field-error">
                             <AlertCircle size={14} />
                             {errors.email.message}
                         </div>
@@ -155,7 +155,7 @@ const Login = () => {
                         </button>
                     </div>
                     {errors.password && (
-                        <div className="flex items-center gap-1.5 text-red-600 text-xs font-bold">
+                        <div className="flex items-center gap-1.5 field-error">
                             <AlertCircle size={14} />
                             {errors.password.message}
                         </div>
@@ -181,10 +181,10 @@ const Login = () => {
             {/* Divider */}
             <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t-2 border-[#e2e8f0]" />
+                    <div className="w-full border-t-2 border-[var(--border-subtle)]" />
                 </div>
                 <div className="relative flex justify-center text-xs font-bold">
-                    <span className="px-3 bg-white text-[var(--muted)]">Or continue with</span>
+                    <span className="px-3 bg-[var(--bg)] text-[var(--muted)]">Or continue with</span>
                 </div>
             </div>
 

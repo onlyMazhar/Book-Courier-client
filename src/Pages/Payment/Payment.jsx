@@ -26,7 +26,7 @@ const Payment = () => {
     return (
         <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
             <div className="clay-card is-static max-w-md w-full text-center p-8 space-y-5">
-                <div className="icon-tile mint mx-auto" style={{ width: 64, height: 64 }}>
+                <div className="icon-tile primary mx-auto" style={{ width: 64, height: 64 }}>
                     <CheckCircle size={32} strokeWidth={2} />
                 </div>
 

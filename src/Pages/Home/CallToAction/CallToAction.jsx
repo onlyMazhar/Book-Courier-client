@@ -6,7 +6,7 @@ const CallToAction = () => {
     return (
         <div className="max-w-3xl mx-auto">
             <div className="clay-card is-static p-8 sm:p-12 text-center space-y-6">
-                <div className="icon-tile mint mx-auto">
+                <div className="icon-tile primary mx-auto">
                     <BookOpen size={24} strokeWidth={2} />
                 </div>
 

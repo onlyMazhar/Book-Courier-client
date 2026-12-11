@@ -9,7 +9,6 @@ const BookCategories = () => {
             name: "Fiction & Literature",
             icon: <BookOpen size={32} />,
             count: "2,450+ books",
-            color: "bg-blue-500",
             description: "Novels, short stories, and literary classics"
         },
         {
@@ -17,7 +16,6 @@ const BookCategories = () => {
             name: "Academic & Education",
             icon: <GraduationCap size={32} />,
             count: "1,800+ books",
-            color: "bg-green-500",
             description: "Textbooks, research papers, and study guides"
         },
         {
@@ -25,7 +23,6 @@ const BookCategories = () => {
             name: "Romance & Drama",
             icon: <Heart size={32} />,
             count: "950+ books",
-            color: "bg-pink-500",
             description: "Love stories, romantic novels, and drama"
         },
         {
@@ -33,7 +30,6 @@ const BookCategories = () => {
             name: "Science & Technology",
             icon: <Zap size={32} />,
             count: "1,200+ books",
-            color: "bg-yellow-500",
             description: "Programming, engineering, and scientific research"
         },
         {
@@ -41,7 +37,6 @@ const BookCategories = () => {
             name: "History & Culture",
             icon: <Globe size={32} />,
             count: "750+ books",
-            color: "bg-purple-500",
             description: "Historical events, cultural studies, and biographies"
         },
         {
@@ -49,7 +44,6 @@ const BookCategories = () => {
             name: "Business & Finance",
             icon: <Briefcase size={32} />,
             count: "650+ books",
-            color: "bg-orange-500",
             description: "Entrepreneurship, economics, and business strategy"
         },
         {
@@ -57,7 +51,6 @@ const BookCategories = () => {
             name: "Children's Books",
             icon: <Baby size={32} />,
             count: "1,100+ books",
-            color: "bg-cyan-500",
             description: "Picture books, fairy tales, and educational content"
         },
         {
@@ -65,17 +58,16 @@ const BookCategories = () => {
             name: "Arts & Design",
             icon: <Palette size={32} />,
             count: "420+ books",
-            color: "bg-red-500",
             description: "Art history, design principles, and creative guides"
         }
     ];
 
-    const tileColors = ['blue', 'mint', 'pink', 'star', 'lavender', 'pink', 'blue', 'mint'];
+    const tileColors = ['secondary', 'primary', 'accent', 'secondary', 'primary', 'accent', 'secondary', 'primary'];
 
     return (
         <div>
             <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <span className="pill blue">
+                <span className="pill secondary">
                     <BookOpen size={14} strokeWidth={2} />
                     Browse by Category
                 </span>

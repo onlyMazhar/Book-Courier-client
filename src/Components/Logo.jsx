@@ -5,7 +5,7 @@ import logo from '../assets/logo.png';
 const Logo = () => {
     return (
         <Link to={'/'} className="inline-flex items-center gap-2.5 text-2xl font-bold font-title text-[var(--text)] no-underline">
-            <span className="icon-tile sm" style={{ background: 'var(--mint)' }}>
+            <span className="icon-tile sm primary">
                 <img className="w-6 h-6 object-contain" src={logo} alt="Book Courier Logo" />
             </span>
             <span>

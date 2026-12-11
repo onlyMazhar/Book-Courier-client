@@ -8,6 +8,7 @@ import { Link, NavLink, Outlet } from 'react-router';
 import { useAuth } from '../Hooks/useAuth';
 import useRole from '../Hooks/useRole';
 import Logo from '../Components/Logo';
+import ThemeToggle from '../Components/ThemeToggle';
 import React, { useState } from 'react';
 
 const roleBasedMenu = {
@@ -60,7 +61,7 @@ const DashboardLayout = () => {
     return (
         <div className="min-h-screen bg-[var(--page)] text-[var(--text)]">
             {/* Top Bar */}
-            <header className="fixed top-0 left-0 right-0 h-16 bg-white border-b-[3px] border-[var(--text)] px-4 flex items-center justify-between z-50">
+            <header className="fixed top-0 left-0 right-0 h-16 bg-[var(--bg)] border-b-[3px] border-[var(--line)] px-4 flex items-center justify-between z-50">
                 <div className="flex items-center gap-3">
                     <button
                         onClick={toggleSidebar}
@@ -73,6 +74,7 @@ const DashboardLayout = () => {
                 </div>
 
                 <div className="flex items-center gap-3">
+                    <ThemeToggle variant="dashboard" />
                     <Link to="/" className="clay-btn plain sm hidden sm:inline-flex">
                         Site Home
                     </Link>
@@ -84,7 +86,7 @@ const DashboardLayout = () => {
                             className="clay-btn plain sm !py-1.5 !pl-1.5 !pr-3"
                         >
                             {user?.photoURL
-                                ? <img className="w-7 h-7 rounded-full border-2 border-[var(--text)] object-cover" src={user.photoURL} alt="User" />
+                                ? <img className="w-7 h-7 rounded-full border-2 border-[var(--line)] object-cover" src={user.photoURL} alt="User" />
                                 : <CircleUserRound size={24} strokeWidth={2} />
                             }
                             <span className="font-bold text-sm hidden sm:block">
@@ -94,14 +96,14 @@ const DashboardLayout = () => {
 
                         {userMenuOpen && (
                             <div className="clay-card is-static absolute top-13 right-0 w-64 overflow-hidden z-50">
-                                <div className="p-4 border-b-2 border-[var(--text)]" style={{ background: 'var(--lavender)' }}>
+                                <div className="p-4 border-b-2 border-[var(--line)]" style={{ background: 'var(--tint-secondary)' }}>
                                     <p className="font-bold truncate">{user?.displayName}</p>
                                     <p className="text-xs text-[var(--muted)] truncate">{user?.email}</p>
                                     <span className="pill mt-2 capitalize text-xs">
                                         {role}
                                     </span>
                                 </div>
-                                <div className="p-2 bg-white space-y-1">
+                                <div className="p-2 bg-[var(--bg)] space-y-1">
                                     <NavLink
                                         to="/dashboard/my-profile"
                                         onClick={() => setUserMenuOpen(false)}
@@ -110,10 +112,10 @@ const DashboardLayout = () => {
                                         <User size={16} strokeWidth={2} />
                                         Profile
                                     </NavLink>
-                                    <hr className="my-1 border-[#e2e8f0]" />
+                                    <hr className="my-1 border-[var(--border-subtle)]" />
                                     <button
                                         onClick={handleUserLogout}
-                                        className="clay-btn pink sm w-full justify-start"
+                                        className="clay-btn tint-accent sm w-full justify-start"
                                     >
                                         <LogOut size={16} strokeWidth={2} />
                                         Sign Out
@@ -128,15 +130,15 @@ const DashboardLayout = () => {
             {/* Mobile Drawer Backdrop */}
             {sidebarOpen && (
                 <div
-                    className="fixed inset-0 bg-[#2d3748]/40 z-30 md:hidden"
+                    className="fixed inset-0 bg-[var(--backdrop)] z-30 md:hidden"
                     onClick={() => setSidebarOpen(false)}
                 />
             )}
 
-            {/* White Sidebar with 3px right border */}
-            <aside className={`fixed z-40 top-16 left-0 bottom-0 bg-white border-r-[3px] border-[var(--text)] w-64 sidebar-transition flex flex-col justify-between ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+            {/* Sidebar with 3px right border */}
+            <aside className={`fixed z-40 top-16 left-0 bottom-0 bg-[var(--bg)] border-r-[3px] border-[var(--line)] w-64 sidebar-transition flex flex-col justify-between ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
                 <nav className="p-4 space-y-1.5 overflow-y-auto">
-                    <div className="flex items-center justify-between md:hidden pb-2 mb-2 border-b border-[#e2e8f0]">
+                    <div className="flex items-center justify-between md:hidden pb-2 mb-2 border-b border-[var(--border-subtle)]">
                         <span className="text-xs font-bold uppercase text-[var(--muted)]">Menu</span>
                         <button onClick={() => setSidebarOpen(false)} className="p-1" aria-label="Close menu">
                             <X size={18} strokeWidth={2} />
@@ -160,8 +162,8 @@ const DashboardLayout = () => {
                     ))}
                 </nav>
 
-                <div className="p-4 border-t-2 border-[#e2e8f0]">
-                    <button onClick={handleUserLogout} className="clay-btn pink sm w-full">
+                <div className="p-4 border-t-2 border-[var(--border-subtle)]">
+                    <button onClick={handleUserLogout} className="clay-btn tint-accent sm w-full">
                         <LogOut size={16} strokeWidth={2} />
                         Sign Out
                     </button>

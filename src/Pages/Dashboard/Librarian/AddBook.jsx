@@ -77,7 +77,7 @@ const AddBook = () => {
             <div className="clay-card is-static p-6 sm:p-8">
                 <form onSubmit={handleSubmit(handleAddBook)} className="grid md:grid-cols-3 gap-6">
                     {/* LEFT: Image Upload */}
-                    <div className="border-2 border-dashed border-[var(--text)] rounded-2xl bg-[var(--page)] flex flex-col items-center justify-center p-5 text-center space-y-3">
+                    <div className="border-2 border-dashed border-[var(--line)] rounded-2xl bg-[var(--page)] flex flex-col items-center justify-center p-5 text-center space-y-3">
                         <p className="text-sm font-bold">Book Cover Image</p>
 
                         <input
@@ -86,7 +86,7 @@ const AddBook = () => {
                             className="clay-input text-xs"
                         />
 
-                        {errors.image && (<p className="text-xs font-bold text-red-600">{errors.image.message}</p>)}
+                        {errors.image && (<p className="field-error">{errors.image.message}</p>)}
                     </div>
 
                     {/* RIGHT: Book Info */}
@@ -100,7 +100,7 @@ const AddBook = () => {
                                     {...register("name", { required: "Book name is required" })}
                                     className="clay-input"
                                 />
-                                {errors.name && (<p className="text-xs font-bold text-red-600 mt-1">{errors.name.message}</p>)}
+                                {errors.name && (<p className="field-error mt-1">{errors.name.message}</p>)}
                             </div>
 
                             <div>
@@ -111,7 +111,7 @@ const AddBook = () => {
                                     {...register("author", { required: "Book author name is required" })}
                                     className="clay-input"
                                 />
-                                {errors.author && (<p className="text-xs font-bold text-red-600 mt-1">{errors.author.message}</p>)}
+                                {errors.author && (<p className="field-error mt-1">{errors.author.message}</p>)}
                             </div>
                         </div>
 
@@ -130,7 +130,7 @@ const AddBook = () => {
                                     <option value="drama">Drama</option>
                                     <option value="history">History</option>
                                 </select>
-                                {errors.category && (<p className="text-xs font-bold text-red-600 mt-1">{errors.category.message}</p>)}
+                                {errors.category && (<p className="field-error mt-1">{errors.category.message}</p>)}
                             </div>
 
                             <div>
@@ -143,7 +143,7 @@ const AddBook = () => {
                                     <option value="published">Published</option>
                                     <option value="unpublished">Unpublished</option>
                                 </select>
-                                {errors.status && (<p className="text-xs font-bold text-red-600 mt-1">{errors.status.message}</p>)}
+                                {errors.status && (<p className="field-error mt-1">{errors.status.message}</p>)}
                             </div>
                         </div>
 
@@ -160,7 +160,7 @@ const AddBook = () => {
                                     })}
                                     className="clay-input"
                                 />
-                                {errors.price && (<p className="text-xs font-bold text-red-600 mt-1">{errors.price.message}</p>)}
+                                {errors.price && (<p className="field-error mt-1">{errors.price.message}</p>)}
                             </div>
 
                             <div>
@@ -175,7 +175,7 @@ const AddBook = () => {
                                     })}
                                     className="clay-input"
                                 />
-                                {errors.quantity && (<p className="text-xs font-bold text-red-600 mt-1">{errors.quantity.message}</p>)}
+                                {errors.quantity && (<p className="field-error mt-1">{errors.quantity.message}</p>)}
                             </div>
                         </div>
 
@@ -193,7 +193,7 @@ const AddBook = () => {
                                 })}
                                 className="clay-input min-h-[110px]"
                             ></textarea>
-                            {errors.description && (<p className="text-xs font-bold text-red-600 mt-1">{errors.description.message}</p>)}
+                            {errors.description && (<p className="field-error mt-1">{errors.description.message}</p>)}
                         </div>
 
                         <div className="flex justify-end pt-2">

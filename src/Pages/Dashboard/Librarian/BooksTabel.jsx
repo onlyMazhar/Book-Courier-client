@@ -19,7 +19,7 @@ const BooksTabel = ({ Book, refetch }) => {
         <tr>
             <td>
                 <div className="flex items-center gap-3">
-                    <img src={image} alt={name} className="w-11 h-14 object-cover rounded-xl border-2 border-[var(--text)] shrink-0" />
+                    <img src={image} alt={name} className="w-11 h-14 object-cover rounded-xl border-2 border-[var(--line)] shrink-0" />
                     <div>
                         <div className="font-bold text-sm">{name}</div>
                         <small className="text-[var(--muted)]">By {author}</small>
@@ -28,7 +28,7 @@ const BooksTabel = ({ Book, refetch }) => {
             </td>
 
             <td>
-                <span className={`pill text-xs capitalize ${status === 'published' ? '' : 'lavender'}`}>
+                <span className={`pill text-xs capitalize ${status === 'published' ? '' : 'secondary'}`}>
                     {status}
                 </span>
             </td>
@@ -37,7 +37,7 @@ const BooksTabel = ({ Book, refetch }) => {
                 <div className="flex flex-wrap gap-2">
                     <button
                         onClick={toggleStatus}
-                        className={`clay-btn sm ${status === 'published' ? 'plain' : 'mint'}`}
+                        className={`clay-btn sm ${status === 'published' ? 'plain' : 'tint-primary'}`}
                     >
                         {status === 'published' ? 'Unpublish' : 'Publish'}
                     </button>

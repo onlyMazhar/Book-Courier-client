@@ -22,8 +22,7 @@ const ContactPage = () => {
                 "Sector 7, Uttara",
                 "Dhaka 1230, Bangladesh"
             ],
-            action: "Get Directions",
-            color: "bg-blue-500"
+            action: "Get Directions"
         },
         {
             icon: <Phone size={24} />,
@@ -33,8 +32,7 @@ const ContactPage = () => {
                 "Support: +880 1234 567891",
                 "Emergency: +880 1234 567892"
             ],
-            action: "Call Now",
-            color: "bg-green-500"
+            action: "Call Now"
         },
         {
             icon: <Mail size={24} />,
@@ -44,8 +42,7 @@ const ContactPage = () => {
                 "Support: support@bookcourier.com",
                 "Business: business@bookcourier.com"
             ],
-            action: "Send Email",
-            color: "bg-purple-500"
+            action: "Send Email"
         },
         {
             icon: <Clock size={24} />,
@@ -55,8 +52,7 @@ const ContactPage = () => {
                 "Saturday: 10 AM - 8 PM",
                 "Sunday: 10 AM - 6 PM"
             ],
-            action: "View Schedule",
-            color: "bg-orange-500"
+            action: "View Schedule"
         }
     ];
 
@@ -84,13 +80,13 @@ const ContactPage = () => {
         }
     ];
 
-    const tileColors = ['blue', 'mint', 'lavender', 'pink'];
+    const tileColors = ['secondary', 'primary', 'accent', 'secondary'];
 
     return (
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
-                    <span className="pill blue">Support</span>
+                    <span className="pill secondary">Support</span>
                     <h1 className="text-4xl md:text-5xl font-bold">Get in Touch</h1>
                     <p className="text-lg text-[var(--muted)]">
                         Have questions, feedback, or need support? Reach out through any channel below.
@@ -131,7 +127,7 @@ const ContactPage = () => {
                                         className="clay-input"
                                         placeholder="John"
                                     />
-                                    {errors.firstName && <p className="text-red-600 text-xs font-bold mt-1">{errors.firstName.message}</p>}
+                                    {errors.firstName && <p className="field-error mt-1">{errors.firstName.message}</p>}
                                 </div>
                                 <div>
                                     <label className="block text-sm font-bold mb-1.5">Last Name *</label>
@@ -141,7 +137,7 @@ const ContactPage = () => {
                                         className="clay-input"
                                         placeholder="Doe"
                                     />
-                                    {errors.lastName && <p className="text-red-600 text-xs font-bold mt-1">{errors.lastName.message}</p>}
+                                    {errors.lastName && <p className="field-error mt-1">{errors.lastName.message}</p>}
                                 </div>
                             </div>
 
@@ -156,7 +152,7 @@ const ContactPage = () => {
                                     className="clay-input"
                                     placeholder="john@example.com"
                                 />
-                                {errors.email && <p className="text-red-600 text-xs font-bold mt-1">{errors.email.message}</p>}
+                                {errors.email && <p className="field-error mt-1">{errors.email.message}</p>}
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -172,7 +168,7 @@ const ContactPage = () => {
                                             <option key={dept.value} value={dept.value}>{dept.label}</option>
                                         ))}
                                     </select>
-                                    {errors.department && <p className="text-red-600 text-xs font-bold mt-1">{errors.department.message}</p>}
+                                    {errors.department && <p className="field-error mt-1">{errors.department.message}</p>}
                                 </div>
                             </div>
 
@@ -184,7 +180,7 @@ const ContactPage = () => {
                                     className="clay-input"
                                     placeholder="Brief description of your inquiry"
                                 />
-                                {errors.subject && <p className="text-red-600 text-xs font-bold mt-1">{errors.subject.message}</p>}
+                                {errors.subject && <p className="field-error mt-1">{errors.subject.message}</p>}
                             </div>
 
                             <div>
@@ -195,7 +191,7 @@ const ContactPage = () => {
                                     className="clay-input min-h-[120px]"
                                     placeholder="Please provide details about your inquiry..."
                                 ></textarea>
-                                {errors.message && <p className="text-red-600 text-xs font-bold mt-1">{errors.message.message}</p>}
+                                {errors.message && <p className="field-error mt-1">{errors.message.message}</p>}
                             </div>
 
                             <button type="submit" className="clay-btn w-full">
@@ -206,12 +202,12 @@ const ContactPage = () => {
                     </div>
 
                     <div className="space-y-6">
-                        <div className="clay-card is-static p-6 space-y-3" style={{ background: 'var(--mint)' }}>
+                        <div className="clay-card is-static p-6 space-y-3" style={{ background: 'var(--tint-primary)' }}>
                             <div className="flex items-center gap-3">
                                 <span className="icon-tile sm plain"><MessageCircle size={18} strokeWidth={2} /></span>
                                 <h3 className="text-xl font-bold">Live Chat Support</h3>
                             </div>
-                            <p className="text-sm text-[var(--text)]/80">
+                            <p className="text-sm text-[var(--muted)]">
                                 Get instant help from our support team for urgent delivery matters.
                             </p>
                             <button className="clay-btn plain sm">Start Live Chat</button>

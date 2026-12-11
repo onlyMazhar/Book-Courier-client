@@ -9,22 +9,19 @@ const CoveragePage = () => {
             zone: "Zone A - Central Dhaka",
             areas: ["Dhanmondi", "Gulshan", "Banani", "Uttara", "Mohammadpur", "Farmgate"],
             deliveryTime: "12-18 hours",
-            fee: "Free delivery",
-            color: "bg-green-500"
+            fee: "Free delivery"
         },
         {
             zone: "Zone B - Extended Areas",
             areas: ["Mirpur", "Bashundhara", "Badda", "Rampura", "Tejgaon", "Wari"],
             deliveryTime: "18-24 hours",
-            fee: "৳30 delivery fee",
-            color: "bg-blue-500"
+            fee: "৳30 delivery fee"
         },
         {
             zone: "Zone C - Outer Areas",
             areas: ["Savar", "Keraniganj", "Narayanganj", "Gazipur", "Tongi", "Demra"],
             deliveryTime: "24-48 hours",
-            fee: "৳50 delivery fee",
-            color: "bg-orange-500"
+            fee: "৳50 delivery fee"
         }
     ];
 
@@ -54,14 +51,14 @@ const CoveragePage = () => {
         }
     ];
 
-    const tileColors = ['pink', 'blue', 'lavender', 'mint'];
-    const zoneBgs = ['var(--mint)', 'var(--blue)', 'var(--pink)'];
+    const tileColors = ['accent', 'secondary', 'primary', 'accent'];
+    const zoneBgs = ['var(--tint-primary)', 'var(--tint-secondary)', 'var(--tint-accent)'];
 
     return (
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-3">
-                    <span className="pill mint">Dhaka Delivery</span>
+                    <span className="pill primary">Dhaka Delivery</span>
                     <h1 className="text-4xl md:text-5xl font-bold">Delivery Coverage</h1>
                     <p className="text-lg text-[var(--muted)]">
                         We deliver books across Dhaka city with fast, reliable service. Check our delivery zones below.
@@ -93,7 +90,7 @@ const CoveragePage = () => {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {deliveryZones.map((zone, index) => (
                             <div key={index} className="clay-card is-static overflow-hidden">
-                                <div className="p-5 border-b-2 border-[var(--text)]" style={{ background: zoneBgs[index % zoneBgs.length] }}>
+                                <div className="p-5 border-b-2 border-[var(--line)]" style={{ background: zoneBgs[index % zoneBgs.length] }}>
                                     <h3 className="text-lg font-bold mb-1">{zone.zone}</h3>
                                     <div className="flex items-center gap-1.5 text-xs font-bold">
                                         <Clock size={14} strokeWidth={2} />
@@ -106,7 +103,7 @@ const CoveragePage = () => {
                                         <p className="font-bold text-xs uppercase text-[var(--muted)] mb-2">Covered Areas</p>
                                         <div className="flex flex-wrap gap-2">
                                             {zone.areas.map((area, idx) => (
-                                                <span key={idx} className="pill lavender text-xs !py-0.5 !px-2.5">
+                                                <span key={idx} className="pill secondary text-xs !py-0.5 !px-2.5">
                                                     {area}
                                                 </span>
                                             ))}

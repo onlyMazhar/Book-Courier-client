@@ -9,12 +9,12 @@ const HowItWorks = () => {
         { id: 4, icon: <CheckCircle />, title: "Enjoy Reading", desc: "Start your adventure and return it when you're done." }
     ];
 
-    const tileColors = ['pink', 'blue', 'lavender', 'mint'];
+    const tileColors = ['accent', 'secondary', 'primary', 'accent'];
 
     return (
         <div>
             <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <span className="pill blue">4 Easy Steps</span>
+                <span className="pill secondary">4 Easy Steps</span>
                 <h2 className="text-3xl md:text-4xl font-bold">How It Works</h2>
                 <p className="text-[var(--muted)]">Getting your favorite books has never been this simple.</p>
             </div>

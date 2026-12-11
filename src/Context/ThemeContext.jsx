@@ -2,6 +2,19 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext();
 
+const getSystemTheme = () => {
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+    }
+    return 'light';
+};
+
+const getSavedTheme = () => {
+    if (typeof window === 'undefined') return null;
+    const saved = localStorage.getItem('theme');
+    return saved === 'light' || saved === 'dark' ? saved : null;
+};
+
 export const useTheme = () => {
     const context = useContext(ThemeContext);
     if (!context) {
@@ -11,35 +24,38 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-    const [theme, setTheme] = useState(() => {
-        // Check localStorage first, then system preference, default to light
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            return savedTheme;
-        }
-        
-        // Check system preference
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            return 'dark';
-        }
-        
-        return 'light';
-    });
+    const [theme, setTheme] = useState(() => getSavedTheme() || getSystemTheme());
 
     useEffect(() => {
-        // Apply theme to document
         document.documentElement.setAttribute('data-theme', theme);
-        
-        // Save to localStorage
-        localStorage.setItem('theme', theme);
     }, [theme]);
 
-    const toggleTheme = () => {
-        setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
+    useEffect(() => {
+        if (!window.matchMedia) return;
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        const handleSystemChange = (event) => {
+            if (!getSavedTheme()) {
+                setTheme(event.matches ? 'dark' : 'light');
+            }
+        };
+
+        mediaQuery.addEventListener('change', handleSystemChange);
+        return () => mediaQuery.removeEventListener('change', handleSystemChange);
+    }, []);
+
+    const selectTheme = (nextTheme) => {
+        localStorage.setItem('theme', nextTheme);
+        setTheme(nextTheme);
     };
 
-    const setLightTheme = () => setTheme('light');
-    const setDarkTheme = () => setTheme('dark');
+    const toggleTheme = () => {
+        const nextTheme = theme === 'light' ? 'dark' : 'light';
+        selectTheme(nextTheme);
+    };
+
+    const setLightTheme = () => selectTheme('light');
+    const setDarkTheme = () => selectTheme('dark');
 
     const value = {
         theme,

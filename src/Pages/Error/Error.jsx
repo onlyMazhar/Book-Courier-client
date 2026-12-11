@@ -7,7 +7,7 @@ export default function NotFound404() {
     return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--page)] px-4 py-12">
             <div className="clay-card is-static max-w-lg w-full p-8 sm:p-10 text-center space-y-5">
-                <span className="pill pink">Error 404</span>
+                <span className="pill accent">Error 404</span>
 
                 <h1 className="text-6xl font-bold">404</h1>
 

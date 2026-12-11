@@ -111,13 +111,13 @@ const BecomeLibrarianPage = () => {
         }
     ];
 
-    const tileColors = ['mint', 'blue', 'pink', 'lavender'];
+    const tileColors = ['primary', 'secondary', 'accent', 'primary'];
 
     return (
         <div className="py-12">
             <Container>
                 <div className="text-center max-w-3xl mx-auto py-8 space-y-4">
-                    <span className="pill mint">Join the Network</span>
+                    <span className="pill primary">Join the Network</span>
                     <h1 className="text-4xl md:text-5xl font-bold">Become a Librarian</h1>
                     <p className="text-lg text-[var(--muted)] leading-relaxed">
                         Turn your book collection into a source of income while helping your community access great books.
@@ -155,7 +155,7 @@ const BecomeLibrarianPage = () => {
 
                     <div className="max-w-2xl mx-auto clay-card is-static p-6 space-y-3">
                         {requirements.map((requirement, index) => (
-                            <div key={index} className="flex items-center gap-3 py-2 border-b border-[#e2e8f0] last:border-b-0">
+                            <div key={index} className="flex items-center gap-3 py-2 border-b border-[var(--border-subtle)] last:border-b-0">
                                 <CheckCircle size={20} strokeWidth={2} className="text-[var(--primary)] shrink-0" />
                                 <span className="font-semibold text-sm">{requirement}</span>
                             </div>

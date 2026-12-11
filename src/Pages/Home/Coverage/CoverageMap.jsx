@@ -99,7 +99,7 @@ const CoverageMap = () => {
         <div>
             {/* Section Header */}
             <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-                <span className="pill mint">
+                <span className="pill primary">
                     <Truck size={14} strokeWidth={2} />
                     Fast Delivery Across Dhaka
                 </span>
@@ -142,10 +142,10 @@ const CoverageMap = () => {
             {/* Map Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
                 {[
-                    { label: "Active Hubs", val: "75+", bg: "var(--pink)" },
-                    { label: "Delivery Time", val: "24h", bg: "var(--blue)" },
-                    { label: "Riders", val: "100+", bg: "var(--lavender)" },
-                    { label: "Satisfaction", val: "99%", bg: "var(--mint)" },
+                    { label: "Active Hubs", val: "75+" },
+                    { label: "Delivery Time", val: "24h" },
+                    { label: "Riders", val: "100+" },
+                    { label: "Satisfaction", val: "99%" },
                 ].map((stat, i) => (
                     <div key={i} className="soft-card text-center !p-5">
                         <p className="font-title text-3xl font-bold">{stat.val}</p>

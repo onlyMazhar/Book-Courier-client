@@ -25,8 +25,7 @@ const BookHighlights = () => {
                     price: "৳520",
                     badge: "Self-Help #1"
                 }
-            ],
-            color: "bg-red-500"
+            ]
         },
         {
             id: 2,
@@ -49,8 +48,7 @@ const BookHighlights = () => {
                     price: "৳590",
                     badge: "Goodreads Choice"
                 }
-            ],
-            color: "bg-yellow-500"
+            ]
         },
         {
             id: 3,
@@ -73,17 +71,16 @@ const BookHighlights = () => {
                     price: "৳480",
                     badge: "Mystery Hit"
                 }
-            ],
-            color: "bg-green-500"
+            ]
         }
     ];
 
-    const tileColors = ['pink', 'star', 'mint'];
+    const tileColors = ['accent', 'secondary', 'primary'];
 
     return (
         <div>
             <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <span className="pill star">
+                <span className="pill accent">
                     <Star size={14} strokeWidth={2} />
                     Featured Collections
                 </span>
@@ -111,7 +108,7 @@ const BookHighlights = () => {
                                     <img 
                                         src={book.image} 
                                         alt={book.title}
-                                        className="w-16 h-24 object-cover rounded-xl border-2 border-[var(--text)] shrink-0"
+                                        className="w-16 h-24 object-cover rounded-xl border-2 border-[var(--line)] shrink-0"
                                     />
                                     <div className="flex-1 min-w-0 space-y-1">
                                         <span className="pill plain text-[11px] !py-0.5 !px-2">{book.badge}</span>

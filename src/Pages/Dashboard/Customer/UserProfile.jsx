@@ -42,14 +42,14 @@ const Profile = () => {
         }
     };
 
-    if (loading || isRoleLoading) return <div className="clay-card is-static h-80 max-w-lg mx-auto mt-10 animate-pulse bg-[#e2e8f0]" />;
+    if (loading || isRoleLoading) return <div className="clay-card is-static h-80 max-w-lg mx-auto mt-10 animate-pulse bg-[var(--skeleton)]" />;
 
     return (
         <div className="py-8 max-w-lg mx-auto">
             <div className="clay-card is-static overflow-hidden">
                 {!isEditing ? (
                     <div className="p-8 flex flex-col items-center text-center space-y-4">
-                        <div className="w-28 h-28 rounded-2xl border-[3px] border-[var(--text)] overflow-hidden bg-[var(--page)] flex items-center justify-center">
+                        <div className="w-28 h-28 rounded-2xl border-[3px] border-[var(--line)] overflow-hidden bg-[var(--page)] flex items-center justify-center">
                             {user?.photoURL ? (
                                 <img src={user.photoURL} alt="profile" className="w-full h-full object-cover" />
                             ) : (
@@ -77,7 +77,7 @@ const Profile = () => {
                                 type="text"
                                 className="clay-input"
                             />
-                            {errors.name && <p className="text-red-600 text-xs font-bold mt-1">{errors.name.message}</p>}
+                            {errors.name && <p className="field-error mt-1">{errors.name.message}</p>}
                         </div>
 
                         <div>
@@ -102,7 +102,7 @@ const Profile = () => {
                         </div>
                     </form>
                 )}
-                <div className="p-4 border-t-2 border-[var(--text)] text-center flex items-center justify-center gap-2" style={{ background: 'var(--lavender)' }}>
+                <div className="p-4 border-t-2 border-[var(--line)] text-center flex items-center justify-center gap-2" style={{ background: 'var(--tint-secondary)' }}>
                     <span className="font-bold text-sm">Role:</span>
                     <span className="pill plain text-xs uppercase">{role}</span>
                 </div>

@@ -50,7 +50,7 @@ const MyInvoices = () => {
                                     <p className="text-xs text-[var(--muted)] truncate">{invoice.writtenBy}</p>
                                 </div>
                             )}
-                            <span className={`pill text-xs ${invoice.status === 'Paid' ? '' : 'lavender'}`}>
+                            <span className={`pill text-xs ${invoice.status === 'Paid' ? '' : 'secondary'}`}>
                                 {invoice.status}
                             </span>
                         </div>
@@ -62,7 +62,7 @@ const MyInvoices = () => {
                             </code>
                         </div>
 
-                        <div className="pt-3 border-t border-[#e2e8f0] flex justify-between items-end mt-auto">
+                        <div className="pt-3 border-t border-[var(--border-subtle)] flex justify-between items-end mt-auto">
                             <div>
                                 <p className="text-[11px] text-[var(--muted)] uppercase font-bold">Total Amount</p>
                                 <p className="font-title text-2xl font-bold">৳{invoice.price.toLocaleString()}</p>

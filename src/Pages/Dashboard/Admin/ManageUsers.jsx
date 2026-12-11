@@ -32,9 +32,9 @@ const ManageUsers = () => {
 
     const getRolePillClass = (role) => {
         switch (role) {
-            case 'admin': return 'pink';
-            case 'librarian': return 'blue';
-            default: return 'lavender';
+            case 'admin': return 'accent';
+            case 'librarian': return 'secondary';
+            default: return 'primary';
         }
     };
 
@@ -48,7 +48,7 @@ const ManageUsers = () => {
 
     if (isLoading) return (
         <div className="flex flex-col justify-center items-center min-h-[50vh] gap-3">
-            <div className="icon-tile lavender animate-pulse">
+            <div className="icon-tile secondary animate-pulse">
                 <Users size={24} strokeWidth={2} />
             </div>
             <p className="font-bold text-[var(--muted)]">Loading user directory...</p>
@@ -60,12 +60,12 @@ const ManageUsers = () => {
             {/* Header Section */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <span className="pill pink mb-2">Admin Control</span>
+                    <span className="pill accent mb-2">Admin Control</span>
                     <h1 className="text-2xl sm:text-3xl font-bold">User Management</h1>
                     <p className="text-sm text-[var(--muted)] mt-1">Control permissions and assign roles to platform members</p>
                 </div>
                 <div className="clay-card is-static px-5 py-4 flex items-center gap-3 self-start">
-                    <div className="icon-tile mint">
+                    <div className="icon-tile primary">
                         <Users size={22} strokeWidth={2} />
                     </div>
                     <div>
@@ -78,21 +78,21 @@ const ManageUsers = () => {
             {/* Role Summary Stat Tiles */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div className="clay-card is-static p-5 flex items-center gap-4">
-                    <div className="icon-tile pink"><Crown size={22} strokeWidth={2} /></div>
+                    <div className="icon-tile accent"><Crown size={22} strokeWidth={2} /></div>
                     <div>
                         <p className="font-title text-2xl font-bold">{validUsers.filter(u => u.role === 'admin').length}</p>
                         <p className="text-xs font-bold text-[var(--muted)]">Admins</p>
                     </div>
                 </div>
                 <div className="clay-card is-static p-5 flex items-center gap-4">
-                    <div className="icon-tile blue"><BookOpen size={22} strokeWidth={2} /></div>
+                    <div className="icon-tile secondary"><BookOpen size={22} strokeWidth={2} /></div>
                     <div>
                         <p className="font-title text-2xl font-bold">{validUsers.filter(u => u.role === 'librarian').length}</p>
                         <p className="text-xs font-bold text-[var(--muted)]">Librarians</p>
                     </div>
                 </div>
                 <div className="clay-card is-static p-5 flex items-center gap-4">
-                    <div className="icon-tile lavender"><UserIcon size={22} strokeWidth={2} /></div>
+                    <div className="icon-tile primary"><UserIcon size={22} strokeWidth={2} /></div>
                     <div>
                         <p className="font-title text-2xl font-bold">{validUsers.filter(u => u.role === 'user').length}</p>
                         <p className="text-xs font-bold text-[var(--muted)]">Users</p>
@@ -120,7 +120,7 @@ const ManageUsers = () => {
                                                 <img
                                                     src={user.image || "https://ui-avatars.com/api/?name=" + encodeURIComponent(user.name) + "&background=random"}
                                                     alt={user.name}
-                                                    className="w-11 h-11 rounded-xl object-cover border-2 border-[var(--text)] shrink-0"
+                                                    className="w-11 h-11 rounded-xl object-cover border-2 border-[var(--line)] shrink-0"
                                                 />
                                                 <div className="min-w-0">
                                                     <p className="font-bold text-sm truncate">
@@ -141,7 +141,7 @@ const ManageUsers = () => {
                                                 <button
                                                     disabled={user.role === 'admin'}
                                                     onClick={() => updateRole(user._id, 'admin')}
-                                                    className="clay-btn pink sm"
+                                                    className="clay-btn tint-accent sm"
                                                 >
                                                     <Crown size={14} strokeWidth={2} />
                                                     {user.role === 'admin' ? 'Admin' : 'Make Admin'}
@@ -164,7 +164,7 @@ const ManageUsers = () => {
                 </div>
             ) : (
                 <div className="clay-card is-static p-10 text-center space-y-2">
-                    <div className="icon-tile lavender mx-auto"><Users size={24} strokeWidth={2} /></div>
+                    <div className="icon-tile secondary mx-auto"><Users size={24} strokeWidth={2} /></div>
                     <h3 className="text-xl font-bold">No users found</h3>
                     <p className="text-sm text-[var(--muted)]">No users have registered yet.</p>
                 </div>

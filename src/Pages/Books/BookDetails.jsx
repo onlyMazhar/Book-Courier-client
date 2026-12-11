@@ -169,11 +169,11 @@ const BookDetails = () => {
             <Container>
                 <div className="py-12">
                     <div className="animate-pulse grid grid-cols-1 lg:grid-cols-2 gap-10">
-                        <div className="aspect-[2/3] bg-[#e2e8f0] rounded-3xl border-2 border-[var(--text)]" />
+                        <div className="aspect-[2/3] bg-[var(--skeleton)] rounded-3xl border-2 border-[var(--line)]" />
                         <div className="space-y-4">
-                            <div className="h-8 bg-[#e2e8f0] rounded-xl w-3/4" />
-                            <div className="h-6 bg-[#e2e8f0] rounded-xl w-1/2" />
-                            <div className="h-32 bg-[#e2e8f0] rounded-2xl" />
+                            <div className="h-8 bg-[var(--skeleton)] rounded-xl w-3/4" />
+                            <div className="h-6 bg-[var(--skeleton)] rounded-xl w-1/2" />
+                            <div className="h-32 bg-[var(--skeleton)] rounded-2xl" />
                         </div>
                     </div>
                 </div>
@@ -214,7 +214,7 @@ const BookDetails = () => {
                     {/* Left: Images */}
                     <div className="space-y-4">
                         <div className="clay-card is-static p-4">
-                            <div className="relative aspect-[2/3] max-h-[540px] mx-auto rounded-2xl overflow-hidden border-2 border-[var(--text)] bg-[var(--page)]">
+                            <div className="relative aspect-[2/3] max-h-[540px] mx-auto rounded-2xl overflow-hidden border-2 border-[var(--line)] bg-[var(--page)]">
                                 <img
                                     src={images[currentImageIndex] || 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=600'}
                                     alt={name}
@@ -252,7 +252,7 @@ const BookDetails = () => {
                                         key={index}
                                         onClick={() => setCurrentImageIndex(index)}
                                         className={`shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 cursor-pointer ${
-                                            index === currentImageIndex ? 'border-[var(--primary)]' : 'border-[var(--text)]'
+                                            index === currentImageIndex ? 'border-[var(--primary)]' : 'border-[var(--line)]'
                                         }`}
                                     >
                                         <img src={img} alt={`${name} ${index + 1}`} className="w-full h-full object-cover" />
@@ -267,7 +267,7 @@ const BookDetails = () => {
                         <div className="flex flex-wrap items-center gap-2">
                             <span className="pill">{category}</span>
                             {quantity < 5 && (
-                                <span className="pill pink">Only {quantity} left</span>
+                                <span className="pill accent">Only {quantity} left</span>
                             )}
                         </div>
 
@@ -279,15 +279,15 @@ const BookDetails = () => {
                         </div>
 
                         {/* Rating */}
-                        <div className="flex items-center gap-3 py-3 border-y border-[#e2e8f0]">
+                        <div className="flex items-center gap-3 py-3 border-y border-[var(--border-subtle)]">
                             <div className="flex items-center gap-1">
                                 {[...Array(5)].map((_, i) => (
                                     <Star 
                                         key={i} 
                                         size={18} 
                                         strokeWidth={2}
-                                        fill={i < Math.floor(rating) ? 'var(--star)' : 'none'}
-                                        color="var(--text)"
+                                        fill={i < Math.floor(rating) ? 'var(--accent)' : 'none'}
+                                        color="var(--line)"
                                     />
                                 ))}
                                 <span className="ml-1.5 font-bold">{rating}</span>
@@ -298,7 +298,7 @@ const BookDetails = () => {
                         </div>
 
                         {/* Price */}
-                        <div className="rounded-2xl p-5 border-2 border-[var(--text)]" style={{ background: 'var(--page)' }}>
+                        <div className="rounded-2xl p-5 border-2 border-[var(--line)]" style={{ background: 'var(--page)' }}>
                             <div className="flex items-baseline gap-2 mb-1">
                                 <span className="font-title text-3xl font-bold">৳{price}</span>
                                 <span className="text-[var(--muted)] font-semibold">/week</span>
@@ -313,7 +313,7 @@ const BookDetails = () => {
                             </button>
                             <button 
                                 onClick={handleWishlist}
-                                className="clay-btn pink !px-4"
+                                className="clay-btn tint-accent !px-4"
                                 title="Add to Wishlist"
                                 aria-label="Add to Wishlist"
                             >
@@ -351,10 +351,10 @@ const BookDetails = () => {
 
                         {/* Librarian Info */}
                         {librarian && (
-                            <div className="rounded-2xl p-4 border-2 border-[var(--text)] flex items-center gap-4" style={{ background: 'var(--lavender)' }}>
+                            <div className="rounded-2xl p-4 border-2 border-[var(--line)] flex items-center gap-4" style={{ background: 'var(--tint-secondary)' }}>
                                 <img 
                                     src={librarian.photo || `https://ui-avatars.com/api/?name=${librarian.name}&background=random`} 
-                                    className="w-12 h-12 rounded-full object-cover border-2 border-[var(--text)] bg-white" 
+                                    className="w-12 h-12 rounded-full object-cover border-2 border-[var(--line)] bg-[var(--bg)]" 
                                     alt={librarian.name} 
                                 />
                                 <div>
@@ -377,7 +377,7 @@ const BookDetails = () => {
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`clay-btn sm ${activeTab === tab.id ? 'mint' : 'plain'}`}
+                                className={`clay-btn sm ${activeTab === tab.id ? 'tint-primary' : 'plain'}`}
                             >
                                 {tab.icon}
                                 {tab.label}
@@ -395,21 +395,21 @@ const BookDetails = () => {
                                 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                                     <div className="soft-card !p-4 flex items-center gap-3">
-                                        <span className="icon-tile sm mint"><Shield size={18} strokeWidth={2} /></span>
+                                        <span className="icon-tile sm primary"><Shield size={18} strokeWidth={2} /></span>
                                         <div>
                                             <h4 className="font-bold text-sm">Quality Guaranteed</h4>
                                             <p className="text-xs text-[var(--muted)]">Verified condition</p>
                                         </div>
                                     </div>
                                     <div className="soft-card !p-4 flex items-center gap-3">
-                                        <span className="icon-tile sm blue"><Truck size={18} strokeWidth={2} /></span>
+                                        <span className="icon-tile sm secondary"><Truck size={18} strokeWidth={2} /></span>
                                         <div>
                                             <h4 className="font-bold text-sm">Fast Delivery</h4>
                                             <p className="text-xs text-[var(--muted)]">Within 24 hours</p>
                                         </div>
                                     </div>
                                     <div className="soft-card !p-4 flex items-center gap-3">
-                                        <span className="icon-tile sm lavender"><RotateCcw size={18} strokeWidth={2} /></span>
+                                        <span className="icon-tile sm accent"><RotateCcw size={18} strokeWidth={2} /></span>
                                         <div>
                                             <h4 className="font-bold text-sm">Easy Returns</h4>
                                             <p className="text-xs text-[var(--muted)]">7-day return policy</p>
@@ -424,37 +424,37 @@ const BookDetails = () => {
                                 <h3 className="text-2xl font-bold mb-6">Book Details</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
                                     <div className="space-y-3">
-                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                        <div className="flex justify-between py-2.5 border-b border-[var(--border-subtle)]">
                                             <span className="text-[var(--muted)] font-semibold">Author</span>
                                             <span className="font-bold">{author}</span>
                                         </div>
-                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                        <div className="flex justify-between py-2.5 border-b border-[var(--border-subtle)]">
                                             <span className="text-[var(--muted)] font-semibold">Category</span>
                                             <span className="font-bold">{category}</span>
                                         </div>
-                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                        <div className="flex justify-between py-2.5 border-b border-[var(--border-subtle)]">
                                             <span className="text-[var(--muted)] font-semibold">Condition</span>
                                             <span className="pill text-xs">Excellent</span>
                                         </div>
-                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                        <div className="flex justify-between py-2.5 border-b border-[var(--border-subtle)]">
                                             <span className="text-[var(--muted)] font-semibold">Language</span>
                                             <span className="font-bold">English</span>
                                         </div>
                                     </div>
                                     <div className="space-y-3">
-                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                        <div className="flex justify-between py-2.5 border-b border-[var(--border-subtle)]">
                                             <span className="text-[var(--muted)] font-semibold">Rental Period</span>
                                             <span className="font-bold">1-4 weeks</span>
                                         </div>
-                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                        <div className="flex justify-between py-2.5 border-b border-[var(--border-subtle)]">
                                             <span className="text-[var(--muted)] font-semibold">Format</span>
                                             <span className="font-bold">Paperback</span>
                                         </div>
-                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                        <div className="flex justify-between py-2.5 border-b border-[var(--border-subtle)]">
                                             <span className="text-[var(--muted)] font-semibold">Availability</span>
                                             <span className="font-bold">{quantity} copies</span>
                                         </div>
-                                        <div className="flex justify-between py-2.5 border-b border-[#e2e8f0]">
+                                        <div className="flex justify-between py-2.5 border-b border-[var(--border-subtle)]">
                                             <span className="text-[var(--muted)] font-semibold">Location</span>
                                             <span className="font-bold">Dhaka</span>
                                         </div>
@@ -467,15 +467,15 @@ const BookDetails = () => {
                             <div>
                                 <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                                     <h3 className="text-2xl font-bold">Customer Reviews</h3>
-                                    <span className="pill star">{rating} / 5</span>
+                                    <span className="pill accent">{rating} / 5</span>
                                 </div>
 
                                 <div className="space-y-5">
                                     {mockReviews.map((review) => (
-                                        <div key={review.id} className="border-b border-[#e2e8f0] pb-5 last:border-b-0">
+                                        <div key={review.id} className="border-b border-[var(--border-subtle)] pb-5 last:border-b-0">
                                             <div className="flex items-center justify-between gap-3 mb-2">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="icon-tile sm blue font-title font-bold">
+                                                    <div className="icon-tile sm secondary font-title font-bold">
                                                         {review.user?.[0] || 'R'}
                                                     </div>
                                                     <div>
@@ -486,8 +486,8 @@ const BookDetails = () => {
                                                                     key={i} 
                                                                     size={12} 
                                                                     strokeWidth={2}
-                                                                    fill={i < review.rating ? 'var(--star)' : 'none'}
-                                                                    color="var(--text)"
+                                                                    fill={i < review.rating ? 'var(--accent)' : 'none'}
+                                                                    color="var(--line)"
                                                                 />
                                                             ))}
                                                             {review.verified && (
@@ -535,7 +535,7 @@ const BookDetails = () => {
 
                 {/* Order Modal */}
                 <dialog id="pay_modal" className="modal modal-bottom sm:modal-middle">
-                    <div className="clay-card is-static w-full max-w-md p-6 sm:p-8 bg-white">
+                    <div className="clay-card is-static w-full max-w-md p-6 sm:p-8 bg-[var(--bg)]">
                         <h3 className="text-2xl font-bold mb-5">Confirm Your Order</h3>
                         <form onSubmit={handleSubmit(handleOrder)} className="space-y-4">
                             <div>
