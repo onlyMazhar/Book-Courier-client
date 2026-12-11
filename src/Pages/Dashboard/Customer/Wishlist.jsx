@@ -17,10 +17,10 @@ const Wishlist = () => {
         enabled: !!user?.email
     });
 
-    if (isLoading) return <Loader />;
+    if (isLoading) return <div className="dashboard-page"><Loader /></div>;
 
     return (
-        <div className="space-y-6">
+        <div className="dashboard-page">
             <div>
                 <h1 className="text-2xl sm:text-3xl font-bold">My Wishlist</h1>
                 <p className="text-sm text-[var(--muted)]">Books you saved to read later</p>

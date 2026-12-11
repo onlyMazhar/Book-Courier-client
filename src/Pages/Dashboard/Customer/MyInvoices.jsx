@@ -22,19 +22,25 @@ const MyInvoices = () => {
     // console.log(data)
 
     if (loading) {
-        return <p className="text-center mt-10 font-bold text-[var(--muted)]">Loading invoices...</p>;
+        return (
+            <div className="dashboard-page">
+                <p className="text-center mt-10 font-bold text-[var(--muted)]">Loading invoices...</p>
+            </div>
+        );
     }
 
     if (!invoices.length) {
         return (
-            <div className="clay-card is-static max-w-md mx-auto mt-10 p-8 text-center">
-                <p className="font-bold text-lg">No payments found</p>
+            <div className="dashboard-page">
+                <div className="clay-card is-static max-w-md mx-auto mt-10 p-8 text-center">
+                    <p className="font-bold text-lg">No payments found</p>
+                </div>
             </div>
         );
     }
 
     return (
-        <div className="space-y-6">
+        <div className="dashboard-page">
             <div>
                 <h1 className="text-2xl sm:text-3xl font-bold">Invoices</h1>
                 <p className="text-sm text-[var(--muted)] mt-1">Manage and track your recent transactions.</p>

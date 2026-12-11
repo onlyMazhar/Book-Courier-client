@@ -171,7 +171,7 @@ const DashboardLayout = () => {
             </aside>
 
             {/* Main */}
-            <main className={`pt-20 p-4 sm:p-6 lg:p-8 transition-all min-h-screen bg-[var(--page)] ${sidebarOpen ? 'md:ml-64' : ''}`}>
+            <main className={`pt-20 px-4 pb-6 sm:px-6 lg:pt-24 lg:px-8 lg:pb-8 transition-all min-h-screen bg-[var(--page)] ${sidebarOpen ? 'md:ml-64' : ''}`}>
                 <Outlet />
             </main>
         </div>

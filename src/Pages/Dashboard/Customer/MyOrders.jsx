@@ -25,7 +25,7 @@ const MyOrders = () => {
     // console.log(books)
 
     return (
-        <div className="space-y-6">
+        <div className="dashboard-page">
             <div>
                 <h1 className="text-2xl sm:text-3xl font-bold">My Orders</h1>
                 <p className="text-sm text-[var(--muted)]">Track your rentals, complete payments, or cancel pending orders</p>

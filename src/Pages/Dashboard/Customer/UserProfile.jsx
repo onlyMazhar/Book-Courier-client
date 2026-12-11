@@ -42,11 +42,20 @@ const Profile = () => {
         }
     };
 
-    if (loading || isRoleLoading) return <div className="clay-card is-static h-80 max-w-lg mx-auto mt-10 animate-pulse bg-[var(--skeleton)]" />;
+    if (loading || isRoleLoading) {
+        return (
+            <div className="dashboard-center">
+                <div className="m-auto w-full max-w-lg py-4">
+                    <div className="clay-card is-static h-80 animate-pulse bg-[var(--skeleton)]" />
+                </div>
+            </div>
+        );
+    }
 
     return (
-        <div className="py-8 max-w-lg mx-auto">
-            <div className="clay-card is-static overflow-hidden">
+        <div className="dashboard-center">
+            <div className="m-auto w-full max-w-lg py-4">
+                <div className="clay-card is-static overflow-hidden">
                 {!isEditing ? (
                     <div className="p-8 flex flex-col items-center text-center space-y-4">
                         <div className="w-28 h-28 rounded-2xl border-[3px] border-[var(--line)] overflow-hidden bg-[var(--page)] flex items-center justify-center">
@@ -105,6 +114,7 @@ const Profile = () => {
                 <div className="p-4 border-t-2 border-[var(--line)] text-center flex items-center justify-center gap-2" style={{ background: 'var(--tint-secondary)' }}>
                     <span className="font-bold text-sm">Role:</span>
                     <span className="pill plain text-xs uppercase">{role}</span>
+                </div>
                 </div>
             </div>
         </div>
