@@ -4,12 +4,12 @@ import {
     CircleUserRound, ShoppingBag,
     Heart, X
 } from 'lucide-react';
-import { Link, NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useAuth } from '../Hooks/useAuth';
 import useRole from '../Hooks/useRole';
 import Logo from '../Components/Logo';
 import ThemeToggle from '../Components/ThemeToggle';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const roleBasedMenu = {
     user: [
@@ -38,11 +38,51 @@ const roleBasedMenu = {
 
 
 const DashboardLayout = () => {
+    const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 768 : false);
     const [sidebarOpen, setSidebarOpen] = useState(typeof window !== 'undefined' ? window.innerWidth >= 768 : true);
     const [userMenuOpen, setUserMenuOpen] = useState(false);
 
     const { user, userLogout } = useAuth();
     const [role, isRoleLoading] = useRole();
+    const location = useLocation();
+    const menuToggleRef = useRef(null);
+
+    useEffect(() => {
+        const mediaQuery = window.matchMedia('(max-width: 767px)');
+        const handleChange = (event) => {
+            setIsMobile(event.matches);
+            setSidebarOpen(!event.matches);
+        };
+        mediaQuery.addEventListener('change', handleChange);
+        return () => mediaQuery.removeEventListener('change', handleChange);
+    }, []);
+
+    useEffect(() => {
+        setUserMenuOpen(false);
+        if (isMobile) {
+            setSidebarOpen(false);
+        }
+    }, [location, isMobile]);
+
+    useEffect(() => {
+        if (!isMobile || !sidebarOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                setSidebarOpen(false);
+                menuToggleRef.current?.focus();
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isMobile, sidebarOpen]);
 
     if (isRoleLoading) {
         return (
@@ -55,6 +95,8 @@ const DashboardLayout = () => {
     const sidebarMenu = roleBasedMenu[role] || [];
     const toggleSidebar = () => setSidebarOpen(prev => !prev);
     const handleUserLogout = () => {
+        if (isMobile) setSidebarOpen(false);
+        setUserMenuOpen(false);
         userLogout();
     };
 
@@ -64,9 +106,13 @@ const DashboardLayout = () => {
             <header className="fixed top-0 left-0 right-0 h-16 bg-[var(--bg)] border-b-[3px] border-[var(--line)] px-4 flex items-center justify-between z-50">
                 <div className="flex items-center gap-3">
                     <button
+                        ref={menuToggleRef}
+                        type="button"
                         onClick={toggleSidebar}
                         className="clay-btn plain sm !p-0 w-10 h-10"
                         aria-label="Toggle sidebar"
+                        aria-expanded={sidebarOpen}
+                        aria-controls="dashboard-sidebar"
                     >
                         {sidebarOpen ? <ChevronLeft size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
                     </button>
@@ -128,20 +174,33 @@ const DashboardLayout = () => {
             </header>
 
             {/* Mobile Drawer Backdrop */}
-            {sidebarOpen && (
-                <div
-                    className="fixed inset-0 bg-[var(--backdrop)] z-30 md:hidden"
-                    onClick={() => setSidebarOpen(false)}
-                />
-            )}
+            <div
+                className={`dashboard-drawer-backdrop md:hidden ${isMobile && sidebarOpen ? 'is-open' : ''}`}
+                onClick={() => setSidebarOpen(false)}
+                aria-hidden="true"
+            />
 
-            {/* Sidebar with 3px right border */}
-            <aside className={`fixed z-40 top-16 left-0 bottom-0 bg-[var(--bg)] border-r-[3px] border-[var(--line)] w-64 sidebar-transition flex flex-col justify-between ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+            {/* Floating Mobile Drawer / Desktop Sidebar */}
+            <aside
+                id="dashboard-sidebar"
+                aria-label="Dashboard navigation"
+                aria-hidden={!sidebarOpen}
+                inert={!sidebarOpen}
+                className={`dashboard-drawer ${sidebarOpen ? 'is-open' : ''}`}
+            >
                 <nav className="p-4 space-y-1.5 overflow-y-auto">
-                    <div className="flex items-center justify-between md:hidden pb-2 mb-2 border-b border-[var(--border-subtle)]">
+                    <div className="flex items-center justify-between md:hidden pb-3 mb-2 border-b-2 border-[var(--border-subtle)]">
                         <span className="text-xs font-bold uppercase text-[var(--muted)]">Menu</span>
-                        <button onClick={() => setSidebarOpen(false)} className="p-1" aria-label="Close menu">
-                            <X size={18} strokeWidth={2} />
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setSidebarOpen(false);
+                                menuToggleRef.current?.focus();
+                            }}
+                            className="clay-btn plain sm !p-0 w-8 h-8"
+                            aria-label="Close menu"
+                        >
+                            <X size={16} strokeWidth={2} />
                         </button>
                     </div>
                     {sidebarMenu.map(({ label, path, icon }) => (
@@ -150,7 +209,7 @@ const DashboardLayout = () => {
                             to={path}
                             end
                             onClick={() => {
-                                if (window.innerWidth < 768) setSidebarOpen(false);
+                                if (isMobile) setSidebarOpen(false);
                             }}
                             className={({ isActive }) =>
                                 `clay-nav-item text-sm ${isActive ? 'is-active' : ''}`

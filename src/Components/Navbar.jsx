@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import Container from './Container';
 import Logo from './Logo';
@@ -30,6 +30,7 @@ const Navbar = () => {
     const { user, userLogout } = useAuth();
     const [role, isRoleLoading] = useRole();
     const location = useLocation();
+    const menuButtonRef = useRef(null);
 
     // Handle scroll effect
     useEffect(() => {
@@ -43,6 +44,36 @@ const Navbar = () => {
         setMobileMenuOpen(false);
         setUserMenuOpen(false);
     }, [location]);
+
+    // Close mobile menu on Escape, lock page scroll while open, and close when resizing to desktop
+    useEffect(() => {
+        if (!mobileMenuOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                setMobileMenuOpen(false);
+                menuButtonRef.current?.focus();
+            }
+        };
+
+        const handleResize = () => {
+            if (window.innerWidth >= 1024) {
+                setMobileMenuOpen(false);
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        window.addEventListener('resize', handleResize);
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', handleKeyDown);
+            window.removeEventListener('resize', handleResize);
+        };
+    }, [mobileMenuOpen]);
 
     const handleLogout = () => {
         userLogout();
@@ -119,6 +150,7 @@ const Navbar = () => {
         }`;
 
     return (
+        <>
         <header className="sticky top-0 w-full z-50 pt-3 pb-2 bg-[var(--page)]/90 backdrop-blur-sm">
             <Container>
                 <nav className={`clay-card is-static px-4 sm:px-6 transition-all ${scrolled ? 'py-2.5' : 'py-3'}`}>
@@ -261,55 +293,93 @@ const Navbar = () => {
 
                             {/* Mobile Menu Button */}
                             <button
-                                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                                ref={menuButtonRef}
+                                type="button"
+                                onClick={() => {
+                                    setUserMenuOpen(false);
+                                    setMobileMenuOpen((prev) => !prev);
+                                }}
                                 className="clay-btn plain sm !p-0 w-10 h-10 lg:hidden"
                                 aria-label="Toggle menu"
+                                aria-expanded={mobileMenuOpen}
+                                aria-controls="mobile-nav-menu"
                             >
                                 {mobileMenuOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
                             </button>
                         </div>
                     </div>
-
-                    {/* Mobile Menu */}
-                    {mobileMenuOpen && (
-                        <div className="lg:hidden mt-4 pt-4 border-t-2 border-[var(--line)]">
-                            <div className="flex flex-col space-y-2">
-                                {currentLinks.map((link) => (
-                                    <NavLink
-                                        key={link.to}
-                                        to={link.to}
-                                        end={link.end}
-                                        className={({ isActive }) =>
-                                            `clay-nav-item ${isActive ? 'is-active' : ''}`
-                                        }
-                                    >
-                                        {link.label}
-                                    </NavLink>
-                                ))}
-
-                                {user && role === 'user' && (
-                                    <>
-                                        <hr className="my-1 border-[var(--border-subtle)]" />
-                                        <Link to="/dashboard/wishlist" className="clay-nav-item">
-                                            Wishlist
-                                        </Link>
-                                        <Link to="/dashboard/my-orders" className="clay-nav-item">
-                                            My Orders
-                                        </Link>
-                                    </>
-                                )}
-
-                                {!user && (
-                                    <Link to="/login" className="clay-btn plain sm mt-2">
-                                        Log in
-                                    </Link>
-                                )}
-                            </div>
-                        </div>
-                    )}
                 </nav>
             </Container>
         </header>
+
+        {/* Mobile Menu Backdrop */}
+        <div
+            className={`mobile-menu-backdrop lg:hidden ${mobileMenuOpen ? 'is-open' : ''}`}
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+        />
+
+        {/* Floating Mobile Menu Panel */}
+        <div
+            id="mobile-nav-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            aria-hidden={!mobileMenuOpen}
+            inert={!mobileMenuOpen}
+            className={`mobile-menu-panel lg:hidden p-5 ${mobileMenuOpen ? 'is-open' : ''}`}
+        >
+            <div className="flex items-center justify-between pb-3 mb-3 border-b-2 border-[var(--border-subtle)]">
+                <Logo />
+                <button
+                    type="button"
+                    onClick={() => {
+                        setMobileMenuOpen(false);
+                        menuButtonRef.current?.focus();
+                    }}
+                    className="clay-btn plain sm !p-0 w-10 h-10"
+                    aria-label="Close menu"
+                >
+                    <X size={20} strokeWidth={2} />
+                </button>
+            </div>
+
+            <nav className="flex flex-col space-y-1.5">
+                {currentLinks.map((link) => (
+                    <NavLink
+                        key={link.to}
+                        to={link.to}
+                        end={link.end}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={({ isActive }) =>
+                            `clay-nav-item ${isActive ? 'is-active' : ''}`
+                        }
+                    >
+                        {link.label}
+                    </NavLink>
+                ))}
+
+                {!user && (
+                    <div className="pt-3 mt-2 border-t-2 border-[var(--border-subtle)] flex flex-col gap-2">
+                        <Link
+                            to="/login"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="clay-btn plain sm w-full"
+                        >
+                            Log in
+                        </Link>
+                        <Link
+                            to="/register"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="clay-btn sm w-full"
+                        >
+                            Sign Up
+                        </Link>
+                    </div>
+                )}
+            </nav>
+        </div>
+        </>
     );
 };
 

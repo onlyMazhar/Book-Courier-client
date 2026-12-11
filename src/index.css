@@ -408,10 +408,123 @@
       min-height: calc(100dvh - 8rem);
     }
   }
-}
 
-.sidebar-transition {
-  transition: width 250ms ease-in-out, transform 250ms ease-in-out;
+  /* Floating mobile hamburger menu (Navbar) */
+  .edu-platform .mobile-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: var(--backdrop);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 250ms ease-out, visibility 0s linear 250ms;
+  }
+  .edu-platform .mobile-menu-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 250ms ease-out, visibility 0s linear 0s;
+  }
+
+  .edu-platform .mobile-menu-panel {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    margin-left: auto;
+    max-width: 24rem;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    z-index: 90;
+    background: var(--bg);
+    border: 3px solid var(--line);
+    box-shadow: 6px 6px 0 var(--shadow), inset 0 -4px 0 var(--inset-shadow);
+    border-radius: 24px;
+    opacity: 0;
+    transform: translateY(-12px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 250ms ease-out, transform 250ms ease-out, visibility 0s linear 250ms;
+  }
+  .edu-platform .mobile-menu-panel.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 250ms ease-out, transform 250ms ease-out, visibility 0s linear 0s;
+  }
+
+  /* Dashboard mobile floating drawer & desktop sidebar */
+  .edu-platform .dashboard-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: var(--backdrop);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 250ms ease-out, visibility 0s linear 250ms;
+  }
+  .edu-platform .dashboard-drawer-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 250ms ease-out, visibility 0s linear 0s;
+  }
+
+  .edu-platform .dashboard-drawer {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    width: min(17.5rem, calc(100vw - 1.5rem));
+    z-index: 90;
+    background: var(--bg);
+    border: 3px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(-16px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 250ms ease-out, transform 250ms ease-out, visibility 0s linear 250ms;
+  }
+  .edu-platform .dashboard-drawer.is-open {
+    opacity: 1;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 250ms ease-out, transform 250ms ease-out, visibility 0s linear 0s;
+  }
+
+  @media (min-width: 768px) {
+    .edu-platform .dashboard-drawer-backdrop {
+      display: none;
+    }
+    .edu-platform .dashboard-drawer {
+      top: 4rem;
+      left: 0;
+      bottom: 0;
+      width: 16rem;
+      z-index: 40;
+      border-top: none;
+      border-bottom: none;
+      border-left: none;
+      border-right: 3px solid var(--line);
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .edu-platform .dashboard-drawer:not(.is-open) {
+      transform: translateX(-100%);
+    }
+  }
 }
 
 @keyframes shimmer {
@@ -424,7 +537,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .edu-platform * {
+  .edu-platform *,
+  .edu-platform .mobile-menu-backdrop,
+  .edu-platform .mobile-menu-panel,
+  .edu-platform .dashboard-drawer-backdrop,
+  .edu-platform .dashboard-drawer {
     transition: none !important;
+    animation: none !important;
   }
 }
